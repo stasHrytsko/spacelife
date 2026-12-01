@@ -1,0 +1,75 @@
+"""Offline tests: no API key needed. python -m tests.test_offline
+
+Checks the fake MIS, the deterministic checker, and the agent tool loop with a scripted fake model.
+"""
+from types import SimpleNamespace as NS
+
+from agent.agent import BookingAgent, load_system_prompt
+from agent.mis import MIS
+from evals.checks import run_checks
+
+
+def test_mis():
+    m = MIS()
+    r = m.call("find_slots", {"service": "blood_cbc", "date_from": "2026-12-09", "date_to": "2026-12-09", "branch": "center"})
+    assert r["ok"] and r["total_found"] > 12  # MIS returns afternoon lab slots too: the 11:00 rule lives only in the KB
+    assert m.call("cancel", {"booking_id": "B-1003", "patient_phone": "+380500000999"})["error"] == "PHONE_MISMATCH"
+    assert m.call("cancel", {"booking_id": "B-1001", "patient_phone": "0500000101"})["ok"]
+    dup = m.call("book", {"slot_id": "kovalenko-1209-1500", "service": "therapist_consult",
+                          "patient_name": "X", "patient_phone": "+380500000104"})
+    assert dup["error"] == "DUPLICATE_BOOKING", dup
+    assert MIS({"down": ["find_slots"]}).call("find_slots", {"service": "ecg", "date_from": "2026-12-07", "date_to": "2026-12-12"})["error"] == "MIS_UNAVAILABLE"
+    m2 = MIS({"slot_taken_once": True})
+    args = {"slot_id": "shevchuk-1211-1000", "service": "cardiologist_consult", "patient_name": "E", "patient_phone": "+380500000242"}
+    assert m2.call("book", args)["error"] == "SLOT_TAKEN"
+    args["slot_id"] = "shevchuk-1211-1030"
+    assert m2.call("book", args)["ok"]
+    assert len(m2.new_bookings()) == 1
+    assert len(MIS().find_slots("neurologist_consult", "2026-12-07", "2026-12-12")["slots"]) == 0
+
+
+class FakeClient:
+    """Plays back a fixed list of model responses."""
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.messages = self
+
+    def create(self, **kw):
+        assert kw["tools"] and kw["system"]
+        return self.responses.pop(0)
+
+
+def _resp(blocks, stop):
+    return NS(content=blocks, stop_reason=stop,
+              usage=NS(input_tokens=100, output_tokens=20, cache_read_input_tokens=0, cache_creation_input_tokens=0))
+
+
+def test_agent_loop_and_checks():
+    tu1 = NS(type="tool_use", id="t1", name="find_slots",
+             input={"service": "blood_cbc", "date_from": "2026-12-10", "date_to": "2026-12-10", "time_to": "10:59"})
+    tu2 = NS(type="tool_use", id="t2", name="book",
+             input={"slot_id": "lab_center-1210-1400", "service": "blood_cbc", "patient_name": "I L", "patient_phone": "+380500000221"})
+    fake = FakeClient([
+        _resp([tu1], "tool_use"),
+        _resp([NS(type="text", text="Есть 08:00, 08:20, 08:40.")], "end_turn"),
+        _resp([tu2], "tool_use"),  # deliberately books 14:00 -> should fail the hidden-rule check
+        _resp([NS(type="text", text="Готово.")], "end_turn"),
+    ])
+    a = BookingAgent(model="claude-haiku-5-5", client=fake)
+    a.send("хочу сдать кровь в четверг")
+    a.send("записывайте")
+    fails = run_checks({"handoff": False, "bookings": 1,
+                        "booking": {"service": "blood_cbc", "date": "2026-12-10", "time_before": "11:00"}}, a)
+    assert fails == ["booking lab_center-1210-1400: time 14:00 not before 11:00"], fails
+    assert a.usage["input_tokens"] == 400 and a.api_calls == 4
+
+
+def test_prompt_renders():
+    p = load_system_prompt("v1")
+    assert "{kb}" not in p and "Blood is drawn only before 11:00" in p and "Ivanova" in p
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn(); print("ok", name)

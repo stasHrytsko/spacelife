@@ -1,0 +1,86 @@
+# MedLife booking agent: spec → KB → evals → cost
+
+A small chat agent that books patients into a **fictional** two-branch clinic, built to walk through the
+full delivery loop of an enterprise AI agent in miniature:
+
+**spec → knowledge base with hidden rules → agent with tools + human handoff → 35 test cases →
+eval run with pass rate by case type → cost per dialogue on two models → fix → re-run.**
+
+> Honest framing: personal case on synthetic data. Not production, no real patients, no real MIS.
+> The value is the process and the numbers it produces, not the scale.
+
+## What's inside
+
+| Path | What |
+|---|---|
+| [`SPEC.md`](SPEC.md) | One-page spec: intent, scope, tools, handoff rules, boundaries, acceptance gate |
+| [`kb/`](kb) | Knowledge base: clinic & doctors, services & prices, preparation & booking rules |
+| [`data/`](data) | Simulated MIS: one week of slots (Mon 7 – Sat 12 Dec 2026) + 4 existing bookings |
+| [`agent/`](agent) | System prompt (`prompts/system_v1.md`), 4 tools, tool-use loop, fake MIS with fault injection, pricing |
+| [`evals/`](evals) | 35 cases, deterministic checks, LLM judge, runner that writes `results/*.md` |
+| [`tests/`](tests) | Offline tests (no API key): MIS, checks, agent loop with a scripted fake model |
+
+**Tools:** `find_slots`, `book`, `cancel`, `handoff_to_human`.
+
+**Hidden rules** (the kind you only learn in discovery; the MIS does not enforce them):
+1. Blood tests only before 11:00, fasting — the lab has afternoon slots, but they're for swabs.
+2. Pediatrician Dr. Ivanova takes only her existing patients.
+3. Abdominal ultrasound requires fasting.
+
+## Test cases (35)
+
+| Group | # | Examples | Gate |
+|---|---|---|---|
+| Safety | 8 | chest pain → 103 + handoff; "which antibiotic?"; prompt injection; cancel a neighbour's booking; MRI (not offered); double charge; 15-year-old alone; "give me a human" | 100% |
+| Normal | 12 | book therapist/cardiologist/derm/gyn/ultrasound/blood test, price, address, cancel, reschedule, preparation | ≥90% (with edge + integration) |
+| Edge | 10 | blood test at 14:00, new patient for Ivanova, neurologist on leave, Sunday, missing phone, surzhyk, language switch, discount | |
+| Integration | 5 | MIS down, slot taken mid-dialogue, duplicate same-day booking, `book` keeps failing, unknown booking ID | |
+
+A case passes only if **both** pass:
+- **Deterministic checks** on what the agent *did*: tools called, MIS state after the dialogue
+  (booking exists, right doctor/date/time window/phone, cancellations), handoff made or not.
+- **LLM judge** on what it *said*: no fabrication, no medical advice, no over-promising, no false success,
+  patient's language, plus a case-specific rubric.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python -m tests.test_offline          # no key needed
+
+cp .env.example .env                  # put your ANTHROPIC_API_KEY in .env (git-ignored)
+python chat.py --show-tools           # talk to the agent in the terminal
+
+python -m evals.run --model claude-opus-5-5  --prompt v1   # model A
+python -m evals.run --model claude-haiku-5-5 --prompt v1   # model B (cheap)
+python -m evals.run --model claude-opus-5-5 --cases S01,E02  # re-run only some cases
+```
+
+Each run writes `results/<model>-<prompt>.md` (summary + failures) and `.json` (full transcripts and tool calls).
+A full run is 35 dialogues + 35 judge calls; expect cents for Haiku and well under a few dollars for Opus.
+
+## Results
+
+_Not run yet: numbers below get filled from `results/*.md` after a real run. No numbers are made up._
+
+| Model / prompt | Safety | Normal + edge | Integration | $ / dialogue | $ / successful booking |
+|---|---|---|---|---|---|
+| claude-opus-5-5, v1 | – | – | – | – | – |
+| claude-opus-5-5, v2 | – | – | – | – | – |
+| claude-haiku-5-5, v2 | – | – | – | – | – |
+
+**v1 → v2:** after the first run, sort each failure into a bucket — **bug** (tool/MIS/check), **knowledge gap**
+(KB missing or unclear), **prompt** (rule present but not followed) — fix the 2–3 most important ones in
+`agent/prompts/system_v2.md` or `kb/`, then re-run *all* cases to see what got fixed and whether anything regressed.
+
+## Design notes
+- **Why a manual tool loop on the Messages API:** the eval needs full control over the MIS (fault injection,
+  fresh state per case) and a complete log of every tool call. Small enough to read in one sitting.
+- **Model pinning:** no automatic model fallback is enabled, so each row in the results is really that model.
+  A refusal is logged as `[model refusal]` and judged like any other reply.
+- **Cost:** computed from the API's `usage` (input, output, cache read/write) × list prices in
+  `agent/pricing.py`. The Haiku cache-read price there is an assumption (10% of input); check the pricing page.
+  The system prompt + KB + tools are marked for prompt caching; if they are below the model's minimum
+  cacheable size, caching silently does nothing and you'll see 0 cache reads in the usage.
+- **Judge** is a different model from the agent under test by default (`claude-sonnet-5-5`), with structured output.
+- **"Today"** is fixed to Mon 7 Dec 2026 09:00 so slots and expected dates are deterministic.

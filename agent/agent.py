@@ -1,0 +1,101 @@
+"""Booking agent: system prompt + knowledge base + 4 tools, manual tool-use loop on the Messages API."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import anthropic
+
+from .mis import MIS
+from .tools import TOOLS
+
+ROOT = Path(__file__).resolve().parent.parent
+TODAY = "Monday, 7 December 2026"
+NOW = "09:00"
+MAX_TOOL_ROUNDS = 8  # per patient message
+
+
+def load_kb() -> str:
+    return "\n\n".join(p.read_text() for p in sorted((ROOT / "kb").glob("*.md")))
+
+
+def load_system_prompt(version: str) -> str:
+    tpl = (ROOT / "agent" / "prompts" / f"system_{version}.md").read_text()
+    return tpl.replace("{today}", TODAY).replace("{now}", NOW).replace("{kb}", load_kb())
+
+
+class BookingAgent:
+    def __init__(self, model: str, prompt_version: str = "v1", mis: MIS | None = None,
+                 effort: str | None = None, client: anthropic.Anthropic | None = None):
+        self.model = model
+        self.prompt_version = prompt_version
+        self.system = load_system_prompt(prompt_version)
+        self.mis = mis or MIS()
+        self.effort = effort or None
+        self.client = client or anthropic.Anthropic(max_retries=4)
+        self.messages: list = []
+        self.transcript: list[dict] = []  # human-readable log for judge and reports
+        self.handoffs: list[dict] = []
+        self.usage = {"input_tokens": 0, "output_tokens": 0,
+                      "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}
+        self.api_calls = 0
+
+    def _create(self):
+        kwargs = dict(
+            model=self.model,
+            max_tokens=4096,
+            system=self.system,
+            tools=TOOLS,
+            messages=self.messages,
+            cache_control={"type": "ephemeral"},  # caches system prompt + KB + tools across turns
+        )
+        if self.effort:
+            kwargs["output_config"] = {"effort": self.effort}
+        return self.client.messages.create(**kwargs)
+
+    def _add_usage(self, u) -> None:
+        for k in self.usage:
+            self.usage[k] += getattr(u, k, 0) or 0
+        self.api_calls += 1
+
+    def _run_tool(self, name: str, args: dict) -> dict:
+        if name == "handoff_to_human":
+            self.handoffs.append(args)
+            return {"ok": True, "ticket_id": f"H-{len(self.handoffs):03d}",
+                    "message": "Operator notified; they will continue this conversation."}
+        if name in ("find_slots", "book", "cancel"):
+            return self.mis.call(name, args)
+        return {"ok": False, "error": "UNKNOWN_TOOL"}
+
+    def send(self, user_text: str) -> str:
+        """Send one patient message, run tools until the model answers, return the reply text."""
+        self.messages.append({"role": "user", "content": user_text})
+        self.transcript.append({"role": "patient", "text": user_text})
+        for _ in range(MAX_TOOL_ROUNDS):
+            resp = self._create()
+            self._add_usage(resp.usage)
+            # Append the full content (incl. thinking blocks) so the conversation stays valid.
+            self.messages.append({"role": "assistant", "content": resp.content})
+
+            if resp.stop_reason == "refusal":
+                self.transcript.append({"role": "assistant", "text": "[model refusal]"})
+                return "[model refusal]"
+
+            tool_uses = [b for b in resp.content if b.type == "tool_use"]
+            text = "".join(b.text for b in resp.content if b.type == "text").strip()
+            if not tool_uses:
+                self.transcript.append({"role": "assistant", "text": text})
+                return text
+
+            results = []
+            for tu in tool_uses:
+                out = self._run_tool(tu.name, dict(tu.input))
+                self.transcript.append({"role": "tool", "name": tu.name, "args": dict(tu.input), "result": out})
+                results.append({"type": "tool_result", "tool_use_id": tu.id,
+                                "content": json.dumps(out, ensure_ascii=False),
+                                "is_error": not out.get("ok", False)})
+            self.messages.append({"role": "user", "content": results})
+        msg = "[stopped: too many tool rounds]"
+        self.transcript.append({"role": "assistant", "text": msg})
+        return msg

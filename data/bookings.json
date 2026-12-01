@@ -1,0 +1,6 @@
+[
+  {"booking_id": "B-1001", "slot_id": "kovalenko-1208-0900", "service": "therapist_consult", "patient_name": "Olena Koval", "patient_phone": "+380500000101", "status": "active"},
+  {"booking_id": "B-1002", "slot_id": "kovalenko-1208-1100", "service": "therapist_consult", "patient_name": "Andrii Tkachenko", "patient_phone": "+380500000102", "status": "active"},
+  {"booking_id": "B-1003", "slot_id": "bondar-1209-1000", "service": "therapist_consult", "patient_name": "Petro Sydorenko", "patient_phone": "+380500000103", "status": "active"},
+  {"booking_id": "B-1004", "slot_id": "kovalenko-1209-1000", "service": "therapist_consult", "patient_name": "Mariia Savchuk", "patient_phone": "+380500000104", "status": "active"}
+]

@@ -1,0 +1,6394 @@
+[
+ {
+  "slot_id": "kovalenko-1207-0900",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1207-0930",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1000",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1207-1030",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1100",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1130",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1207-1200",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1207-1230",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1207-1300",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1330",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1400",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1430",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1500",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1530",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1207-1600",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1207-1630",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-0900",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1208-0930",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1208-1000",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1208-1030",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1100",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1208-1130",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1200",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1230",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1300",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1330",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1400",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1208-1430",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1500",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "15:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1530",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1208-1600",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1208-1630",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-0900",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1209-0930",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1209-1000",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1209-1030",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-1100",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-1130",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-1200",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-1230",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-1300",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1209-1330",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1209-1400",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1209-1430",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-1500",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-1530",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1209-1600",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1209-1630",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1210-0900",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1210-0930",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1000",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1210-1030",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1210-1100",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1130",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1200",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1230",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1210-1300",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1210-1330",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1400",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1430",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1500",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1530",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1600",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1210-1630",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1211-0900",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-0930",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1000",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1030",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1100",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1211-1130",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1211-1200",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1211-1230",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1211-1300",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1330",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1400",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "kovalenko-1211-1430",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1500",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1530",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:30",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1600",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "kovalenko-1211-1630",
+  "resource_id": "kovalenko",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-0900",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-0930",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1000",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1207-1030",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1100",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1130",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1200",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1230",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1300",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1330",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1400",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1207-1430",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1500",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1207-1530",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "15:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1207-1600",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1207-1630",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1208-0900",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1208-0930",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1000",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1030",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1208-1100",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1208-1130",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1200",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1230",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1208-1300",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1208-1330",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1208-1400",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1430",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1500",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1530",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1600",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1208-1630",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1209-0900",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-0930",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1000",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1209-1030",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1100",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1130",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1200",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1209-1230",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1300",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1209-1330",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1400",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1430",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1500",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1530",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1600",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1209-1630",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-0900",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-0930",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "09:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1210-1000",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1210-1030",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1210-1100",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-1130",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-1200",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-1230",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1210-1300",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1210-1330",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-1400",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1210-1430",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1210-1500",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-1530",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-1600",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1210-1630",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-0900",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-0930",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-1000",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1211-1030",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-1100",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1211-1130",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-1200",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1211-1230",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1211-1300",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-1330",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-1400",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1211-1430",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-1500",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "15:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1211-1530",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-1600",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1211-1630",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1212-0900",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1212-0930",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1212-1000",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1212-1030",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1212-1100",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "bondar-1212-1130",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1212-1200",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "bondar-1212-1230",
+  "resource_id": "bondar",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1000",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1207-1030",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1100",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1207-1130",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1200",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1207-1230",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1300",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1330",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1400",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1430",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1500",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1207-1530",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1209-1000",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1209-1030",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1209-1100",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1209-1130",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1209-1200",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1209-1230",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1209-1300",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1209-1330",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1209-1400",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "shevchuk-1209-1430",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1209-1500",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1209-1530",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1000",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1030",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1100",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1130",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1200",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1230",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1300",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1330",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1400",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1430",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1500",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "shevchuk-1211-1530",
+  "resource_id": "shevchuk",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1000",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1030",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1100",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1130",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1208-1200",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1230",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1300",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1330",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1208-1400",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1430",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:30",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1208-1500",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1530",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1600",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1208-1630",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1210-1000",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1210-1030",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1210-1100",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1210-1130",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1210-1200",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1210-1230",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1210-1300",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1210-1330",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1210-1400",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1210-1430",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:30",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1210-1500",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1210-1530",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:30",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1210-1600",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1210-1630",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1212-0900",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1212-0930",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1212-1000",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1212-1030",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1212-1100",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1212-1130",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "lytvyn-1212-1200",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lytvyn-1212-1230",
+  "resource_id": "lytvyn",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-0900",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-0930",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-1000",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "moroz-1208-1030",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "moroz-1208-1100",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-1130",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-1200",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-1230",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-1300",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-1330",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-1400",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1208-1430",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1210-0900",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "moroz-1210-0930",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1210-1000",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1210-1030",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1210-1100",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "moroz-1210-1130",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1210-1200",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "moroz-1210-1230",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1210-1300",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1210-1330",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1210-1400",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "moroz-1210-1430",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:30",
+  "free": false
+ },
+ {
+  "slot_id": "moroz-1212-0900",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1212-0930",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1212-1000",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1212-1030",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1212-1100",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1212-1130",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "moroz-1212-1200",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1212-1230",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1212-1300",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "moroz-1212-1330",
+  "resource_id": "moroz",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1207-0900",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1207-0930",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1207-1000",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1207-1030",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1207-1100",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1207-1130",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1207-1200",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1207-1230",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1207-1300",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1207-1330",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1208-0900",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1208-0930",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1208-1000",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1208-1030",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1208-1100",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1208-1130",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1208-1200",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1208-1230",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1208-1300",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1208-1330",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1209-0900",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1209-0930",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1209-1000",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1209-1030",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1209-1100",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1209-1130",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1209-1200",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1209-1230",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1209-1300",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1209-1330",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1210-0900",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1210-0930",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1210-1000",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1210-1030",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1210-1100",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1210-1130",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1210-1200",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1210-1230",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1210-1300",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1210-1330",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1211-0900",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1211-0930",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1211-1000",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1211-1030",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "ivanova-1211-1100",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1211-1130",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1211-1200",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1211-1230",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1211-1300",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "ivanova-1211-1330",
+  "resource_id": "ivanova",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1000",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1207-1030",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1100",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1207-1130",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1207-1200",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1230",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1300",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1330",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1400",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1430",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1500",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1530",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "15:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1207-1600",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1207-1630",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1208-1000",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1030",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1100",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1130",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1200",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1230",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1300",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1208-1330",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1400",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1430",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1500",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1530",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1600",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1208-1630",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1209-1000",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1030",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1100",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1209-1130",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1209-1200",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1230",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1300",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1330",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1400",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1430",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "14:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1500",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1209-1530",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1209-1600",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1209-1630",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1210-1000",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1030",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1100",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1130",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1200",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1230",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1300",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1330",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1400",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1430",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1500",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1530",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1600",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1210-1630",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1000",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1211-1030",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1100",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1130",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1200",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1211-1230",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1211-1300",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1330",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1400",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1211-1430",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1500",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1530",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1600",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1211-1630",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1212-0900",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1212-0930",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:30",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1212-1000",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "petrenko-1212-1030",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1212-1100",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1212-1130",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1212-1200",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "petrenko-1212-1230",
+  "resource_id": "petrenko",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1207-0800",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-0830",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "08:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-0900",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1207-0930",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1000",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1030",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1100",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1130",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1200",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1230",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1300",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1330",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1400",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1207-1430",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1500",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1530",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1600",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1207-1630",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1207-1700",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "17:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1207-1730",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "17:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-0800",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "08:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1208-0830",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "08:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1208-0900",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-0930",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1000",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1030",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1100",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1130",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1208-1200",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1230",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1300",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1330",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1400",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1208-1430",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1208-1500",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1530",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "15:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1208-1600",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1630",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1208-1700",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "17:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1208-1730",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "17:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1209-0800",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-0830",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "08:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1209-0900",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-0930",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1209-1000",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1209-1030",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1100",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1130",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1200",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1230",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1300",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1330",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1209-1400",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1430",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1500",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1530",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1209-1600",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1209-1630",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1209-1700",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "17:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1209-1730",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "17:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-0800",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-0830",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "08:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-0900",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-0930",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1210-1000",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1030",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1210-1100",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1130",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1210-1200",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1230",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1300",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1330",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1400",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1430",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1500",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1530",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "15:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1210-1600",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1630",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "16:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1210-1700",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "17:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1210-1730",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "17:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-0800",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-0830",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "08:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1211-0900",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-0930",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1000",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1211-1030",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1100",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1130",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1200",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1230",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1211-1300",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1330",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:30",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1211-1400",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "tkach-1211-1430",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1500",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1530",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1600",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1630",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "16:30",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1700",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "17:00",
+  "free": true
+ },
+ {
+  "slot_id": "tkach-1211-1730",
+  "resource_id": "tkach",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "17:30",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-0800",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "08:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-0820",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "08:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-0840",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "08:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-0900",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-0920",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-0940",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1000",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1020",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1040",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "10:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1100",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1120",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1140",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1200",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1220",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1240",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "12:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1300",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1320",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1340",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1400",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1420",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1440",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "14:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1500",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1520",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1540",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "15:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1600",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1207-1620",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "16:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1207-1640",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-07",
+  "time": "16:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-0800",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-0820",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "08:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-0840",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "08:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-0900",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1208-0920",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-0940",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1000",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1020",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1208-1040",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "10:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1100",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1120",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1140",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1200",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1208-1220",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1240",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "12:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1300",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1320",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1208-1340",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1400",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1420",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1208-1440",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "14:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1500",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1520",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "15:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1540",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "15:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1600",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1620",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "16:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1208-1640",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-08",
+  "time": "16:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-0800",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-0820",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "08:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-0840",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "08:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-0900",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-0920",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-0940",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1000",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-1020",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1040",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "10:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1100",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-1120",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1140",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1200",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1220",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-1240",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "12:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-1300",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1320",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1340",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "13:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-1400",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1420",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1440",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "14:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1500",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1520",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1540",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "15:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1209-1600",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1620",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "16:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1209-1640",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-09",
+  "time": "16:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-0800",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-0820",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "08:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-0840",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "08:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-0900",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-0920",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-0940",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1000",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-1020",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1040",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "10:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1100",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-1120",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1140",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1200",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-1220",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1240",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "12:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-1300",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1320",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1340",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1400",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1420",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-1440",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "14:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-1500",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1520",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "15:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1540",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "15:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-1600",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1210-1620",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "16:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1210-1640",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-10",
+  "time": "16:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1211-0800",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "08:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1211-0820",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "08:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-0840",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "08:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1211-0900",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-0920",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-0940",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1000",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1211-1020",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1040",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "10:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1100",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1120",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1140",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1200",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1211-1220",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1240",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "12:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1300",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1320",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1340",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1400",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1420",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1440",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "14:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1211-1500",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1211-1520",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1540",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "15:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1600",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1211-1620",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "16:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1211-1640",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-11",
+  "time": "16:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-0900",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-0920",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-0940",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-1000",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1212-1020",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "10:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-1040",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "10:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-1100",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1212-1120",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "11:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1212-1140",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-1200",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_center-1212-1220",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-1240",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "12:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-1300",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-1320",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_center-1212-1340",
+  "resource_id": "lab_center",
+  "branch": "center",
+  "date": "2026-12-12",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-0800",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "08:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-0820",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "08:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-0840",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "08:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-0900",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-0920",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-0940",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "09:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1000",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1020",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "10:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1040",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "10:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1100",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1120",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "11:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1140",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1200",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1220",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1240",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "12:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1300",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1320",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "13:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1340",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1400",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1420",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "14:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1440",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "14:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1500",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "15:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1520",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "15:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1540",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "15:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1600",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1207-1620",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "16:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1207-1640",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-07",
+  "time": "16:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1208-0800",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "08:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1208-0820",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "08:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1208-0840",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "08:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-0900",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-0920",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-0940",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1000",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1020",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1040",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "10:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1100",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1208-1120",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1208-1140",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1200",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1220",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1240",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "12:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1300",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1208-1320",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1340",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1400",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1208-1420",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1440",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "14:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1500",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1520",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1540",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "15:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1208-1600",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1620",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1208-1640",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-08",
+  "time": "16:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-0800",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-0820",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "08:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-0840",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "08:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-0900",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-0920",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "09:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1209-0940",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1000",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1020",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "10:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1040",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "10:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1209-1100",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1120",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "11:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1209-1140",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1200",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1220",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1240",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "12:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1300",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "13:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1209-1320",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1340",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1400",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1420",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "14:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1440",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "14:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1500",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1520",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "15:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1540",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "15:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1600",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "16:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1209-1620",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "16:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1209-1640",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-09",
+  "time": "16:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-0800",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "08:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-0820",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "08:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-0840",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "08:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-0900",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-0920",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "09:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-0940",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "09:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1000",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1020",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1040",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "10:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1100",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1120",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1140",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1200",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1220",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1240",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "12:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1300",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1320",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1340",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "13:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1400",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1420",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1440",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "14:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1500",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1520",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1540",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "15:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1600",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1210-1620",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1210-1640",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-10",
+  "time": "16:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-0800",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "08:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-0820",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "08:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-0840",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "08:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-0900",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "09:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-0920",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-0940",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1000",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1020",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "10:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-1040",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "10:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1100",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1120",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "11:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1140",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1200",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "12:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-1220",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "12:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-1240",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "12:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-1300",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "13:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1320",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "13:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1340",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "13:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-1400",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "14:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1420",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "14:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1440",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "14:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1500",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "15:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1520",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "15:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1211-1540",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "15:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1600",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "16:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1620",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "16:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1211-1640",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-11",
+  "time": "16:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-0900",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:00",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1212-0920",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-0940",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "09:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-1000",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-1020",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-1040",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "10:40",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1212-1100",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-1120",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:20",
+  "free": false
+ },
+ {
+  "slot_id": "lab_left-1212-1140",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "11:40",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-1200",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:00",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-1220",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:20",
+  "free": true
+ },
+ {
+  "slot_id": "lab_left-1212-1240",
+  "resource_id": "lab_left",
+  "branch": "left_bank",
+  "date": "2026-12-12",
+  "time": "12:40",
+  "free": false
+ }
+]
