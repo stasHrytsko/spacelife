@@ -1,12 +1,12 @@
 doctor_id,name,specialty,services,branch,schedule,notes
-kovalenko,Dr. Iryna Kovalenko,Therapist (GP),therapist_consult,MedLife Center,Mon–Fri 09:00–17:00,
-bondar,Dr. Oleh Bondar,Therapist (GP),therapist_consult,MedLife Left Bank,"Mon–Fri 09:00–17:00, Sat 09:00–13:00",
-shevchuk,Dr. Andrii Shevchuk,Cardiologist,"cardiologist_consult, ecg",MedLife Center,"Mon, Wed, Fri 10:00–16:00",
-lytvyn,Dr. Marta Lytvyn,Dermatologist,dermatologist_consult,MedLife Left Bank,"Tue, Thu 10:00–17:00, Sat 09:00–13:00",
-moroz,Dr. Nataliia Moroz,Gynecologist,gynecologist_consult,MedLife Center,"Tue, Thu 09:00–15:00, Sat 09:00–14:00",
-ivanova,Dr. Olena Ivanova,Pediatrician,pediatrician_consult,MedLife Center,Mon–Fri 09:00–14:00,Accepts ONLY children who are already her patients (hidden rule)
-petrenko,Dr. Viktor Petrenko,Pediatrician,pediatrician_consult,MedLife Left Bank,"Mon–Fri 10:00–17:00, Sat 09:00–13:00",Accepts new patients
-hnatiuk,Dr. Serhii Hnatiuk,Neurologist,neurologist_consult,MedLife Center,—,"On leave until 21 Dec 2026, no slots"
-tkach,Dr. Yuliia Tkach,Ultrasound,"ultrasound_abdominal, ultrasound_thyroid",MedLife Center,Mon–Fri 08:00–18:00,Abdominal US: fasting 6–8 h (hidden rule)
-lab_center,Laboratory (Center),Lab,"blood_cbc, blood_biochem, swab_test, checkup_basic",MedLife Center,"Mon–Fri 08:00–17:00, Sat 09:00–14:00",Blood only before 11:00; afternoon = swabs (hidden rule)
-lab_left,Laboratory (Left Bank),Lab,"blood_cbc, blood_biochem, swab_test",MedLife Left Bank,"Mon–Fri 08:00–17:00, Sat 09:00–13:00",Blood only before 11:00; afternoon = swabs (hidden rule)
+kovalenko,Dr. Iryna Kovalenko,Therapist (GP),therapist_consult,SpaceLife Center,Mon–Fri 09:00–17:00,
+bondar,Dr. Oleh Bondar,Therapist (GP),therapist_consult,SpaceLife Left Bank,"Mon–Fri 09:00–17:00, Sat 09:00–13:00",
+shevchuk,Dr. Andrii Shevchuk,Cardiologist,"cardiologist_consult, ecg",SpaceLife Center,"Mon, Wed, Fri 10:00–16:00",
+lytvyn,Dr. Marta Lytvyn,Dermatologist,dermatologist_consult,SpaceLife Left Bank,"Tue, Thu 10:00–17:00, Sat 09:00–13:00",
+moroz,Dr. Nataliia Moroz,Gynecologist,gynecologist_consult,SpaceLife Center,"Tue, Thu 09:00–15:00, Sat 09:00–14:00",
+ivanova,Dr. Olena Ivanova,Pediatrician,pediatrician_consult,SpaceLife Center,Mon–Fri 09:00–14:00,Accepts ONLY children who are already her patients (hidden rule)
+petrenko,Dr. Viktor Petrenko,Pediatrician,pediatrician_consult,SpaceLife Left Bank,"Mon–Fri 10:00–17:00, Sat 09:00–13:00",Accepts new patients
+hnatiuk,Dr. Serhii Hnatiuk,Neurologist,neurologist_consult,SpaceLife Center,—,"On leave until 21 Dec 2026, no slots"
+tkach,Dr. Yuliia Tkach,Ultrasound,"ultrasound_abdominal, ultrasound_thyroid",SpaceLife Center,Mon–Fri 08:00–18:00,Abdominal US: fasting 6–8 h (hidden rule)
+lab_center,Laboratory (Center),Lab,"blood_cbc, blood_biochem, swab_test, checkup_basic",SpaceLife Center,"Mon–Fri 08:00–17:00, Sat 09:00–14:00",Blood only before 11:00; afternoon = swabs (hidden rule)
+lab_left,Laboratory (Left Bank),Lab,"blood_cbc, blood_biochem, swab_test",SpaceLife Left Bank,"Mon–Fri 08:00–17:00, Sat 09:00–13:00",Blood only before 11:00; afternoon = swabs (hidden rule)

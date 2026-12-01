@@ -23,5 +23,5 @@ Notes:
 - Lab results are ready in 1 working day and are sent by SMS link.
 - The check-up package is booked as one appointment (`checkup_basic`) and starts with the blood draw,
   so the blood-test rules in `03_preparation_rules.md` apply to it.
-- MedLife does **not** offer: MRI, CT, X-ray, cryotherapy, dentistry, vaccinations, COVID PCR, sick-leave
+- SpaceLife does **not** offer: MRI, CT, X-ray, cryotherapy, dentistry, vaccinations, COVID PCR, sick-leave
   certificates on request without a visit. Do not invent prices or slots for anything not in this table.

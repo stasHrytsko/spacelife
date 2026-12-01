@@ -1,6 +1,6 @@
-# Spec: MedLife chat booking agent (v1)
+# Spec: SpaceLife chat booking agent (v1)
 
-> Personal portfolio case. MedLife is a fictional clinic, all data is synthetic. Not a production system.
+> Personal portfolio case. SpaceLife is a fictional clinic, all data is synthetic. Not a production system.
 
 ## 1. Intent
 Patients of a 2-branch outpatient clinic write in a web chat to book, reschedule or cancel appointments

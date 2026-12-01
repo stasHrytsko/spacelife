@@ -1,4 +1,4 @@
-# MedLife booking agent: spec → KB → evals → cost
+# SpaceLife booking agent: spec → KB → evals → cost
 
 A small chat agent that books patients into a **fictional** two-branch clinic, built to walk through the
 full delivery loop of an enterprise AI agent in miniature:

@@ -138,7 +138,7 @@ def parse_patients(text: str) -> list[dict]:
 # ---------- fetching ----------
 
 def _fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "medlife-demo/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "spacelife-demo/1.0"})
     with urllib.request.urlopen(req, timeout=6) as r:
         body = r.read().decode("utf-8")
         ctype = r.headers.get("Content-Type", "")

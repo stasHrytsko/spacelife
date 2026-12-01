@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedLife — агент запису</title>
+<title>SpaceLife — агент запису</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--accent:#2563eb;--me:#2563eb;--meInk:#fff;--bot:#eef1f5;--ok:#15803d;--bad:#b42318;--warn:#b54708;--code:#f2f4f7}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#171b23;--ink:#e6e8ec;--muted:#98a2b3;--line:#2a303b;--accent:#5b8def;--me:#3b6fd8;--bot:#222833;--ok:#4ade80;--bad:#f97066;--warn:#fdb022;--code:#1e232c}}
@@ -193,7 +193,7 @@ const $ = id => document.getElementById(id);
 // ---------- page language (uk / en): UI text + the patient's language for the buttons ----------
 const UI={
  uk:{
-  h1:'🩺 MedLife — агент запису',lModel:'Модель',lLang:'Мова',lScen:'Сценарій МІС',phCode:'код доступу',reset:'Скинути',
+  h1:'🩺 SpaceLife — агент запису',lModel:'Модель',lLang:'Мова',lScen:'Сценарій МІС',phCode:'код доступу',reset:'Скинути',
   note:'Вигадана клініка, синтетичні дані, змодельована система запису. «Сьогодні» — пн, 7 грудня 2026, 09:00. Не вводьте реальних персональних даних.',
   heroH:'ШІ-агент, який записує пацієнтів до клініки з чату або транскриптів дзвінків і показує кожен свій крок.',
   heroP:'Рішення ухвалює LLM. Роботу виконують інструменти. Система запису (МІС) — єдине джерело правди про слоти й записи. Усе ризиковане або поза межами агента йде до живого оператора.',
@@ -254,7 +254,7 @@ const UI={
   cCallIn:'Транскрипт дзвінка отримано',cCallOut:'Агент пише нотатку в CRM і SMS пацієнту',cCallDone:'Готово. Оберіть інший дзвінок.',
   noKey:'Живий агент вимкнений: на сервері ще не налаштовано API-ключ.',noBackend:'Бекенд недоступний.'},
  en:{
-  h1:'🩺 MedLife booking agent',lModel:'Model',lLang:'Language',lScen:'MIS scenario',phCode:'access code',reset:'Reset',
+  h1:'🩺 SpaceLife booking agent',lModel:'Model',lLang:'Language',lScen:'MIS scenario',phCode:'access code',reset:'Reset',
   note:'Fictional clinic, synthetic data, simulated booking system. "Today" is Mon 7 Dec 2026, 09:00. Don\'t enter real personal data.',
   heroH:'An AI agent that books clinic appointments from chat or call transcripts, and shows every step it takes.',
   heroP:'The LLM decides what to do. Tools do the work. The booking system (MIS) is the only source of truth for slots and bookings. Anything risky or out of scope goes to a human operator.',

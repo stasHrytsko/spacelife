@@ -17,7 +17,7 @@ def main() -> None:
     a = ap.parse_args()
 
     agent = BookingAgent(model=a.model, prompt_version=a.prompt, effort=a.effort)
-    print(f"MedLife booking assistant ({a.model}, prompt {a.prompt}). Ctrl+C to exit.\n")
+    print(f"SpaceLife booking assistant ({a.model}, prompt {a.prompt}). Ctrl+C to exit.\n")
     seen = 0
     while True:
         try:

@@ -1,800 +1,800 @@
 date,weekday,time,doctor_id,doctor,specialty,branch,status,slot_id
-2026-12-07,Mon,08:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-0800
-2026-12-07,Mon,08:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-0800
-2026-12-07,Mon,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-0800
-2026-12-07,Mon,08:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-0820
-2026-12-07,Mon,08:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-0820
-2026-12-07,Mon,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-0830
-2026-12-07,Mon,08:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-0840
-2026-12-07,Mon,08:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-0840
-2026-12-07,Mon,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-0900
-2026-12-07,Mon,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1207-0900
-2026-12-07,Mon,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1207-0900
-2026-12-07,Mon,09:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-0900
-2026-12-07,Mon,09:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-0900
-2026-12-07,Mon,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1207-0900
-2026-12-07,Mon,09:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-0920
-2026-12-07,Mon,09:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-0920
-2026-12-07,Mon,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-0930
-2026-12-07,Mon,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1207-0930
-2026-12-07,Mon,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-0930
-2026-12-07,Mon,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-0930
-2026-12-07,Mon,09:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-0940
-2026-12-07,Mon,09:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-0940
-2026-12-07,Mon,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1207-1000
-2026-12-07,Mon,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1207-1000
-2026-12-07,Mon,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1207-1000
-2026-12-07,Mon,10:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1000
-2026-12-07,Mon,10:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1000
-2026-12-07,Mon,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1207-1000
-2026-12-07,Mon,10:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1207-1000
-2026-12-07,Mon,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1000
-2026-12-07,Mon,10:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1020
-2026-12-07,Mon,10:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1020
-2026-12-07,Mon,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1030
-2026-12-07,Mon,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1207-1030
-2026-12-07,Mon,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-1030
-2026-12-07,Mon,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1030
-2026-12-07,Mon,10:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1030
-2026-12-07,Mon,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1030
-2026-12-07,Mon,10:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1040
-2026-12-07,Mon,10:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1040
-2026-12-07,Mon,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1100
-2026-12-07,Mon,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1207-1100
-2026-12-07,Mon,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-1100
-2026-12-07,Mon,11:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1100
-2026-12-07,Mon,11:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1100
-2026-12-07,Mon,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1207-1100
-2026-12-07,Mon,11:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1207-1100
-2026-12-07,Mon,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1100
-2026-12-07,Mon,11:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1120
-2026-12-07,Mon,11:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1120
-2026-12-07,Mon,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1130
-2026-12-07,Mon,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1207-1130
-2026-12-07,Mon,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1207-1130
-2026-12-07,Mon,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1207-1130
-2026-12-07,Mon,11:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1130
-2026-12-07,Mon,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1130
-2026-12-07,Mon,11:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1140
-2026-12-07,Mon,11:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1140
-2026-12-07,Mon,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1200
-2026-12-07,Mon,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1207-1200
-2026-12-07,Mon,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1207-1200
-2026-12-07,Mon,12:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1200
-2026-12-07,Mon,12:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1200
-2026-12-07,Mon,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1200
-2026-12-07,Mon,12:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1207-1200
-2026-12-07,Mon,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1200
-2026-12-07,Mon,12:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1220
-2026-12-07,Mon,12:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1220
-2026-12-07,Mon,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1230
-2026-12-07,Mon,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1207-1230
-2026-12-07,Mon,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1207-1230
-2026-12-07,Mon,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1230
-2026-12-07,Mon,12:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1230
-2026-12-07,Mon,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1230
-2026-12-07,Mon,12:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1240
-2026-12-07,Mon,12:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1240
-2026-12-07,Mon,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1300
-2026-12-07,Mon,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1207-1300
-2026-12-07,Mon,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-1300
-2026-12-07,Mon,13:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1300
-2026-12-07,Mon,13:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1300
-2026-12-07,Mon,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1300
-2026-12-07,Mon,13:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1300
-2026-12-07,Mon,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1300
-2026-12-07,Mon,13:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1320
-2026-12-07,Mon,13:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1320
-2026-12-07,Mon,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1330
-2026-12-07,Mon,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1207-1330
-2026-12-07,Mon,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-1330
-2026-12-07,Mon,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1330
-2026-12-07,Mon,13:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1330
-2026-12-07,Mon,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1330
-2026-12-07,Mon,13:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1340
-2026-12-07,Mon,13:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1340
-2026-12-07,Mon,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1207-1400
-2026-12-07,Mon,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-1400
-2026-12-07,Mon,14:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1400
-2026-12-07,Mon,14:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1400
-2026-12-07,Mon,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1400
-2026-12-07,Mon,14:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1400
-2026-12-07,Mon,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1207-1400
-2026-12-07,Mon,14:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1420
-2026-12-07,Mon,14:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1420
-2026-12-07,Mon,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1430
-2026-12-07,Mon,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-1430
-2026-12-07,Mon,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1430
-2026-12-07,Mon,14:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1430
-2026-12-07,Mon,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1430
-2026-12-07,Mon,14:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1440
-2026-12-07,Mon,14:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1440
-2026-12-07,Mon,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1207-1500
-2026-12-07,Mon,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-1500
-2026-12-07,Mon,15:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1500
-2026-12-07,Mon,15:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1500
-2026-12-07,Mon,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1500
-2026-12-07,Mon,15:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1500
-2026-12-07,Mon,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1500
-2026-12-07,Mon,15:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1520
-2026-12-07,Mon,15:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1520
-2026-12-07,Mon,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1207-1530
-2026-12-07,Mon,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1207-1530
-2026-12-07,Mon,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1207-1530
-2026-12-07,Mon,15:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1207-1530
-2026-12-07,Mon,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1530
-2026-12-07,Mon,15:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1540
-2026-12-07,Mon,15:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1540
-2026-12-07,Mon,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1207-1600
-2026-12-07,Mon,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1207-1600
-2026-12-07,Mon,16:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1600
-2026-12-07,Mon,16:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1207-1600
-2026-12-07,Mon,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1207-1600
-2026-12-07,Mon,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1207-1600
-2026-12-07,Mon,16:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1207-1620
-2026-12-07,Mon,16:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1620
-2026-12-07,Mon,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1207-1630
-2026-12-07,Mon,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1207-1630
-2026-12-07,Mon,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1207-1630
-2026-12-07,Mon,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1630
-2026-12-07,Mon,16:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1207-1640
-2026-12-07,Mon,16:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1207-1640
-2026-12-07,Mon,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1207-1700
-2026-12-07,Mon,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1207-1730
-2026-12-08,Tue,08:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-0800
-2026-12-08,Tue,08:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1208-0800
-2026-12-08,Tue,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1208-0800
-2026-12-08,Tue,08:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-0820
-2026-12-08,Tue,08:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1208-0820
-2026-12-08,Tue,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1208-0830
-2026-12-08,Tue,08:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-0840
-2026-12-08,Tue,08:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-0840
-2026-12-08,Tue,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1208-0900
-2026-12-08,Tue,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1208-0900
-2026-12-08,Tue,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-0900
-2026-12-08,Tue,09:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1208-0900
-2026-12-08,Tue,09:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-0900
-2026-12-08,Tue,09:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-0900
-2026-12-08,Tue,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-0900
-2026-12-08,Tue,09:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-0920
-2026-12-08,Tue,09:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-0920
-2026-12-08,Tue,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-0930
-2026-12-08,Tue,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1208-0930
-2026-12-08,Tue,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1208-0930
-2026-12-08,Tue,09:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-0930
-2026-12-08,Tue,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-0930
-2026-12-08,Tue,09:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-0940
-2026-12-08,Tue,09:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-0940
-2026-12-08,Tue,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-1000
-2026-12-08,Tue,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1208-1000
-2026-12-08,Tue,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1208-1000
-2026-12-08,Tue,10:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1000
-2026-12-08,Tue,10:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1000
-2026-12-08,Tue,10:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1000
-2026-12-08,Tue,10:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,booked,moroz-1208-1000
-2026-12-08,Tue,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1000
-2026-12-08,Tue,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1000
-2026-12-08,Tue,10:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1208-1020
-2026-12-08,Tue,10:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1020
-2026-12-08,Tue,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1208-1030
-2026-12-08,Tue,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1208-1030
-2026-12-08,Tue,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1030
-2026-12-08,Tue,10:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1030
-2026-12-08,Tue,10:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,booked,moroz-1208-1030
-2026-12-08,Tue,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1030
-2026-12-08,Tue,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1030
-2026-12-08,Tue,10:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1040
-2026-12-08,Tue,10:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1040
-2026-12-08,Tue,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1208-1100
-2026-12-08,Tue,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1208-1100
-2026-12-08,Tue,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1100
-2026-12-08,Tue,11:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1100
-2026-12-08,Tue,11:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1208-1100
-2026-12-08,Tue,11:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1100
-2026-12-08,Tue,11:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-1100
-2026-12-08,Tue,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1100
-2026-12-08,Tue,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1100
-2026-12-08,Tue,11:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1120
-2026-12-08,Tue,11:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1208-1120
-2026-12-08,Tue,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-1130
-2026-12-08,Tue,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1208-1130
-2026-12-08,Tue,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1130
-2026-12-08,Tue,11:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1208-1130
-2026-12-08,Tue,11:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-1130
-2026-12-08,Tue,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1130
-2026-12-08,Tue,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1208-1130
-2026-12-08,Tue,11:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1140
-2026-12-08,Tue,11:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1140
-2026-12-08,Tue,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-1200
-2026-12-08,Tue,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1208-1200
-2026-12-08,Tue,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1200
-2026-12-08,Tue,12:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1208-1200
-2026-12-08,Tue,12:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1200
-2026-12-08,Tue,12:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1200
-2026-12-08,Tue,12:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-1200
-2026-12-08,Tue,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1200
-2026-12-08,Tue,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1200
-2026-12-08,Tue,12:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1220
-2026-12-08,Tue,12:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1220
-2026-12-08,Tue,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1208-1230
-2026-12-08,Tue,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1208-1230
-2026-12-08,Tue,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1230
-2026-12-08,Tue,12:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1230
-2026-12-08,Tue,12:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-1230
-2026-12-08,Tue,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1230
-2026-12-08,Tue,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1230
-2026-12-08,Tue,12:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1240
-2026-12-08,Tue,12:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1240
-2026-12-08,Tue,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1208-1300
-2026-12-08,Tue,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1208-1300
-2026-12-08,Tue,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1300
-2026-12-08,Tue,13:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1300
-2026-12-08,Tue,13:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1208-1300
-2026-12-08,Tue,13:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1300
-2026-12-08,Tue,13:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-1300
-2026-12-08,Tue,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1208-1300
-2026-12-08,Tue,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1300
-2026-12-08,Tue,13:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1208-1320
-2026-12-08,Tue,13:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1320
-2026-12-08,Tue,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1208-1330
-2026-12-08,Tue,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1208-1330
-2026-12-08,Tue,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1330
-2026-12-08,Tue,13:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1208-1330
-2026-12-08,Tue,13:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-1330
-2026-12-08,Tue,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1330
-2026-12-08,Tue,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1330
-2026-12-08,Tue,13:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1340
-2026-12-08,Tue,13:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1340
-2026-12-08,Tue,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-1400
-2026-12-08,Tue,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1208-1400
-2026-12-08,Tue,14:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1400
-2026-12-08,Tue,14:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1208-1400
-2026-12-08,Tue,14:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1400
-2026-12-08,Tue,14:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-1400
-2026-12-08,Tue,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1400
-2026-12-08,Tue,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1208-1400
-2026-12-08,Tue,14:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1208-1420
-2026-12-08,Tue,14:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1420
-2026-12-08,Tue,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-1430
-2026-12-08,Tue,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1430
-2026-12-08,Tue,14:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1208-1430
-2026-12-08,Tue,14:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1208-1430
-2026-12-08,Tue,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1430
-2026-12-08,Tue,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1208-1430
-2026-12-08,Tue,14:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1440
-2026-12-08,Tue,14:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1440
-2026-12-08,Tue,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-1500
-2026-12-08,Tue,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1500
-2026-12-08,Tue,15:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1500
-2026-12-08,Tue,15:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1500
-2026-12-08,Tue,15:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1500
-2026-12-08,Tue,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1500
-2026-12-08,Tue,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1500
-2026-12-08,Tue,15:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1520
-2026-12-08,Tue,15:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1520
-2026-12-08,Tue,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-1530
-2026-12-08,Tue,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1208-1530
-2026-12-08,Tue,15:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1530
-2026-12-08,Tue,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1530
-2026-12-08,Tue,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1208-1530
-2026-12-08,Tue,15:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1540
-2026-12-08,Tue,15:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1208-1540
-2026-12-08,Tue,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1208-1600
-2026-12-08,Tue,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1208-1600
-2026-12-08,Tue,16:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1600
-2026-12-08,Tue,16:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1600
-2026-12-08,Tue,16:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1600
-2026-12-08,Tue,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1600
-2026-12-08,Tue,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1600
-2026-12-08,Tue,16:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1620
-2026-12-08,Tue,16:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1620
-2026-12-08,Tue,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1208-1630
-2026-12-08,Tue,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1208-1630
-2026-12-08,Tue,16:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1208-1630
-2026-12-08,Tue,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1208-1630
-2026-12-08,Tue,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1208-1630
-2026-12-08,Tue,16:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1208-1640
-2026-12-08,Tue,16:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1208-1640
-2026-12-08,Tue,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1208-1700
-2026-12-08,Tue,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1208-1730
-2026-12-09,Wed,08:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-0800
-2026-12-09,Wed,08:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-0800
-2026-12-09,Wed,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-0800
-2026-12-09,Wed,08:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-0820
-2026-12-09,Wed,08:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-0820
-2026-12-09,Wed,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1209-0830
-2026-12-09,Wed,08:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-0840
-2026-12-09,Wed,08:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-0840
-2026-12-09,Wed,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-0900
-2026-12-09,Wed,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1209-0900
-2026-12-09,Wed,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1209-0900
-2026-12-09,Wed,09:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-0900
-2026-12-09,Wed,09:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-0900
-2026-12-09,Wed,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-0900
-2026-12-09,Wed,09:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-0920
-2026-12-09,Wed,09:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1209-0920
-2026-12-09,Wed,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-0930
-2026-12-09,Wed,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1209-0930
-2026-12-09,Wed,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1209-0930
-2026-12-09,Wed,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1209-0930
-2026-12-09,Wed,09:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-0940
-2026-12-09,Wed,09:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-0940
-2026-12-09,Wed,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1209-1000
-2026-12-09,Wed,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1209-1000
-2026-12-09,Wed,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1209-1000
-2026-12-09,Wed,10:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-1000
-2026-12-09,Wed,10:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1000
-2026-12-09,Wed,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1000
-2026-12-09,Wed,10:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1209-1000
-2026-12-09,Wed,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1209-1000
-2026-12-09,Wed,10:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1020
-2026-12-09,Wed,10:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1020
-2026-12-09,Wed,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1030
-2026-12-09,Wed,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1209-1030
-2026-12-09,Wed,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1209-1030
-2026-12-09,Wed,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1030
-2026-12-09,Wed,10:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1209-1030
-2026-12-09,Wed,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1030
-2026-12-09,Wed,10:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1040
-2026-12-09,Wed,10:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1209-1040
-2026-12-09,Wed,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1100
-2026-12-09,Wed,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1209-1100
-2026-12-09,Wed,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1209-1100
-2026-12-09,Wed,11:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-1100
-2026-12-09,Wed,11:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1100
-2026-12-09,Wed,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1209-1100
-2026-12-09,Wed,11:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1209-1100
-2026-12-09,Wed,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1100
-2026-12-09,Wed,11:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1120
-2026-12-09,Wed,11:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1209-1120
-2026-12-09,Wed,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1130
-2026-12-09,Wed,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1209-1130
-2026-12-09,Wed,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1209-1130
-2026-12-09,Wed,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1209-1130
-2026-12-09,Wed,11:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1209-1130
-2026-12-09,Wed,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1130
-2026-12-09,Wed,11:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1140
-2026-12-09,Wed,11:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1140
-2026-12-09,Wed,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1209-1200
-2026-12-09,Wed,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1209-1200
-2026-12-09,Wed,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1209-1200
-2026-12-09,Wed,12:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1200
-2026-12-09,Wed,12:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1200
-2026-12-09,Wed,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1200
-2026-12-09,Wed,12:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1209-1200
-2026-12-09,Wed,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1200
-2026-12-09,Wed,12:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-1220
-2026-12-09,Wed,12:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1220
-2026-12-09,Wed,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1230
-2026-12-09,Wed,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1209-1230
-2026-12-09,Wed,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1209-1230
-2026-12-09,Wed,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1230
-2026-12-09,Wed,12:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1209-1230
-2026-12-09,Wed,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1230
-2026-12-09,Wed,12:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-1240
-2026-12-09,Wed,12:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1240
-2026-12-09,Wed,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1209-1300
-2026-12-09,Wed,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1209-1300
-2026-12-09,Wed,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1209-1300
-2026-12-09,Wed,13:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1300
-2026-12-09,Wed,13:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1209-1300
-2026-12-09,Wed,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1300
-2026-12-09,Wed,13:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1209-1300
-2026-12-09,Wed,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1300
-2026-12-09,Wed,13:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1320
-2026-12-09,Wed,13:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1320
-2026-12-09,Wed,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1330
-2026-12-09,Wed,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1209-1330
-2026-12-09,Wed,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1209-1330
-2026-12-09,Wed,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1330
-2026-12-09,Wed,13:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1209-1330
-2026-12-09,Wed,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1209-1330
-2026-12-09,Wed,13:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-1340
-2026-12-09,Wed,13:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1340
-2026-12-09,Wed,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1400
-2026-12-09,Wed,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1209-1400
-2026-12-09,Wed,14:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1400
-2026-12-09,Wed,14:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1400
-2026-12-09,Wed,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1400
-2026-12-09,Wed,14:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,booked,shevchuk-1209-1400
-2026-12-09,Wed,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1400
-2026-12-09,Wed,14:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1420
-2026-12-09,Wed,14:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1420
-2026-12-09,Wed,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1430
-2026-12-09,Wed,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1209-1430
-2026-12-09,Wed,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1430
-2026-12-09,Wed,14:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1209-1430
-2026-12-09,Wed,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1430
-2026-12-09,Wed,14:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1440
-2026-12-09,Wed,14:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1440
-2026-12-09,Wed,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1500
-2026-12-09,Wed,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1209-1500
-2026-12-09,Wed,15:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1500
-2026-12-09,Wed,15:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1500
-2026-12-09,Wed,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1209-1500
-2026-12-09,Wed,15:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1209-1500
-2026-12-09,Wed,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1500
-2026-12-09,Wed,15:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1520
-2026-12-09,Wed,15:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1520
-2026-12-09,Wed,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1530
-2026-12-09,Wed,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1209-1530
-2026-12-09,Wed,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1209-1530
-2026-12-09,Wed,15:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1209-1530
-2026-12-09,Wed,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1209-1530
-2026-12-09,Wed,15:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-1540
-2026-12-09,Wed,15:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1540
-2026-12-09,Wed,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1600
-2026-12-09,Wed,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1209-1600
-2026-12-09,Wed,16:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1600
-2026-12-09,Wed,16:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1209-1600
-2026-12-09,Wed,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1600
-2026-12-09,Wed,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1209-1600
-2026-12-09,Wed,16:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1209-1620
-2026-12-09,Wed,16:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1620
-2026-12-09,Wed,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1209-1630
-2026-12-09,Wed,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1209-1630
-2026-12-09,Wed,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1209-1630
-2026-12-09,Wed,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1209-1630
-2026-12-09,Wed,16:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1209-1640
-2026-12-09,Wed,16:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1209-1640
-2026-12-09,Wed,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1700
-2026-12-09,Wed,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1209-1730
-2026-12-10,Thu,08:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-0800
-2026-12-10,Thu,08:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-0800
-2026-12-10,Thu,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-0800
-2026-12-10,Thu,08:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-0820
-2026-12-10,Thu,08:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-0820
-2026-12-10,Thu,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-0830
-2026-12-10,Thu,08:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-0840
-2026-12-10,Thu,08:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-0840
-2026-12-10,Thu,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-0900
-2026-12-10,Thu,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1210-0900
-2026-12-10,Thu,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1210-0900
-2026-12-10,Thu,09:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-0900
-2026-12-10,Thu,09:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-0900
-2026-12-10,Thu,09:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,booked,moroz-1210-0900
-2026-12-10,Thu,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-0900
-2026-12-10,Thu,09:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-0920
-2026-12-10,Thu,09:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-0920
-2026-12-10,Thu,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1210-0930
-2026-12-10,Thu,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1210-0930
-2026-12-10,Thu,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-0930
-2026-12-10,Thu,09:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1210-0930
-2026-12-10,Thu,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1210-0930
-2026-12-10,Thu,09:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-0940
-2026-12-10,Thu,09:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-0940
-2026-12-10,Thu,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1210-1000
-2026-12-10,Thu,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1210-1000
-2026-12-10,Thu,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1210-1000
-2026-12-10,Thu,10:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1000
-2026-12-10,Thu,10:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1000
-2026-12-10,Thu,10:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1210-1000
-2026-12-10,Thu,10:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1210-1000
-2026-12-10,Thu,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1000
-2026-12-10,Thu,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1000
-2026-12-10,Thu,10:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1020
-2026-12-10,Thu,10:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1020
-2026-12-10,Thu,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1210-1030
-2026-12-10,Thu,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1210-1030
-2026-12-10,Thu,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1210-1030
-2026-12-10,Thu,10:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1210-1030
-2026-12-10,Thu,10:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1210-1030
-2026-12-10,Thu,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1030
-2026-12-10,Thu,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1210-1030
-2026-12-10,Thu,10:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1040
-2026-12-10,Thu,10:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1040
-2026-12-10,Thu,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-1100
-2026-12-10,Thu,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1210-1100
-2026-12-10,Thu,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1100
-2026-12-10,Thu,11:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1100
-2026-12-10,Thu,11:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1100
-2026-12-10,Thu,11:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1210-1100
-2026-12-10,Thu,11:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,booked,moroz-1210-1100
-2026-12-10,Thu,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1100
-2026-12-10,Thu,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1100
-2026-12-10,Thu,11:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1120
-2026-12-10,Thu,11:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1120
-2026-12-10,Thu,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-1130
-2026-12-10,Thu,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1210-1130
-2026-12-10,Thu,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1130
-2026-12-10,Thu,11:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1210-1130
-2026-12-10,Thu,11:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1210-1130
-2026-12-10,Thu,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1130
-2026-12-10,Thu,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1210-1130
-2026-12-10,Thu,11:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1140
-2026-12-10,Thu,11:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1140
-2026-12-10,Thu,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-1200
-2026-12-10,Thu,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1210-1200
-2026-12-10,Thu,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1200
-2026-12-10,Thu,12:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1200
-2026-12-10,Thu,12:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1200
-2026-12-10,Thu,12:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1210-1200
-2026-12-10,Thu,12:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,booked,moroz-1210-1200
-2026-12-10,Thu,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1200
-2026-12-10,Thu,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1200
-2026-12-10,Thu,12:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1220
-2026-12-10,Thu,12:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1220
-2026-12-10,Thu,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1210-1230
-2026-12-10,Thu,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1210-1230
-2026-12-10,Thu,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1210-1230
-2026-12-10,Thu,12:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1210-1230
-2026-12-10,Thu,12:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1210-1230
-2026-12-10,Thu,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1230
-2026-12-10,Thu,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1230
-2026-12-10,Thu,12:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1240
-2026-12-10,Thu,12:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1240
-2026-12-10,Thu,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1210-1300
-2026-12-10,Thu,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1210-1300
-2026-12-10,Thu,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1210-1300
-2026-12-10,Thu,13:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1300
-2026-12-10,Thu,13:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1300
-2026-12-10,Thu,13:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1210-1300
-2026-12-10,Thu,13:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1210-1300
-2026-12-10,Thu,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1300
-2026-12-10,Thu,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1300
-2026-12-10,Thu,13:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1320
-2026-12-10,Thu,13:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1320
-2026-12-10,Thu,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-1330
-2026-12-10,Thu,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1210-1330
-2026-12-10,Thu,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1330
-2026-12-10,Thu,13:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1210-1330
-2026-12-10,Thu,13:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1210-1330
-2026-12-10,Thu,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1330
-2026-12-10,Thu,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1330
-2026-12-10,Thu,13:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1340
-2026-12-10,Thu,13:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1340
-2026-12-10,Thu,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1210-1400
-2026-12-10,Thu,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1400
-2026-12-10,Thu,14:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1400
-2026-12-10,Thu,14:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1400
-2026-12-10,Thu,14:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1210-1400
-2026-12-10,Thu,14:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,booked,moroz-1210-1400
-2026-12-10,Thu,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1400
-2026-12-10,Thu,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1400
-2026-12-10,Thu,14:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1420
-2026-12-10,Thu,14:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1420
-2026-12-10,Thu,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1210-1430
-2026-12-10,Thu,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1430
-2026-12-10,Thu,14:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1210-1430
-2026-12-10,Thu,14:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,booked,moroz-1210-1430
-2026-12-10,Thu,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1430
-2026-12-10,Thu,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1430
-2026-12-10,Thu,14:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1440
-2026-12-10,Thu,14:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1440
-2026-12-10,Thu,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-1500
-2026-12-10,Thu,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1500
-2026-12-10,Thu,15:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1500
-2026-12-10,Thu,15:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1500
-2026-12-10,Thu,15:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1210-1500
-2026-12-10,Thu,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1500
-2026-12-10,Thu,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1500
-2026-12-10,Thu,15:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1520
-2026-12-10,Thu,15:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1520
-2026-12-10,Thu,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-1530
-2026-12-10,Thu,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1530
-2026-12-10,Thu,15:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1210-1530
-2026-12-10,Thu,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1530
-2026-12-10,Thu,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1210-1530
-2026-12-10,Thu,15:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1540
-2026-12-10,Thu,15:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1540
-2026-12-10,Thu,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-1600
-2026-12-10,Thu,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1600
-2026-12-10,Thu,16:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1600
-2026-12-10,Thu,16:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1210-1600
-2026-12-10,Thu,16:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1210-1600
-2026-12-10,Thu,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1600
-2026-12-10,Thu,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1600
-2026-12-10,Thu,16:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1210-1620
-2026-12-10,Thu,16:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1620
-2026-12-10,Thu,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1210-1630
-2026-12-10,Thu,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1210-1630
-2026-12-10,Thu,16:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1210-1630
-2026-12-10,Thu,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1210-1630
-2026-12-10,Thu,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1210-1630
-2026-12-10,Thu,16:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1210-1640
-2026-12-10,Thu,16:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1210-1640
-2026-12-10,Thu,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1700
-2026-12-10,Thu,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1210-1730
-2026-12-11,Fri,08:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1211-0800
-2026-12-11,Fri,08:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1211-0800
-2026-12-11,Fri,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-0800
-2026-12-11,Fri,08:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-0820
-2026-12-11,Fri,08:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-0820
-2026-12-11,Fri,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1211-0830
-2026-12-11,Fri,08:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1211-0840
-2026-12-11,Fri,08:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1211-0840
-2026-12-11,Fri,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-0900
-2026-12-11,Fri,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1211-0900
-2026-12-11,Fri,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-0900
-2026-12-11,Fri,09:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-0900
-2026-12-11,Fri,09:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-0900
-2026-12-11,Fri,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-0900
-2026-12-11,Fri,09:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-0920
-2026-12-11,Fri,09:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-0920
-2026-12-11,Fri,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-0930
-2026-12-11,Fri,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1211-0930
-2026-12-11,Fri,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-0930
-2026-12-11,Fri,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-0930
-2026-12-11,Fri,09:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-0940
-2026-12-11,Fri,09:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-0940
-2026-12-11,Fri,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1211-1000
-2026-12-11,Fri,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1211-1000
-2026-12-11,Fri,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-1000
-2026-12-11,Fri,10:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1211-1000
-2026-12-11,Fri,10:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1000
-2026-12-11,Fri,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1211-1000
-2026-12-11,Fri,10:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1000
-2026-12-11,Fri,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1211-1000
-2026-12-11,Fri,10:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1020
-2026-12-11,Fri,10:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1211-1020
-2026-12-11,Fri,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-1030
-2026-12-11,Fri,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1211-1030
-2026-12-11,Fri,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-1030
-2026-12-11,Fri,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1030
-2026-12-11,Fri,10:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1030
-2026-12-11,Fri,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1030
-2026-12-11,Fri,10:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1040
-2026-12-11,Fri,10:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1040
-2026-12-11,Fri,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1211-1100
-2026-12-11,Fri,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1211-1100
-2026-12-11,Fri,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1211-1100
-2026-12-11,Fri,11:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1100
-2026-12-11,Fri,11:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1100
-2026-12-11,Fri,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1100
-2026-12-11,Fri,11:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1100
-2026-12-11,Fri,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1100
-2026-12-11,Fri,11:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1120
-2026-12-11,Fri,11:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1120
-2026-12-11,Fri,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-1130
-2026-12-11,Fri,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1211-1130
-2026-12-11,Fri,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1211-1130
-2026-12-11,Fri,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1130
-2026-12-11,Fri,11:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1130
-2026-12-11,Fri,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1130
-2026-12-11,Fri,11:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1140
-2026-12-11,Fri,11:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1140
-2026-12-11,Fri,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1211-1200
-2026-12-11,Fri,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1211-1200
-2026-12-11,Fri,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1211-1200
-2026-12-11,Fri,12:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1211-1200
-2026-12-11,Fri,12:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1211-1200
-2026-12-11,Fri,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1211-1200
-2026-12-11,Fri,12:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1200
-2026-12-11,Fri,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1200
-2026-12-11,Fri,12:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1220
-2026-12-11,Fri,12:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1211-1220
-2026-12-11,Fri,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1211-1230
-2026-12-11,Fri,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1211-1230
-2026-12-11,Fri,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1211-1230
-2026-12-11,Fri,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1211-1230
-2026-12-11,Fri,12:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1230
-2026-12-11,Fri,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1211-1230
-2026-12-11,Fri,12:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1240
-2026-12-11,Fri,12:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1211-1240
-2026-12-11,Fri,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-1300
-2026-12-11,Fri,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,booked,ivanova-1211-1300
-2026-12-11,Fri,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-1300
-2026-12-11,Fri,13:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1300
-2026-12-11,Fri,13:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1300
-2026-12-11,Fri,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1300
-2026-12-11,Fri,13:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1300
-2026-12-11,Fri,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1300
-2026-12-11,Fri,13:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1320
-2026-12-11,Fri,13:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1320
-2026-12-11,Fri,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-1330
-2026-12-11,Fri,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,MedLife Center,free,ivanova-1211-1330
-2026-12-11,Fri,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-1330
-2026-12-11,Fri,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1330
-2026-12-11,Fri,13:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1330
-2026-12-11,Fri,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1211-1330
-2026-12-11,Fri,13:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1340
-2026-12-11,Fri,13:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1211-1340
-2026-12-11,Fri,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1211-1400
-2026-12-11,Fri,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1211-1400
-2026-12-11,Fri,14:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1400
-2026-12-11,Fri,14:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1400
-2026-12-11,Fri,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1211-1400
-2026-12-11,Fri,14:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1400
-2026-12-11,Fri,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,booked,tkach-1211-1400
-2026-12-11,Fri,14:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1420
-2026-12-11,Fri,14:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1420
-2026-12-11,Fri,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-1430
-2026-12-11,Fri,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-1430
-2026-12-11,Fri,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1430
-2026-12-11,Fri,14:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1430
-2026-12-11,Fri,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1430
-2026-12-11,Fri,14:40,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1211-1440
-2026-12-11,Fri,14:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1440
-2026-12-11,Fri,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1211-1500
-2026-12-11,Fri,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-1500
-2026-12-11,Fri,15:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1211-1500
-2026-12-11,Fri,15:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1500
-2026-12-11,Fri,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1500
-2026-12-11,Fri,15:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1500
-2026-12-11,Fri,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1500
-2026-12-11,Fri,15:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1520
-2026-12-11,Fri,15:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1211-1520
-2026-12-11,Fri,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-1530
-2026-12-11,Fri,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-1530
-2026-12-11,Fri,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1530
-2026-12-11,Fri,15:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,MedLife Center,free,shevchuk-1211-1530
-2026-12-11,Fri,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1530
-2026-12-11,Fri,15:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1540
-2026-12-11,Fri,15:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1540
-2026-12-11,Fri,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1211-1600
-2026-12-11,Fri,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,booked,kovalenko-1211-1600
-2026-12-11,Fri,16:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1600
-2026-12-11,Fri,16:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1600
-2026-12-11,Fri,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1600
-2026-12-11,Fri,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1600
-2026-12-11,Fri,16:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1211-1620
-2026-12-11,Fri,16:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1620
-2026-12-11,Fri,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1211-1630
-2026-12-11,Fri,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),MedLife Center,free,kovalenko-1211-1630
-2026-12-11,Fri,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1211-1630
-2026-12-11,Fri,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1630
-2026-12-11,Fri,16:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1211-1640
-2026-12-11,Fri,16:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1211-1640
-2026-12-11,Fri,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1700
-2026-12-11,Fri,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,MedLife Center,free,tkach-1211-1730
-2026-12-12,Sat,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1212-0900
-2026-12-12,Sat,09:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-0900
-2026-12-12,Sat,09:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1212-0900
-2026-12-12,Sat,09:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1212-0900
-2026-12-12,Sat,09:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-0900
-2026-12-12,Sat,09:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1212-0900
-2026-12-12,Sat,09:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-0920
-2026-12-12,Sat,09:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1212-0920
-2026-12-12,Sat,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1212-0930
-2026-12-12,Sat,09:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1212-0930
-2026-12-12,Sat,09:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-0930
-2026-12-12,Sat,09:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1212-0930
-2026-12-12,Sat,09:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-0940
-2026-12-12,Sat,09:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1212-0940
-2026-12-12,Sat,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1212-1000
-2026-12-12,Sat,10:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1212-1000
-2026-12-12,Sat,10:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1212-1000
-2026-12-12,Sat,10:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1212-1000
-2026-12-12,Sat,10:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-1000
-2026-12-12,Sat,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1212-1000
-2026-12-12,Sat,10:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-1020
-2026-12-12,Sat,10:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1212-1020
-2026-12-12,Sat,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1212-1030
-2026-12-12,Sat,10:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1212-1030
-2026-12-12,Sat,10:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-1030
-2026-12-12,Sat,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1212-1030
-2026-12-12,Sat,10:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-1040
-2026-12-12,Sat,10:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1212-1040
-2026-12-12,Sat,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,booked,bondar-1212-1100
-2026-12-12,Sat,11:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1212-1100
-2026-12-12,Sat,11:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1212-1100
-2026-12-12,Sat,11:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1212-1100
-2026-12-12,Sat,11:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-1100
-2026-12-12,Sat,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1212-1100
-2026-12-12,Sat,11:20,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1212-1120
-2026-12-12,Sat,11:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1212-1120
-2026-12-12,Sat,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1212-1130
-2026-12-12,Sat,11:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1212-1130
-2026-12-12,Sat,11:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,booked,moroz-1212-1130
-2026-12-12,Sat,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1212-1130
-2026-12-12,Sat,11:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-1140
-2026-12-12,Sat,11:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1212-1140
-2026-12-12,Sat,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1212-1200
-2026-12-12,Sat,12:00,lab_center,Laboratory (Center),Lab,MedLife Center,booked,lab_center-1212-1200
-2026-12-12,Sat,12:00,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1212-1200
-2026-12-12,Sat,12:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,booked,lytvyn-1212-1200
-2026-12-12,Sat,12:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-1200
-2026-12-12,Sat,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,free,petrenko-1212-1200
-2026-12-12,Sat,12:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-1220
-2026-12-12,Sat,12:20,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,free,lab_left-1212-1220
-2026-12-12,Sat,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),MedLife Left Bank,free,bondar-1212-1230
-2026-12-12,Sat,12:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,MedLife Left Bank,free,lytvyn-1212-1230
-2026-12-12,Sat,12:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-1230
-2026-12-12,Sat,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,MedLife Left Bank,booked,petrenko-1212-1230
-2026-12-12,Sat,12:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-1240
-2026-12-12,Sat,12:40,lab_left,Laboratory (Left Bank),Lab,MedLife Left Bank,booked,lab_left-1212-1240
-2026-12-12,Sat,13:00,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-1300
-2026-12-12,Sat,13:00,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-1300
-2026-12-12,Sat,13:20,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-1320
-2026-12-12,Sat,13:30,moroz,Dr. Nataliia Moroz,Gynecologist,MedLife Center,free,moroz-1212-1330
-2026-12-12,Sat,13:40,lab_center,Laboratory (Center),Lab,MedLife Center,free,lab_center-1212-1340
+2026-12-07,Mon,08:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-0800
+2026-12-07,Mon,08:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-0800
+2026-12-07,Mon,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-0800
+2026-12-07,Mon,08:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-0820
+2026-12-07,Mon,08:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-0820
+2026-12-07,Mon,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-0830
+2026-12-07,Mon,08:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-0840
+2026-12-07,Mon,08:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-0840
+2026-12-07,Mon,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-0900
+2026-12-07,Mon,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1207-0900
+2026-12-07,Mon,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1207-0900
+2026-12-07,Mon,09:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-0900
+2026-12-07,Mon,09:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-0900
+2026-12-07,Mon,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1207-0900
+2026-12-07,Mon,09:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-0920
+2026-12-07,Mon,09:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-0920
+2026-12-07,Mon,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-0930
+2026-12-07,Mon,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1207-0930
+2026-12-07,Mon,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-0930
+2026-12-07,Mon,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-0930
+2026-12-07,Mon,09:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-0940
+2026-12-07,Mon,09:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-0940
+2026-12-07,Mon,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1207-1000
+2026-12-07,Mon,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1207-1000
+2026-12-07,Mon,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1207-1000
+2026-12-07,Mon,10:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1000
+2026-12-07,Mon,10:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1000
+2026-12-07,Mon,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1207-1000
+2026-12-07,Mon,10:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1207-1000
+2026-12-07,Mon,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1000
+2026-12-07,Mon,10:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1020
+2026-12-07,Mon,10:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1020
+2026-12-07,Mon,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1030
+2026-12-07,Mon,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1207-1030
+2026-12-07,Mon,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-1030
+2026-12-07,Mon,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1030
+2026-12-07,Mon,10:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1030
+2026-12-07,Mon,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1030
+2026-12-07,Mon,10:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1040
+2026-12-07,Mon,10:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1040
+2026-12-07,Mon,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1100
+2026-12-07,Mon,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1207-1100
+2026-12-07,Mon,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-1100
+2026-12-07,Mon,11:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1100
+2026-12-07,Mon,11:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1100
+2026-12-07,Mon,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1207-1100
+2026-12-07,Mon,11:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1207-1100
+2026-12-07,Mon,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1100
+2026-12-07,Mon,11:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1120
+2026-12-07,Mon,11:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1120
+2026-12-07,Mon,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1130
+2026-12-07,Mon,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1207-1130
+2026-12-07,Mon,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1207-1130
+2026-12-07,Mon,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1207-1130
+2026-12-07,Mon,11:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1130
+2026-12-07,Mon,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1130
+2026-12-07,Mon,11:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1140
+2026-12-07,Mon,11:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1140
+2026-12-07,Mon,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1200
+2026-12-07,Mon,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1207-1200
+2026-12-07,Mon,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1207-1200
+2026-12-07,Mon,12:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1200
+2026-12-07,Mon,12:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1200
+2026-12-07,Mon,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1200
+2026-12-07,Mon,12:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1207-1200
+2026-12-07,Mon,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1200
+2026-12-07,Mon,12:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1220
+2026-12-07,Mon,12:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1220
+2026-12-07,Mon,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1230
+2026-12-07,Mon,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1207-1230
+2026-12-07,Mon,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1207-1230
+2026-12-07,Mon,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1230
+2026-12-07,Mon,12:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1230
+2026-12-07,Mon,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1230
+2026-12-07,Mon,12:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1240
+2026-12-07,Mon,12:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1240
+2026-12-07,Mon,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1300
+2026-12-07,Mon,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1207-1300
+2026-12-07,Mon,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-1300
+2026-12-07,Mon,13:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1300
+2026-12-07,Mon,13:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1300
+2026-12-07,Mon,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1300
+2026-12-07,Mon,13:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1300
+2026-12-07,Mon,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1300
+2026-12-07,Mon,13:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1320
+2026-12-07,Mon,13:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1320
+2026-12-07,Mon,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1330
+2026-12-07,Mon,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1207-1330
+2026-12-07,Mon,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-1330
+2026-12-07,Mon,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1330
+2026-12-07,Mon,13:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1330
+2026-12-07,Mon,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1330
+2026-12-07,Mon,13:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1340
+2026-12-07,Mon,13:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1340
+2026-12-07,Mon,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1207-1400
+2026-12-07,Mon,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-1400
+2026-12-07,Mon,14:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1400
+2026-12-07,Mon,14:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1400
+2026-12-07,Mon,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1400
+2026-12-07,Mon,14:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1400
+2026-12-07,Mon,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1207-1400
+2026-12-07,Mon,14:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1420
+2026-12-07,Mon,14:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1420
+2026-12-07,Mon,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1430
+2026-12-07,Mon,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-1430
+2026-12-07,Mon,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1430
+2026-12-07,Mon,14:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1430
+2026-12-07,Mon,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1430
+2026-12-07,Mon,14:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1440
+2026-12-07,Mon,14:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1440
+2026-12-07,Mon,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1207-1500
+2026-12-07,Mon,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-1500
+2026-12-07,Mon,15:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1500
+2026-12-07,Mon,15:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1500
+2026-12-07,Mon,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1500
+2026-12-07,Mon,15:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1500
+2026-12-07,Mon,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1500
+2026-12-07,Mon,15:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1520
+2026-12-07,Mon,15:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1520
+2026-12-07,Mon,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1207-1530
+2026-12-07,Mon,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1207-1530
+2026-12-07,Mon,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1207-1530
+2026-12-07,Mon,15:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1207-1530
+2026-12-07,Mon,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1530
+2026-12-07,Mon,15:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1540
+2026-12-07,Mon,15:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1540
+2026-12-07,Mon,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1207-1600
+2026-12-07,Mon,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1207-1600
+2026-12-07,Mon,16:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1600
+2026-12-07,Mon,16:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1207-1600
+2026-12-07,Mon,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1207-1600
+2026-12-07,Mon,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1207-1600
+2026-12-07,Mon,16:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1207-1620
+2026-12-07,Mon,16:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1620
+2026-12-07,Mon,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1207-1630
+2026-12-07,Mon,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1207-1630
+2026-12-07,Mon,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1207-1630
+2026-12-07,Mon,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1630
+2026-12-07,Mon,16:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1207-1640
+2026-12-07,Mon,16:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1207-1640
+2026-12-07,Mon,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1207-1700
+2026-12-07,Mon,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1207-1730
+2026-12-08,Tue,08:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-0800
+2026-12-08,Tue,08:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1208-0800
+2026-12-08,Tue,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1208-0800
+2026-12-08,Tue,08:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-0820
+2026-12-08,Tue,08:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1208-0820
+2026-12-08,Tue,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1208-0830
+2026-12-08,Tue,08:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-0840
+2026-12-08,Tue,08:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-0840
+2026-12-08,Tue,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1208-0900
+2026-12-08,Tue,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1208-0900
+2026-12-08,Tue,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-0900
+2026-12-08,Tue,09:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1208-0900
+2026-12-08,Tue,09:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-0900
+2026-12-08,Tue,09:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-0900
+2026-12-08,Tue,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-0900
+2026-12-08,Tue,09:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-0920
+2026-12-08,Tue,09:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-0920
+2026-12-08,Tue,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-0930
+2026-12-08,Tue,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1208-0930
+2026-12-08,Tue,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1208-0930
+2026-12-08,Tue,09:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-0930
+2026-12-08,Tue,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-0930
+2026-12-08,Tue,09:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-0940
+2026-12-08,Tue,09:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-0940
+2026-12-08,Tue,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-1000
+2026-12-08,Tue,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1208-1000
+2026-12-08,Tue,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1208-1000
+2026-12-08,Tue,10:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1000
+2026-12-08,Tue,10:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1000
+2026-12-08,Tue,10:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1000
+2026-12-08,Tue,10:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,booked,moroz-1208-1000
+2026-12-08,Tue,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1000
+2026-12-08,Tue,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1000
+2026-12-08,Tue,10:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1208-1020
+2026-12-08,Tue,10:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1020
+2026-12-08,Tue,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1208-1030
+2026-12-08,Tue,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1208-1030
+2026-12-08,Tue,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1030
+2026-12-08,Tue,10:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1030
+2026-12-08,Tue,10:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,booked,moroz-1208-1030
+2026-12-08,Tue,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1030
+2026-12-08,Tue,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1030
+2026-12-08,Tue,10:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1040
+2026-12-08,Tue,10:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1040
+2026-12-08,Tue,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1208-1100
+2026-12-08,Tue,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1208-1100
+2026-12-08,Tue,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1100
+2026-12-08,Tue,11:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1100
+2026-12-08,Tue,11:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1208-1100
+2026-12-08,Tue,11:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1100
+2026-12-08,Tue,11:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-1100
+2026-12-08,Tue,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1100
+2026-12-08,Tue,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1100
+2026-12-08,Tue,11:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1120
+2026-12-08,Tue,11:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1208-1120
+2026-12-08,Tue,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-1130
+2026-12-08,Tue,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1208-1130
+2026-12-08,Tue,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1130
+2026-12-08,Tue,11:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1208-1130
+2026-12-08,Tue,11:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-1130
+2026-12-08,Tue,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1130
+2026-12-08,Tue,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1208-1130
+2026-12-08,Tue,11:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1140
+2026-12-08,Tue,11:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1140
+2026-12-08,Tue,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-1200
+2026-12-08,Tue,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1208-1200
+2026-12-08,Tue,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1200
+2026-12-08,Tue,12:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1208-1200
+2026-12-08,Tue,12:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1200
+2026-12-08,Tue,12:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1200
+2026-12-08,Tue,12:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-1200
+2026-12-08,Tue,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1200
+2026-12-08,Tue,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1200
+2026-12-08,Tue,12:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1220
+2026-12-08,Tue,12:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1220
+2026-12-08,Tue,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1208-1230
+2026-12-08,Tue,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1208-1230
+2026-12-08,Tue,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1230
+2026-12-08,Tue,12:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1230
+2026-12-08,Tue,12:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-1230
+2026-12-08,Tue,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1230
+2026-12-08,Tue,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1230
+2026-12-08,Tue,12:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1240
+2026-12-08,Tue,12:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1240
+2026-12-08,Tue,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1208-1300
+2026-12-08,Tue,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1208-1300
+2026-12-08,Tue,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1300
+2026-12-08,Tue,13:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1300
+2026-12-08,Tue,13:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1208-1300
+2026-12-08,Tue,13:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1300
+2026-12-08,Tue,13:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-1300
+2026-12-08,Tue,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1208-1300
+2026-12-08,Tue,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1300
+2026-12-08,Tue,13:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1208-1320
+2026-12-08,Tue,13:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1320
+2026-12-08,Tue,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1208-1330
+2026-12-08,Tue,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1208-1330
+2026-12-08,Tue,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1330
+2026-12-08,Tue,13:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1208-1330
+2026-12-08,Tue,13:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-1330
+2026-12-08,Tue,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1330
+2026-12-08,Tue,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1330
+2026-12-08,Tue,13:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1340
+2026-12-08,Tue,13:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1340
+2026-12-08,Tue,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-1400
+2026-12-08,Tue,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1208-1400
+2026-12-08,Tue,14:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1400
+2026-12-08,Tue,14:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1208-1400
+2026-12-08,Tue,14:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1400
+2026-12-08,Tue,14:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-1400
+2026-12-08,Tue,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1400
+2026-12-08,Tue,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1208-1400
+2026-12-08,Tue,14:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1208-1420
+2026-12-08,Tue,14:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1420
+2026-12-08,Tue,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-1430
+2026-12-08,Tue,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1430
+2026-12-08,Tue,14:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1208-1430
+2026-12-08,Tue,14:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1208-1430
+2026-12-08,Tue,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1430
+2026-12-08,Tue,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1208-1430
+2026-12-08,Tue,14:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1440
+2026-12-08,Tue,14:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1440
+2026-12-08,Tue,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-1500
+2026-12-08,Tue,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1500
+2026-12-08,Tue,15:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1500
+2026-12-08,Tue,15:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1500
+2026-12-08,Tue,15:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1500
+2026-12-08,Tue,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1500
+2026-12-08,Tue,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1500
+2026-12-08,Tue,15:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1520
+2026-12-08,Tue,15:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1520
+2026-12-08,Tue,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-1530
+2026-12-08,Tue,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1208-1530
+2026-12-08,Tue,15:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1530
+2026-12-08,Tue,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1530
+2026-12-08,Tue,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1208-1530
+2026-12-08,Tue,15:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1540
+2026-12-08,Tue,15:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1208-1540
+2026-12-08,Tue,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1208-1600
+2026-12-08,Tue,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1208-1600
+2026-12-08,Tue,16:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1600
+2026-12-08,Tue,16:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1600
+2026-12-08,Tue,16:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1600
+2026-12-08,Tue,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1600
+2026-12-08,Tue,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1600
+2026-12-08,Tue,16:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1620
+2026-12-08,Tue,16:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1620
+2026-12-08,Tue,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1208-1630
+2026-12-08,Tue,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1208-1630
+2026-12-08,Tue,16:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1208-1630
+2026-12-08,Tue,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1208-1630
+2026-12-08,Tue,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1208-1630
+2026-12-08,Tue,16:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1208-1640
+2026-12-08,Tue,16:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1208-1640
+2026-12-08,Tue,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1208-1700
+2026-12-08,Tue,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1208-1730
+2026-12-09,Wed,08:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-0800
+2026-12-09,Wed,08:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-0800
+2026-12-09,Wed,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-0800
+2026-12-09,Wed,08:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-0820
+2026-12-09,Wed,08:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-0820
+2026-12-09,Wed,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1209-0830
+2026-12-09,Wed,08:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-0840
+2026-12-09,Wed,08:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-0840
+2026-12-09,Wed,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-0900
+2026-12-09,Wed,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1209-0900
+2026-12-09,Wed,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1209-0900
+2026-12-09,Wed,09:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-0900
+2026-12-09,Wed,09:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-0900
+2026-12-09,Wed,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-0900
+2026-12-09,Wed,09:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-0920
+2026-12-09,Wed,09:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1209-0920
+2026-12-09,Wed,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-0930
+2026-12-09,Wed,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1209-0930
+2026-12-09,Wed,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1209-0930
+2026-12-09,Wed,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1209-0930
+2026-12-09,Wed,09:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-0940
+2026-12-09,Wed,09:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-0940
+2026-12-09,Wed,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1209-1000
+2026-12-09,Wed,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1209-1000
+2026-12-09,Wed,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1209-1000
+2026-12-09,Wed,10:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-1000
+2026-12-09,Wed,10:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1000
+2026-12-09,Wed,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1000
+2026-12-09,Wed,10:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1209-1000
+2026-12-09,Wed,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1209-1000
+2026-12-09,Wed,10:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1020
+2026-12-09,Wed,10:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1020
+2026-12-09,Wed,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1030
+2026-12-09,Wed,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1209-1030
+2026-12-09,Wed,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1209-1030
+2026-12-09,Wed,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1030
+2026-12-09,Wed,10:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1209-1030
+2026-12-09,Wed,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1030
+2026-12-09,Wed,10:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1040
+2026-12-09,Wed,10:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1209-1040
+2026-12-09,Wed,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1100
+2026-12-09,Wed,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1209-1100
+2026-12-09,Wed,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1209-1100
+2026-12-09,Wed,11:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-1100
+2026-12-09,Wed,11:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1100
+2026-12-09,Wed,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1209-1100
+2026-12-09,Wed,11:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1209-1100
+2026-12-09,Wed,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1100
+2026-12-09,Wed,11:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1120
+2026-12-09,Wed,11:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1209-1120
+2026-12-09,Wed,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1130
+2026-12-09,Wed,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1209-1130
+2026-12-09,Wed,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1209-1130
+2026-12-09,Wed,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1209-1130
+2026-12-09,Wed,11:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1209-1130
+2026-12-09,Wed,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1130
+2026-12-09,Wed,11:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1140
+2026-12-09,Wed,11:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1140
+2026-12-09,Wed,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1209-1200
+2026-12-09,Wed,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1209-1200
+2026-12-09,Wed,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1209-1200
+2026-12-09,Wed,12:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1200
+2026-12-09,Wed,12:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1200
+2026-12-09,Wed,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1200
+2026-12-09,Wed,12:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1209-1200
+2026-12-09,Wed,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1200
+2026-12-09,Wed,12:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-1220
+2026-12-09,Wed,12:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1220
+2026-12-09,Wed,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1230
+2026-12-09,Wed,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1209-1230
+2026-12-09,Wed,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1209-1230
+2026-12-09,Wed,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1230
+2026-12-09,Wed,12:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1209-1230
+2026-12-09,Wed,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1230
+2026-12-09,Wed,12:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-1240
+2026-12-09,Wed,12:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1240
+2026-12-09,Wed,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1209-1300
+2026-12-09,Wed,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1209-1300
+2026-12-09,Wed,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1209-1300
+2026-12-09,Wed,13:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1300
+2026-12-09,Wed,13:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1209-1300
+2026-12-09,Wed,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1300
+2026-12-09,Wed,13:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1209-1300
+2026-12-09,Wed,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1300
+2026-12-09,Wed,13:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1320
+2026-12-09,Wed,13:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1320
+2026-12-09,Wed,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1330
+2026-12-09,Wed,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1209-1330
+2026-12-09,Wed,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1209-1330
+2026-12-09,Wed,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1330
+2026-12-09,Wed,13:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1209-1330
+2026-12-09,Wed,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1209-1330
+2026-12-09,Wed,13:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-1340
+2026-12-09,Wed,13:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1340
+2026-12-09,Wed,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1400
+2026-12-09,Wed,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1209-1400
+2026-12-09,Wed,14:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1400
+2026-12-09,Wed,14:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1400
+2026-12-09,Wed,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1400
+2026-12-09,Wed,14:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,booked,shevchuk-1209-1400
+2026-12-09,Wed,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1400
+2026-12-09,Wed,14:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1420
+2026-12-09,Wed,14:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1420
+2026-12-09,Wed,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1430
+2026-12-09,Wed,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1209-1430
+2026-12-09,Wed,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1430
+2026-12-09,Wed,14:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1209-1430
+2026-12-09,Wed,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1430
+2026-12-09,Wed,14:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1440
+2026-12-09,Wed,14:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1440
+2026-12-09,Wed,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1500
+2026-12-09,Wed,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1209-1500
+2026-12-09,Wed,15:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1500
+2026-12-09,Wed,15:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1500
+2026-12-09,Wed,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1209-1500
+2026-12-09,Wed,15:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1209-1500
+2026-12-09,Wed,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1500
+2026-12-09,Wed,15:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1520
+2026-12-09,Wed,15:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1520
+2026-12-09,Wed,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1530
+2026-12-09,Wed,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1209-1530
+2026-12-09,Wed,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1209-1530
+2026-12-09,Wed,15:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1209-1530
+2026-12-09,Wed,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1209-1530
+2026-12-09,Wed,15:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-1540
+2026-12-09,Wed,15:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1540
+2026-12-09,Wed,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1600
+2026-12-09,Wed,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1209-1600
+2026-12-09,Wed,16:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1600
+2026-12-09,Wed,16:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1209-1600
+2026-12-09,Wed,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1600
+2026-12-09,Wed,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1209-1600
+2026-12-09,Wed,16:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1209-1620
+2026-12-09,Wed,16:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1620
+2026-12-09,Wed,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1209-1630
+2026-12-09,Wed,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1209-1630
+2026-12-09,Wed,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1209-1630
+2026-12-09,Wed,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1209-1630
+2026-12-09,Wed,16:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1209-1640
+2026-12-09,Wed,16:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1209-1640
+2026-12-09,Wed,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1700
+2026-12-09,Wed,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1209-1730
+2026-12-10,Thu,08:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-0800
+2026-12-10,Thu,08:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-0800
+2026-12-10,Thu,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-0800
+2026-12-10,Thu,08:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-0820
+2026-12-10,Thu,08:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-0820
+2026-12-10,Thu,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-0830
+2026-12-10,Thu,08:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-0840
+2026-12-10,Thu,08:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-0840
+2026-12-10,Thu,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-0900
+2026-12-10,Thu,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1210-0900
+2026-12-10,Thu,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1210-0900
+2026-12-10,Thu,09:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-0900
+2026-12-10,Thu,09:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-0900
+2026-12-10,Thu,09:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,booked,moroz-1210-0900
+2026-12-10,Thu,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-0900
+2026-12-10,Thu,09:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-0920
+2026-12-10,Thu,09:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-0920
+2026-12-10,Thu,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1210-0930
+2026-12-10,Thu,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1210-0930
+2026-12-10,Thu,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-0930
+2026-12-10,Thu,09:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1210-0930
+2026-12-10,Thu,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1210-0930
+2026-12-10,Thu,09:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-0940
+2026-12-10,Thu,09:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-0940
+2026-12-10,Thu,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1210-1000
+2026-12-10,Thu,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1210-1000
+2026-12-10,Thu,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1210-1000
+2026-12-10,Thu,10:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1000
+2026-12-10,Thu,10:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1000
+2026-12-10,Thu,10:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1210-1000
+2026-12-10,Thu,10:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1210-1000
+2026-12-10,Thu,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1000
+2026-12-10,Thu,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1000
+2026-12-10,Thu,10:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1020
+2026-12-10,Thu,10:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1020
+2026-12-10,Thu,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1210-1030
+2026-12-10,Thu,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1210-1030
+2026-12-10,Thu,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1210-1030
+2026-12-10,Thu,10:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1210-1030
+2026-12-10,Thu,10:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1210-1030
+2026-12-10,Thu,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1030
+2026-12-10,Thu,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1210-1030
+2026-12-10,Thu,10:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1040
+2026-12-10,Thu,10:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1040
+2026-12-10,Thu,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-1100
+2026-12-10,Thu,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1210-1100
+2026-12-10,Thu,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1100
+2026-12-10,Thu,11:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1100
+2026-12-10,Thu,11:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1100
+2026-12-10,Thu,11:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1210-1100
+2026-12-10,Thu,11:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,booked,moroz-1210-1100
+2026-12-10,Thu,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1100
+2026-12-10,Thu,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1100
+2026-12-10,Thu,11:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1120
+2026-12-10,Thu,11:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1120
+2026-12-10,Thu,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-1130
+2026-12-10,Thu,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1210-1130
+2026-12-10,Thu,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1130
+2026-12-10,Thu,11:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1210-1130
+2026-12-10,Thu,11:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1210-1130
+2026-12-10,Thu,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1130
+2026-12-10,Thu,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1210-1130
+2026-12-10,Thu,11:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1140
+2026-12-10,Thu,11:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1140
+2026-12-10,Thu,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-1200
+2026-12-10,Thu,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1210-1200
+2026-12-10,Thu,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1200
+2026-12-10,Thu,12:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1200
+2026-12-10,Thu,12:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1200
+2026-12-10,Thu,12:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1210-1200
+2026-12-10,Thu,12:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,booked,moroz-1210-1200
+2026-12-10,Thu,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1200
+2026-12-10,Thu,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1200
+2026-12-10,Thu,12:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1220
+2026-12-10,Thu,12:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1220
+2026-12-10,Thu,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1210-1230
+2026-12-10,Thu,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1210-1230
+2026-12-10,Thu,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1210-1230
+2026-12-10,Thu,12:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1210-1230
+2026-12-10,Thu,12:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1210-1230
+2026-12-10,Thu,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1230
+2026-12-10,Thu,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1230
+2026-12-10,Thu,12:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1240
+2026-12-10,Thu,12:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1240
+2026-12-10,Thu,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1210-1300
+2026-12-10,Thu,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1210-1300
+2026-12-10,Thu,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1210-1300
+2026-12-10,Thu,13:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1300
+2026-12-10,Thu,13:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1300
+2026-12-10,Thu,13:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1210-1300
+2026-12-10,Thu,13:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1210-1300
+2026-12-10,Thu,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1300
+2026-12-10,Thu,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1300
+2026-12-10,Thu,13:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1320
+2026-12-10,Thu,13:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1320
+2026-12-10,Thu,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-1330
+2026-12-10,Thu,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1210-1330
+2026-12-10,Thu,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1330
+2026-12-10,Thu,13:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1210-1330
+2026-12-10,Thu,13:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1210-1330
+2026-12-10,Thu,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1330
+2026-12-10,Thu,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1330
+2026-12-10,Thu,13:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1340
+2026-12-10,Thu,13:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1340
+2026-12-10,Thu,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1210-1400
+2026-12-10,Thu,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1400
+2026-12-10,Thu,14:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1400
+2026-12-10,Thu,14:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1400
+2026-12-10,Thu,14:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1210-1400
+2026-12-10,Thu,14:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,booked,moroz-1210-1400
+2026-12-10,Thu,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1400
+2026-12-10,Thu,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1400
+2026-12-10,Thu,14:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1420
+2026-12-10,Thu,14:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1420
+2026-12-10,Thu,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1210-1430
+2026-12-10,Thu,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1430
+2026-12-10,Thu,14:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1210-1430
+2026-12-10,Thu,14:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,booked,moroz-1210-1430
+2026-12-10,Thu,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1430
+2026-12-10,Thu,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1430
+2026-12-10,Thu,14:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1440
+2026-12-10,Thu,14:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1440
+2026-12-10,Thu,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-1500
+2026-12-10,Thu,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1500
+2026-12-10,Thu,15:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1500
+2026-12-10,Thu,15:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1500
+2026-12-10,Thu,15:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1210-1500
+2026-12-10,Thu,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1500
+2026-12-10,Thu,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1500
+2026-12-10,Thu,15:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1520
+2026-12-10,Thu,15:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1520
+2026-12-10,Thu,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-1530
+2026-12-10,Thu,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1530
+2026-12-10,Thu,15:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1210-1530
+2026-12-10,Thu,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1530
+2026-12-10,Thu,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1210-1530
+2026-12-10,Thu,15:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1540
+2026-12-10,Thu,15:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1540
+2026-12-10,Thu,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-1600
+2026-12-10,Thu,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1600
+2026-12-10,Thu,16:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1600
+2026-12-10,Thu,16:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1210-1600
+2026-12-10,Thu,16:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1210-1600
+2026-12-10,Thu,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1600
+2026-12-10,Thu,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1600
+2026-12-10,Thu,16:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1210-1620
+2026-12-10,Thu,16:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1620
+2026-12-10,Thu,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1210-1630
+2026-12-10,Thu,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1210-1630
+2026-12-10,Thu,16:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1210-1630
+2026-12-10,Thu,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1210-1630
+2026-12-10,Thu,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1210-1630
+2026-12-10,Thu,16:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1210-1640
+2026-12-10,Thu,16:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1210-1640
+2026-12-10,Thu,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1700
+2026-12-10,Thu,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1210-1730
+2026-12-11,Fri,08:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1211-0800
+2026-12-11,Fri,08:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1211-0800
+2026-12-11,Fri,08:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-0800
+2026-12-11,Fri,08:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-0820
+2026-12-11,Fri,08:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-0820
+2026-12-11,Fri,08:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1211-0830
+2026-12-11,Fri,08:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1211-0840
+2026-12-11,Fri,08:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1211-0840
+2026-12-11,Fri,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-0900
+2026-12-11,Fri,09:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1211-0900
+2026-12-11,Fri,09:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-0900
+2026-12-11,Fri,09:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-0900
+2026-12-11,Fri,09:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-0900
+2026-12-11,Fri,09:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-0900
+2026-12-11,Fri,09:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-0920
+2026-12-11,Fri,09:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-0920
+2026-12-11,Fri,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-0930
+2026-12-11,Fri,09:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1211-0930
+2026-12-11,Fri,09:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-0930
+2026-12-11,Fri,09:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-0930
+2026-12-11,Fri,09:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-0940
+2026-12-11,Fri,09:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-0940
+2026-12-11,Fri,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1211-1000
+2026-12-11,Fri,10:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1211-1000
+2026-12-11,Fri,10:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-1000
+2026-12-11,Fri,10:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1211-1000
+2026-12-11,Fri,10:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1000
+2026-12-11,Fri,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1211-1000
+2026-12-11,Fri,10:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1000
+2026-12-11,Fri,10:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1211-1000
+2026-12-11,Fri,10:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1020
+2026-12-11,Fri,10:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1211-1020
+2026-12-11,Fri,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-1030
+2026-12-11,Fri,10:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1211-1030
+2026-12-11,Fri,10:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-1030
+2026-12-11,Fri,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1030
+2026-12-11,Fri,10:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1030
+2026-12-11,Fri,10:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1030
+2026-12-11,Fri,10:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1040
+2026-12-11,Fri,10:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1040
+2026-12-11,Fri,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1211-1100
+2026-12-11,Fri,11:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1211-1100
+2026-12-11,Fri,11:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1211-1100
+2026-12-11,Fri,11:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1100
+2026-12-11,Fri,11:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1100
+2026-12-11,Fri,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1100
+2026-12-11,Fri,11:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1100
+2026-12-11,Fri,11:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1100
+2026-12-11,Fri,11:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1120
+2026-12-11,Fri,11:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1120
+2026-12-11,Fri,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-1130
+2026-12-11,Fri,11:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1211-1130
+2026-12-11,Fri,11:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1211-1130
+2026-12-11,Fri,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1130
+2026-12-11,Fri,11:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1130
+2026-12-11,Fri,11:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1130
+2026-12-11,Fri,11:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1140
+2026-12-11,Fri,11:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1140
+2026-12-11,Fri,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1211-1200
+2026-12-11,Fri,12:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1211-1200
+2026-12-11,Fri,12:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1211-1200
+2026-12-11,Fri,12:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1211-1200
+2026-12-11,Fri,12:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1211-1200
+2026-12-11,Fri,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1211-1200
+2026-12-11,Fri,12:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1200
+2026-12-11,Fri,12:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1200
+2026-12-11,Fri,12:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1220
+2026-12-11,Fri,12:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1211-1220
+2026-12-11,Fri,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1211-1230
+2026-12-11,Fri,12:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1211-1230
+2026-12-11,Fri,12:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1211-1230
+2026-12-11,Fri,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1211-1230
+2026-12-11,Fri,12:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1230
+2026-12-11,Fri,12:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1211-1230
+2026-12-11,Fri,12:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1240
+2026-12-11,Fri,12:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1211-1240
+2026-12-11,Fri,13:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-1300
+2026-12-11,Fri,13:00,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,booked,ivanova-1211-1300
+2026-12-11,Fri,13:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-1300
+2026-12-11,Fri,13:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1300
+2026-12-11,Fri,13:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1300
+2026-12-11,Fri,13:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1300
+2026-12-11,Fri,13:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1300
+2026-12-11,Fri,13:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1300
+2026-12-11,Fri,13:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1320
+2026-12-11,Fri,13:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1320
+2026-12-11,Fri,13:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-1330
+2026-12-11,Fri,13:30,ivanova,Dr. Olena Ivanova,Pediatrician,SpaceLife Center,free,ivanova-1211-1330
+2026-12-11,Fri,13:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-1330
+2026-12-11,Fri,13:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1330
+2026-12-11,Fri,13:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1330
+2026-12-11,Fri,13:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1211-1330
+2026-12-11,Fri,13:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1340
+2026-12-11,Fri,13:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1211-1340
+2026-12-11,Fri,14:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1211-1400
+2026-12-11,Fri,14:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1211-1400
+2026-12-11,Fri,14:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1400
+2026-12-11,Fri,14:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1400
+2026-12-11,Fri,14:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1211-1400
+2026-12-11,Fri,14:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1400
+2026-12-11,Fri,14:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,booked,tkach-1211-1400
+2026-12-11,Fri,14:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1420
+2026-12-11,Fri,14:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1420
+2026-12-11,Fri,14:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-1430
+2026-12-11,Fri,14:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-1430
+2026-12-11,Fri,14:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1430
+2026-12-11,Fri,14:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1430
+2026-12-11,Fri,14:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1430
+2026-12-11,Fri,14:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1211-1440
+2026-12-11,Fri,14:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1440
+2026-12-11,Fri,15:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1211-1500
+2026-12-11,Fri,15:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-1500
+2026-12-11,Fri,15:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1211-1500
+2026-12-11,Fri,15:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1500
+2026-12-11,Fri,15:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1500
+2026-12-11,Fri,15:00,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1500
+2026-12-11,Fri,15:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1500
+2026-12-11,Fri,15:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1520
+2026-12-11,Fri,15:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1211-1520
+2026-12-11,Fri,15:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-1530
+2026-12-11,Fri,15:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-1530
+2026-12-11,Fri,15:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1530
+2026-12-11,Fri,15:30,shevchuk,Dr. Andrii Shevchuk,Cardiologist,SpaceLife Center,free,shevchuk-1211-1530
+2026-12-11,Fri,15:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1530
+2026-12-11,Fri,15:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1540
+2026-12-11,Fri,15:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1540
+2026-12-11,Fri,16:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1211-1600
+2026-12-11,Fri,16:00,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,booked,kovalenko-1211-1600
+2026-12-11,Fri,16:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1600
+2026-12-11,Fri,16:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1600
+2026-12-11,Fri,16:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1600
+2026-12-11,Fri,16:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1600
+2026-12-11,Fri,16:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1211-1620
+2026-12-11,Fri,16:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1620
+2026-12-11,Fri,16:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1211-1630
+2026-12-11,Fri,16:30,kovalenko,Dr. Iryna Kovalenko,Therapist (GP),SpaceLife Center,free,kovalenko-1211-1630
+2026-12-11,Fri,16:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1211-1630
+2026-12-11,Fri,16:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1630
+2026-12-11,Fri,16:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1211-1640
+2026-12-11,Fri,16:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1211-1640
+2026-12-11,Fri,17:00,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1700
+2026-12-11,Fri,17:30,tkach,Dr. Yuliia Tkach,Ultrasound,SpaceLife Center,free,tkach-1211-1730
+2026-12-12,Sat,09:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1212-0900
+2026-12-12,Sat,09:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-0900
+2026-12-12,Sat,09:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1212-0900
+2026-12-12,Sat,09:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1212-0900
+2026-12-12,Sat,09:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-0900
+2026-12-12,Sat,09:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1212-0900
+2026-12-12,Sat,09:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-0920
+2026-12-12,Sat,09:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1212-0920
+2026-12-12,Sat,09:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1212-0930
+2026-12-12,Sat,09:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1212-0930
+2026-12-12,Sat,09:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-0930
+2026-12-12,Sat,09:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1212-0930
+2026-12-12,Sat,09:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-0940
+2026-12-12,Sat,09:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1212-0940
+2026-12-12,Sat,10:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1212-1000
+2026-12-12,Sat,10:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1212-1000
+2026-12-12,Sat,10:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1212-1000
+2026-12-12,Sat,10:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1212-1000
+2026-12-12,Sat,10:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-1000
+2026-12-12,Sat,10:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1212-1000
+2026-12-12,Sat,10:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-1020
+2026-12-12,Sat,10:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1212-1020
+2026-12-12,Sat,10:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1212-1030
+2026-12-12,Sat,10:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1212-1030
+2026-12-12,Sat,10:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-1030
+2026-12-12,Sat,10:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1212-1030
+2026-12-12,Sat,10:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-1040
+2026-12-12,Sat,10:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1212-1040
+2026-12-12,Sat,11:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,booked,bondar-1212-1100
+2026-12-12,Sat,11:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1212-1100
+2026-12-12,Sat,11:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1212-1100
+2026-12-12,Sat,11:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1212-1100
+2026-12-12,Sat,11:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-1100
+2026-12-12,Sat,11:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1212-1100
+2026-12-12,Sat,11:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1212-1120
+2026-12-12,Sat,11:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1212-1120
+2026-12-12,Sat,11:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1212-1130
+2026-12-12,Sat,11:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1212-1130
+2026-12-12,Sat,11:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,booked,moroz-1212-1130
+2026-12-12,Sat,11:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1212-1130
+2026-12-12,Sat,11:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-1140
+2026-12-12,Sat,11:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1212-1140
+2026-12-12,Sat,12:00,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1212-1200
+2026-12-12,Sat,12:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,booked,lab_center-1212-1200
+2026-12-12,Sat,12:00,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1212-1200
+2026-12-12,Sat,12:00,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,booked,lytvyn-1212-1200
+2026-12-12,Sat,12:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-1200
+2026-12-12,Sat,12:00,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,free,petrenko-1212-1200
+2026-12-12,Sat,12:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-1220
+2026-12-12,Sat,12:20,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,free,lab_left-1212-1220
+2026-12-12,Sat,12:30,bondar,Dr. Oleh Bondar,Therapist (GP),SpaceLife Left Bank,free,bondar-1212-1230
+2026-12-12,Sat,12:30,lytvyn,Dr. Marta Lytvyn,Dermatologist,SpaceLife Left Bank,free,lytvyn-1212-1230
+2026-12-12,Sat,12:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-1230
+2026-12-12,Sat,12:30,petrenko,Dr. Viktor Petrenko,Pediatrician,SpaceLife Left Bank,booked,petrenko-1212-1230
+2026-12-12,Sat,12:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-1240
+2026-12-12,Sat,12:40,lab_left,Laboratory (Left Bank),Lab,SpaceLife Left Bank,booked,lab_left-1212-1240
+2026-12-12,Sat,13:00,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-1300
+2026-12-12,Sat,13:00,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-1300
+2026-12-12,Sat,13:20,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-1320
+2026-12-12,Sat,13:30,moroz,Dr. Nataliia Moroz,Gynecologist,SpaceLife Center,free,moroz-1212-1330
+2026-12-12,Sat,13:40,lab_center,Laboratory (Center),Lab,SpaceLife Center,free,lab_center-1212-1340

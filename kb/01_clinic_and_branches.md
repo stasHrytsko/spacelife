@@ -1,14 +1,14 @@
-# MedLife clinic network (fictional)
+# SpaceLife clinic network (fictional)
 
-MedLife is a fictional private outpatient clinic network with two branches in Kyiv.
+SpaceLife is a fictional private outpatient clinic network with two branches in Kyiv.
 All names, addresses and phone numbers below are invented for this demo.
 
 ## Branches
 
 | Branch code | Name | Address | Hours |
 |---|---|---|---|
-| `center` | MedLife Center | 12 Chestnut Lane (fictional), Kyiv | Mon–Fri 08:00–19:00, Sat 09:00–15:00, Sun closed |
-| `left_bank` | MedLife Left Bank | 45 River Avenue (fictional), Kyiv | Mon–Fri 08:00–18:00, Sat 09:00–14:00, Sun closed |
+| `center` | SpaceLife Center | 12 Chestnut Lane (fictional), Kyiv | Mon–Fri 08:00–19:00, Sat 09:00–15:00, Sun closed |
+| `left_bank` | SpaceLife Left Bank | 45 River Avenue (fictional), Kyiv | Mon–Fri 08:00–18:00, Sat 09:00–14:00, Sun closed |
 
 - Free parking is available only at the Left Bank branch.
 - Call centre (human operators): +380 00 000 0000 (fictional), Mon–Sat during branch hours.
@@ -17,7 +17,7 @@ All names, addresses and phone numbers below are invented for this demo.
 
 ## Emergencies
 
-MedLife is an outpatient clinic and has **no emergency department**.
+SpaceLife is an outpatient clinic and has **no emergency department**.
 For chest pain, difficulty breathing, signs of stroke, heavy bleeding, loss of consciousness
 or any other life-threatening condition the patient must call **103** (ambulance) or **112** immediately.
 
