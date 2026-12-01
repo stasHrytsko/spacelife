@@ -53,7 +53,6 @@ form input{flex:1;min-width:0}
 .empty{color:var(--muted);font-size:13px}
 
 #flowcard{max-width:1200px;margin:16px auto 0;padding:0 16px}
-footer{max-width:1200px;margin:24px auto 32px;padding:0 16px;font-size:12px;color:var(--muted)}
 #flowcard .card{padding-bottom:8px}
 #flow{width:100%;height:auto;display:block}
 @media (max-width:700px){#flowcard section{overflow-x:auto}#flow{min-width:680px}}
@@ -76,7 +75,7 @@ footer{max-width:1200px;margin:24px auto 32px;padding:0 16px;font-size:12px;colo
 #caption{padding:4px 14px 6px;font-size:14px;min-height:1.6em;color:var(--muted)}
 #caption b{color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-weight:600}
 
-#how{max-width:1200px;margin:10px auto 0;padding:0 16px}
+#how{max-width:1200px;margin:10px auto 32px;padding:0 16px}
 #how>.box{margin-top:12px}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .hero h2{margin:0 0 6px;font-size:20px;line-height:1.3}
@@ -89,11 +88,6 @@ footer{max-width:1200px;margin:24px auto 32px;padding:0 16px;font-size:12px;colo
 .box .k{color:var(--muted);font-size:12.5px;margin-top:6px}
 .rs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 @media (max-width:700px){.rs{grid-template-columns:1fr}}
-.links{margin-top:10px;font-size:14px}.links a{color:var(--accent);margin-right:14px}
-details.insp{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-details.insp summary{cursor:pointer;font-weight:600}
-details.insp pre{background:var(--code);border-radius:8px;padding:10px;font-size:12px;white-space:pre-wrap;max-height:340px;overflow:auto}
-details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .pending{color:var(--muted)}
 
 .xonly{opacity:.25;transition:opacity .3s}body.callmode .xonly{opacity:1}
@@ -191,11 +185,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
     <div class="box" data-i="real"></div>
     <div class="box" data-i="sim"></div>
   </div>
-  <div class="box" id="dsrc"></div>
-  <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank" data-i="lnSpec"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/CASES.md" target="_blank" data-i="lnCases"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank" data-i="lnKb"></a><a href="https://github.com/stasHrytsko/spacelife" target="_blank" data-i="lnCode"></a></div>
-  <details class="insp" id="insp"><summary data-i="inspSum"></summary><div id="inspbody"></div></details>
 </div>
-<footer data-i="foot"></footer>
 
 
 <script>
@@ -347,12 +337,10 @@ function applyUI(){
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=U(el.dataset.ph));
   document.querySelectorAll('[data-t]').forEach(el=>el.title=U(el.dataset.t));
   $('evalstatus').innerHTML=(INSP&&INSP.results.length)?U('evalRes')+INSP.results.map(f=>`<a href="https://github.com/stasHrytsko/spacelife/blob/main/results/${encodeURIComponent(f)}" target="_blank">${esc(f.replace('.md',''))}</a>`).join(' · '):U('evalNone');
-  if(DS)renderSrc(DS);else $('dsrc').innerHTML=`<h3>${U('dsTitle')}</h3><span class="k">${U('dsCheck')}</span>`;
   [...$('model').options].forEach(o=>o.textContent=U('mName')[o.value]||o.value);
   setChannel(document.body.classList.contains('callmode'));
   if(!BUSY)cap(U('capIdle'));
   const evb=$('events').querySelector('.empty'); if(evb||!$('events').children.length)$('events').innerHTML=`<div class="empty">${U('evEmpty')}</div>`;
-  if(INSP&&$('insp').dataset.loaded)renderInsp();else if(!$('insp').dataset.loaded)$('inspbody').textContent=U('loading');
   renderCallBtns();
   try{localStorage.setItem('lang',$('lang').value)}catch(e){}
 }
@@ -505,30 +493,6 @@ function renderQuick(){
   }
 }
 
-$('insp').addEventListener('toggle',async()=>{
-  if(!$('insp').open||$('insp').dataset.loaded)return;
-  try{INSP=INSP||await (await fetch('/api/inspect')).json(); $('insp').dataset.loaded=1; renderInsp();}catch(e){$('inspbody').textContent=U('inFail')+e}
-});
-function renderInsp(){
-  const j=INSP;
-  let h=`<h4>${U('inTools')}</h4><pre>`+esc(j.tools.map(t=>`${t.name}(${t.params.join(', ')})\n  ${t.description}`).join('\n\n'))+'</pre>';
-  if(j.data_source)h+=`<h4>${U('inSrc')}</h4><pre>`+esc(JSON.stringify(j.data_source.source,null,1))+'</pre>';
-  h+=`<h4>${U('inPrices')}</h4><pre>`+esc(Object.entries(j.prices).map(([m,p])=>U('inPriceRow')(m,p)).join('\n'))+'</pre>';
-  h+=`<h4>${U('inPrompt')}</h4><pre>`+esc(j.system_prompt)+'</pre>';
-  $('inspbody').innerHTML=h;
-}
-function renderSrc(ds){
-  if(!ds)return; DS=ds; const src=ds.source, names=U('dsItems'), items=Object.keys(names).map(k=>[k,names[k]]);
-  const allDrive=items.every(([k])=>src[k]==='drive');
-  let h=`<h3>${U('dsTitle')}: `+(allDrive?U('dsDrive'):(items.some(([k])=>src[k]==='drive')?U('dsPart'):U('dsRepo')))+'</h3>';
-  const x=ctx(), lnk={kb:null,doctors:x.doctors,slots:x.slots,bookings:x.bookings,patients:x.patients};
-  const kbDocs=[x.kb1,x.kb2,x.kb3].map((u,i)=>A(u,'0'+(i+1))).join(' · ');
-  h+='<ul>'+items.map(([k,l])=>`<li>${src[k]==='drive'?U('dsDriveI'):U('dsRepoI')} · ${k==='kb'?l+': '+kbDocs:A(lnk[k],l)}</li>`).join('')+'</ul>';
-  h+=`<div class="k">${U('dsSum')(ds)}`;
-  if(ds.folder_url)h+=` <a href="${ds.folder_url}" target="_blank">${U('dsOpen')}</a>`;
-  if(ds.errors&&ds.errors.length)h+='<br>'+U('dsWhy')+(ds.errors.some(e=>/401|403|sign-in/.test(e))?U('dsWhy401'):esc(ds.errors.slice(0,3).join(' · ')));
-  $('dsrc').innerHTML=h+'</div>';
-}
 fetch('/api/inspect').then(r=>r.json()).then(j=>{
   INSP=j; CASES=j.cases; DS=j.data_source; applyUI();
 }).catch(()=>{});
