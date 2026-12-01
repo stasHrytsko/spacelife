@@ -185,7 +185,9 @@ function book_(a) {
       patient_phone: a.patient_phone || '', status: 'active', date: date, time: time, doctor_id: doc,
       branch: row[c['branch']], created_at: stamp_(), cancelled_at: '' };
     const head = bs.getRange(1, 1, 1, bs.getLastColumn()).getDisplayValues()[0].map(h => String(h).trim().toLowerCase());
-    bs.appendRow(head.map(h => (h in rec ? rec[h] : '')));
+    // write as plain text: appendRow would let Sheets "recognise" values (drops the + of a phone, 09:30 -> 9:30)
+    const at = bs.getLastRow() + 1;
+    bs.getRange(at, 1, 1, head.length).setNumberFormat('@').setValues([head.map(h => (h in rec ? String(rec[h]) : ''))]);
 
     sh.getRange(i + 2, c['status'] + 1).setValue('booked');
     if (c['booking_id'] !== undefined) sh.getRange(i + 2, c['booking_id'] + 1).setValue(id);
@@ -204,7 +206,7 @@ function cancel_(a) {
     if (i < 0) return { ok: false, error: 'BOOKING_NOT_FOUND' };
     if (phone9_(bt.rows[i][b['patient_phone']]) !== phone9_(a.patient_phone)) return { ok: false, error: 'PHONE_MISMATCH' };
     bs.getRange(i + 2, b['status'] + 1).setValue('cancelled');
-    if (b['cancelled_at'] !== undefined) bs.getRange(i + 2, b['cancelled_at'] + 1).setValue(stamp_());
+    if (b['cancelled_at'] !== undefined) bs.getRange(i + 2, b['cancelled_at'] + 1).setNumberFormat('@').setValue(stamp_());
 
     const sh = sheet_(CFG.slots), st = table_(sh), c = st.col;
     const j = st.rows.findIndex(r => r[c['slot_id']] === bt.rows[i][b['slot_id']]);
