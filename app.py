@@ -1,0 +1,87 @@
+"""Web demo (Vercel entrypoint). Flask app: GET / serves the chat page, POST /api/chat runs one patient turn.
+
+The backend is stateless: the browser keeps the conversation (API messages + MIS call log) and sends it
+back each turn; the server rebuilds the fake MIS by replaying the log.
+
+Env vars (set in Vercel → Project → Settings → Environment Variables):
+  ANTHROPIC_API_KEY   required
+  DEMO_ACCESS_CODE    optional; if set, the page asks for it (keeps strangers from spending your key)
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+import anthropic
+from flask import Flask, jsonify, request, send_file
+
+from agent.agent import BookingAgent
+from agent.mis import MIS
+from agent.pricing import cost_usd
+
+ROOT = Path(__file__).resolve().parent
+app = Flask(__name__)
+
+MODELS = ["claude-haiku-5-5", "claude-opus-5-5"]
+SCENARIOS = {
+    "normal": {},
+    "mis_down": {"down": ["find_slots", "book", "cancel"]},
+    "slot_taken": {"slot_taken_once": True},
+    "book_fails": {"down": ["book"]},
+}
+MAX_PATIENT_MESSAGES = 12
+MAX_CHARS = 800
+
+
+@app.get("/")
+def index():
+    return send_file(ROOT / "web" / "index.html")
+
+
+@app.get("/api/config")
+def config():
+    return jsonify(models=MODELS, scenarios=list(SCENARIOS), need_code=bool(os.getenv("DEMO_ACCESS_CODE")),
+                   key_set=bool(os.getenv("ANTHROPIC_API_KEY")), max_messages=MAX_PATIENT_MESSAGES)
+
+
+@app.post("/api/chat")
+def chat():
+    body = request.get_json(force=True, silent=True) or {}
+    code = os.getenv("DEMO_ACCESS_CODE")
+    if code and body.get("code") != code:
+        return jsonify(error="Wrong or missing access code."), 403
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        return jsonify(error="ANTHROPIC_API_KEY is not set in Vercel environment variables."), 500
+
+    text = str(body.get("text", "")).strip()[:MAX_CHARS]
+    model = body.get("model") if body.get("model") in MODELS else MODELS[0]
+    scenario = body.get("scenario") if body.get("scenario") in SCENARIOS else "normal"
+    messages = body.get("messages") or []
+    mis_log = body.get("mis_log") or []
+    if not text:
+        return jsonify(error="Empty message."), 400
+    patient_turns = sum(1 for m in messages if m.get("role") == "user" and isinstance(m.get("content"), str))
+    if patient_turns >= MAX_PATIENT_MESSAGES:
+        return jsonify(error=f"Demo limit: {MAX_PATIENT_MESSAGES} messages per conversation. Press Reset."), 429
+
+    agent = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log))
+    agent.messages = messages
+    try:
+        reply = agent.send(text)
+    except anthropic.APIError as e:
+        return jsonify(error=f"Model API error: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
+
+    return jsonify(
+        reply=reply,
+        events=agent.transcript,  # this turn only: patient msg, tool calls with MIS results, reply
+        messages=agent.messages,
+        mis_log=agent.mis.log,
+        usage=agent.usage,
+        cost_usd=cost_usd(model, agent.usage),
+        new_bookings=agent.mis.new_bookings(),
+        cancelled=agent.mis.cancelled_ids(),
+    )
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)

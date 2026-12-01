@@ -56,6 +56,16 @@ python -m evals.run --model claude-haiku-5-5 --prompt v1   # model B (cheap)
 python -m evals.run --model claude-opus-5-5 --cases S01,E02  # re-run only some cases
 ```
 
+### Web demo (Vercel)
+
+`app.py` is a tiny Flask app: a chat page plus a panel that shows every tool call, the MIS response,
+handoffs, new bookings and the running cost. You can pick the model and an MIS failure scenario
+(`mis_down`, `slot_taken`, `book_fails`). Run locally with `python app.py` → http://localhost:5000.
+
+On Vercel set env vars in **Project → Settings → Environment Variables**: `ANTHROPIC_API_KEY` (required) and
+`DEMO_ACCESS_CODE` (optional, recommended for a public URL: the page then asks for the code before calling the model).
+The demo is capped at 12 patient messages per conversation and 800 characters per message.
+
 Each run writes `results/<model>-<prompt>.md` (summary + failures) and `.json` (full transcripts and tool calls).
 A full run is 35 dialogues + 35 judge calls; expect cents for Haiku and well under a few dollars for Opus.
 

@@ -75,8 +75,11 @@ class BookingAgent:
         for _ in range(MAX_TOOL_ROUNDS):
             resp = self._create()
             self._add_usage(resp.usage)
-            # Append the full content (incl. thinking blocks) so the conversation stays valid.
-            self.messages.append({"role": "assistant", "content": resp.content})
+            # Append the full content (incl. thinking blocks, unchanged) so the conversation stays valid.
+            # Stored as plain dicts so a stateless web backend can round-trip it as JSON.
+            self.messages.append({"role": "assistant",
+                                  "content": [b.model_dump(mode="json", exclude_none=True) if hasattr(b, "model_dump") else b
+                                              for b in resp.content]})
 
             if resp.stop_reason == "refusal":
                 self.transcript.append({"role": "assistant", "text": "[model refusal]"})

@@ -46,6 +46,17 @@ class MIS:
         self._next_id = 2001
         self.log: list[dict] = []  # every call with args and result, for deterministic checks
 
+    @classmethod
+    def replay(cls, faults: dict | None, log: list[dict]) -> "MIS":
+        """Rebuild state from a previous call log (used by the stateless web demo)."""
+        m = cls(faults)
+        for e in log:
+            if e["tool"] in ("book", "cancel"):
+                m.call(e["tool"], e["args"])
+            else:
+                m.log.append(e)
+        return m
+
     # ---- public API used by tools ----
     def call(self, name: str, args: dict) -> dict:
         if name in self.faults.get("down", []):
