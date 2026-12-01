@@ -59,7 +59,7 @@ python -m evals.run --model claude-opus-5-5 --cases S01,E02  # re-run only some 
 ### Web demo (Vercel)
 
 `app.py` is a tiny Flask app: a chat page plus a panel that shows every tool call, the MIS response,
-handoffs, new bookings and the running cost. You can pick the model and an MIS failure scenario
+handoffs, new bookings and the running cost. The patient side is step-by-step buttons (Book → service → day → time → slots from the agent's reply → details → confirm; Ask; Cancel; Stress-test), free text still works. A live flow diagram lights up each step. You can pick the patient language, the model and an MIS failure scenario
 (`mis_down`, `slot_taken`, `book_fails`). Run locally with `python app.py` → http://localhost:5000.
 
 On Vercel set env vars in **Project → Settings → Environment Variables**: `ANTHROPIC_API_KEY` (required) and
