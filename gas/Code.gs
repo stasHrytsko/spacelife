@@ -77,12 +77,27 @@ function addDays_(iso, n) {
 }
 function weekday_(iso) { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(iso + 'T12:00:00Z').getUTCDay()]; }
 
-function normTime_(v) {
-  const m = String(v || '').match(/(\d{1,2}):(\d{2})/);
-  return m ? ('0' + m[1]).slice(-2) + ':' + m[2] : '';
+function normTime_(v, slotId) {
+  const s = String(v || '').trim();
+  let m = s.match(/(\d{1,2}):(\d{2})/);
+  if (m) return ('0' + m[1]).slice(-2) + ':' + m[2];
+  if (/^0?\.\d+$/.test(s)) { // a time stored as a fraction of a day
+    const mins = Math.round(parseFloat(s) * 1440);
+    return ('0' + Math.floor(mins / 60)).slice(-2) + ':' + ('0' + (mins % 60)).slice(-2);
+  }
+  m = String(slotId || '').match(/-(\d{2})(\d{2})$/); // fallback: <doctor>-MMDD-HHMM
+  return m ? m[1] + ':' + m[2] : '';
 }
-function normDate_(v) {
+function normDate_(v, slotId) {
   v = String(v || '').trim();
+  if (/^\d{5}(\.\d+)?$/.test(v)) { // a date stored as a serial number (days since 1899-12-30)
+    const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(+v) * 86400000);
+    return d.toISOString().slice(0, 10);
+  }
+  if (!v && slotId) {
+    const m = String(slotId).match(/-(\d{2})(\d{2})-\d{4}$/);
+    if (m) return today_().slice(0, 4) + '-' + m[1] + '-' + m[2];
+  }
   let m = v.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0];
   m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); // en_US display M/D/YYYY
   if (m) return m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2);
@@ -109,10 +124,10 @@ function getData_() {
   const st = table_(sheet_(CFG.slots)), c = st.col;
   const slots = [];
   st.rows.forEach(r => {
-    const date = normDate_(r[c['date']]);
+    const date = normDate_(r[c['date']], r[c['slot_id']]);
     if (!date || date < today || date > until) return;
     slots.push({ slot_id: r[c['slot_id']], resource_id: r[c['doctor_id']], branch: branch_(r[c['branch']]),
-      date: date, time: normTime_(r[c['time']]), free: String(r[c['status']]).trim().toLowerCase() === 'free' });
+      date: date, time: normTime_(r[c['time']], r[c['slot_id']]), free: String(r[c['status']]).trim().toLowerCase() === 'free' });
   });
 
   const bt = table_(sheet_(CFG.bookings)), b = bt.col;
@@ -148,7 +163,7 @@ function book_(a) {
     const i = st.rows.findIndex(r => r[c['slot_id']] === a.slot_id);
     if (i < 0) return { ok: false, error: 'SLOT_NOT_FOUND' };
     const row = st.rows[i];
-    const date = normDate_(row[c['date']]), time = normTime_(row[c['time']]), doc = row[c['doctor_id']];
+    const date = normDate_(row[c['date']], a.slot_id), time = normTime_(row[c['time']], a.slot_id), doc = row[c['doctor_id']];
     const routing = routing_();
     if (!routing[a.service] || routing[a.service].indexOf(doc) < 0) return { ok: false, error: 'SERVICE_NOT_AVAILABLE_IN_SLOT' };
     if (date < today_() || (date === today_() && time <= nowHM_())) return { ok: false, error: 'SLOT_IN_PAST' };
@@ -228,7 +243,7 @@ function extendSchedule() {
     const c = st.col, width = st.head.filter(Boolean).length, today = today_();
     let rows = st.rows.filter(r => r[c['slot_id']]).map(r => {
       const nr = r.slice(0, width);
-      nr[c['date']] = normDate_(r[c['date']]); nr[c['time']] = normTime_(r[c['time']]);
+      nr[c['date']] = normDate_(r[c['date']], r[c['slot_id']]); nr[c['time']] = normTime_(r[c['time']], r[c['slot_id']]);
       return nr;
     });
     const byDate = {};
