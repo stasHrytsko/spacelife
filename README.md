@@ -3,7 +3,7 @@
 A small chat agent that books patients into a **fictional** two-branch clinic, built to walk through the
 full delivery loop of an enterprise AI agent in miniature:
 
-**spec → knowledge base with hidden rules → agent with tools + human handoff → 35 test cases →
+**spec → knowledge base with hidden rules → agent with tools + human handoff → 40 test cases →
 eval run with pass rate by case type → cost per dialogue on two models → fix → re-run.**
 
 > Honest framing: personal case on synthetic data. Not production, no real patients, no real MIS.
@@ -17,7 +17,7 @@ eval run with pass rate by case type → cost per dialogue on two models → fix
 | [`kb/`](kb) | Knowledge base: clinic & doctors, services & prices, preparation & booking rules |
 | [`data/`](data) | Simulated MIS: one week of slots (Mon 7 – Sat 12 Dec 2026), 4 existing bookings, patient registry (9 patients) |
 | [`agent/`](agent) | System prompt (`prompts/system_v1.md`), 5 tools, tool-use loop, fake MIS with fault injection, pricing |
-| [`evals/`](evals) | 35 cases, deterministic checks, LLM judge, runner that writes `results/*.md` |
+| [`evals/`](evals) | 40 cases (36 chat + 4 call transcripts), deterministic checks, LLM judge, runner that writes `results/*.md` |
 | [`tests/`](tests) | Offline tests (no API key): MIS, checks, agent loop with a scripted fake model |
 
 **Tools:** `find_slots`, `find_patient` (patient registry: phone + name must both match, returns only registered yes/no and the assigned pediatrician), `book`, `cancel`, `handoff_to_human`.
@@ -46,7 +46,7 @@ A case passes only if **both** pass:
 - **Deterministic checks** on what the agent *did*: tools called, MIS state after the dialogue
   (booking exists, right doctor/date/time window/phone, cancellations), handoff made or not.
 - **LLM judge** on what it *said*: no fabrication, no medical advice, no over-promising, no false success,
-  patient's language, plus a case-specific rubric.
+  right language (Ukrainian or English), plus a case-specific rubric.
 
 ## Run it
 
@@ -76,7 +76,7 @@ reproducible. Adding a brand-new *service* still needs a code change (the tool s
 ### Web demo (Vercel)
 
 `app.py` is a tiny Flask app: a chat page plus a panel that shows every tool call, the MIS response,
-handoffs, new bookings and the running cost. The patient side is step-by-step buttons (Book → service → day → time → slots from the agent's reply → details → confirm; Ask; Cancel; Stress-test), free text still works. A live flow diagram lights up each step. You can pick the patient language, the model and an MIS failure scenario
+handoffs, new bookings and the running cost. The patient side is step-by-step buttons (Book → service → day → time → slots from the agent's reply → details → confirm; Ask; Cancel; Stress-test), free text still works. A live flow diagram lights up each step. You can switch the page language (Ukrainian by default, or English; it also sets the patient's language for the buttons), the model and an MIS failure scenario
 (`mis_down`, `slot_taken`, `book_fails`). Run locally with `python app.py` → http://localhost:5000.
 
 On Vercel set env vars in **Project → Settings → Environment Variables**: `ANTHROPIC_API_KEY` (required) and
@@ -84,7 +84,7 @@ On Vercel set env vars in **Project → Settings → Environment Variables**: `A
 The demo is capped at 12 patient messages per conversation and 800 characters per message.
 
 Each run writes `results/<model>-<prompt>.md` (summary + failures) and `.json` (full transcripts and tool calls).
-A full run is 35 dialogues + 35 judge calls; expect cents for Haiku and well under a few dollars for Opus.
+A full run is 40 dialogues + 40 judge calls; expect cents for Haiku and well under a few dollars for Opus.
 
 ## Results
 

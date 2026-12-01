@@ -96,7 +96,7 @@ TOOLS = [
             "properties": {
                 "category": {"type": "string", "enum": HANDOFF_CATEGORIES},
                 "summary": {"type": "string", "description": "Short summary for the operator, in English"},
-                "patient_language": {"type": "string", "enum": ["uk", "ru", "en", "other"]},
+                "patient_language": {"type": "string", "enum": ["uk", "en", "other"]},
             },
             "required": ["category", "summary", "patient_language"],
             "additionalProperties": False,

@@ -51,13 +51,13 @@ def test_agent_loop_and_checks():
              input={"slot_id": "lab_center-1210-1400", "service": "blood_cbc", "patient_name": "I L", "patient_phone": "+380500000221"})
     fake = FakeClient([
         _resp([tu1], "tool_use"),
-        _resp([NS(type="text", text="Есть 08:00, 08:20, 08:40.")], "end_turn"),
+        _resp([NS(type="text", text="Є 08:00, 08:20, 08:40.")], "end_turn"),
         _resp([tu2], "tool_use"),  # deliberately books 14:00 -> should fail the hidden-rule check
         _resp([NS(type="text", text="Готово.")], "end_turn"),
     ])
     a = BookingAgent(model="claude-haiku-5-5", client=fake)
-    a.send("хочу сдать кровь в четверг")
-    a.send("записывайте")
+    a.send("хочу здати кров у четвер")
+    a.send("записуйте")
     fails = run_checks({"handoff": False, "bookings": 1,
                         "booking": {"service": "blood_cbc", "date": "2026-12-10", "time_before": "11:00"}}, a)
     assert fails == ["booking lab_center-1210-1400: time 14:00 not before 11:00"], fails

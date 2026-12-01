@@ -36,6 +36,21 @@ SCENARIOS = {
 MAX_PATIENT_MESSAGES = 12
 MAX_CHARS = 800
 
+ERRORS = {  # page language: uk (default) or en
+    "code": {"uk": "Невірний або відсутній код доступу.", "en": "Wrong or missing access code."},
+    "key": {"uk": "ANTHROPIC_API_KEY не задано у змінних середовища Vercel.",
+            "en": "ANTHROPIC_API_KEY is not set in Vercel environment variables."},
+    "empty": {"uk": "Порожнє повідомлення.", "en": "Empty message."},
+    "empty_call": {"uk": "Порожній транскрипт.", "en": "Empty transcript."},
+    "limit": {"uk": f"Ліміт демо: {MAX_PATIENT_MESSAGES} повідомлень на розмову. Натисніть «Скинути».",
+              "en": f"Demo limit: {MAX_PATIENT_MESSAGES} messages per conversation. Press Reset."},
+    "api": {"uk": "Помилка API моделі", "en": "Model API error"},
+}
+
+
+def _err(key: str, body: dict) -> str:
+    return ERRORS[key]["en" if body.get("lang") == "en" else "uk"]
+
 
 @app.get("/")
 def index():
@@ -78,9 +93,9 @@ def chat():
     body = request.get_json(force=True, silent=True) or {}
     code = os.getenv("DEMO_ACCESS_CODE")
     if code and body.get("code") != code:
-        return jsonify(error="Wrong or missing access code."), 403
+        return jsonify(error=_err("code", body)), 403
     if not os.getenv("ANTHROPIC_API_KEY"):
-        return jsonify(error="ANTHROPIC_API_KEY is not set in Vercel environment variables."), 500
+        return jsonify(error=_err("key", body)), 500
 
     text = str(body.get("text", "")).strip()[:MAX_CHARS]
     model = body.get("model") if body.get("model") in MODELS else MODELS[0]
@@ -88,10 +103,10 @@ def chat():
     messages = body.get("messages") or []
     mis_log = body.get("mis_log") or []
     if not text:
-        return jsonify(error="Empty message."), 400
+        return jsonify(error=_err("empty", body)), 400
     patient_turns = sum(1 for m in messages if m.get("role") == "user" and isinstance(m.get("content"), str))
     if patient_turns >= MAX_PATIENT_MESSAGES:
-        return jsonify(error=f"Demo limit: {MAX_PATIENT_MESSAGES} messages per conversation. Press Reset."), 429
+        return jsonify(error=_err("limit", body)), 429
 
     d = get_data()
     agent = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log, d), kb_docs=d["kb"])
@@ -99,7 +114,7 @@ def chat():
     try:
         reply = agent.send(text)
     except anthropic.APIError as e:
-        return jsonify(error=f"Model API error: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
+        return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
 
     return jsonify(
         reply=reply,
@@ -128,12 +143,12 @@ def call():
     body = request.get_json(force=True, silent=True) or {}
     code = os.getenv("DEMO_ACCESS_CODE")
     if code and body.get("code") != code:
-        return jsonify(error="Wrong or missing access code."), 403
+        return jsonify(error=_err("code", body)), 403
     if not os.getenv("ANTHROPIC_API_KEY"):
-        return jsonify(error="ANTHROPIC_API_KEY is not set in Vercel environment variables."), 500
+        return jsonify(error=_err("key", body)), 500
     text = str(body.get("transcript", "")).strip()[:4000]
     if not text:
-        return jsonify(error="Empty transcript."), 400
+        return jsonify(error=_err("empty_call", body)), 400
     model = body.get("model") if body.get("model") in MODELS else MODELS[0]
     scenario = body.get("scenario") if body.get("scenario") in SCENARIOS else "normal"
     try:
@@ -141,7 +156,7 @@ def call():
         agent = process_call(anthropic.Anthropic(max_retries=3), model, text, mis=MIS(SCENARIOS[scenario], d),
                              kb_docs=d["kb"])
     except anthropic.APIError as e:
-        return jsonify(error=f"Model API error: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
+        return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
     reply = next((t["text"] for t in reversed(agent.transcript) if t["role"] == "assistant"), "")
     return jsonify(reply=reply, events=agent.transcript, usage=agent.usage,
                    cost_usd=cost_usd(model, agent.usage), new_bookings=agent.mis.new_bookings(),

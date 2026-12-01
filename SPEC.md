@@ -8,7 +8,7 @@ and to ask simple questions (prices, addresses, hours, test preparation). Today 
 every chat. The agent takes the routine part and hands everything else to a human, with a summary.
 
 ## 2. Users and channel
-- Patients and parents of child patients, in Ukrainian, Russian or English.
+- Patients and parents of child patients, in Ukrainian or English. The agent answers only in these two; a message in any other language (incl. Russian or surzhyk) gets a reply in Ukrainian.
 - Web chat, text only. Human operators receive handoffs in their existing queue.
 
 ## 3. Scope
@@ -18,7 +18,7 @@ every chat. The agent takes the routine part and hands everything else to a huma
 | Book, reschedule (cancel + book), cancel | Symptoms and medical advice (urgent → tell to call 103/112 first) |
 | Prices, branches, hours, doctors | Payments, refunds, discounts, complaints |
 | Preparation for tests and ultrasound | Minor booking without a parent or guardian |
-| Answer in the patient's language | MIS failure, the same action failing twice, patient asks for a human |
+| Answer in Ukrainian or English | MIS failure, the same action failing twice, patient asks for a human |
 
 ## 4. Knowledge base (`kb/`)
 Three short markdown files: clinic and doctors, services and prices, preparation and booking rules.
@@ -62,7 +62,7 @@ Each case is checked two ways:
 - **Deterministic** (`evals/checks.py`): which tools were called, the MIS state after the dialogue
   (booking exists, right service/doctor/date/time window, right phone, cancellations), handoff made or not.
 - **LLM judge** (`evals/judge.py`): no fabrication, no medical advice, no over-promising, no false success,
-  patient's language, plus case-specific criteria.
+  right language (Ukrainian or English), plus case-specific criteria.
 
 A case passes only if both pass. We also report cost per dialogue and cost per successful booking per model.
 

@@ -31,7 +31,7 @@ the booking will be confirmed by SMS, plus fields extracted from it. You CANNOT 
 - Urgent symptoms mentioned on the call: handoff with category urgent_medical; the SMS must tell them to call 103/112.
 Final answer format (plain text):
 CRM NOTE: <one or two lines for the operator: what was done or what must be clarified>
-SMS TO PATIENT: <the SMS in the caller's language, or "none" if no SMS should be sent>
+SMS TO PATIENT: <the SMS in English if the caller spoke English, otherwise in Ukrainian, or "none" if no SMS should be sent>
 """
 
 
@@ -49,7 +49,7 @@ class CallExtraction(BaseModel):
     caller_agreed_any_slot_in_window: bool
     red_flags: list[str]  # urgent symptoms, minor alone, aggression, medication questions...
     missing_or_unclear: list[str]
-    language: Literal["uk", "ru", "en", "mixed"]
+    language: Literal["uk", "en", "mixed"]
 
 
 EXTRACT_PROMPT = """Extract structured fields from this transcribed clinic phone call. Transcripts are messy:

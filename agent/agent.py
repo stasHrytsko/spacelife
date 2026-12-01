@@ -1,4 +1,4 @@
-"""Booking agent: system prompt + knowledge base + 4 tools, manual tool-use loop on the Messages API."""
+"""Booking agent: system prompt + knowledge base + 5 tools, manual tool-use loop on the Messages API."""
 from __future__ import annotations
 
 import json
