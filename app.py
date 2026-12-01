@@ -19,6 +19,7 @@ import json
 
 from agent.agent import BookingAgent
 from agent.call import process_call
+from agent.datasource import get_data
 from agent.mis import MIS
 from agent.pricing import cost_usd
 
@@ -54,14 +55,18 @@ def inspect():
     from collections import Counter
     from agent.agent import load_system_prompt
     from agent.pricing import PRICES
+    d = get_data(force=request.args.get("refresh") == "1")
     from agent.tools import TOOLS
     cases = json.loads((ROOT / "evals" / "cases.json").read_text())
     results = sorted(p.name for p in (ROOT / "results").glob("*.md"))
     return jsonify(
-        system_prompt=load_system_prompt("v1"),
+        system_prompt=load_system_prompt("v1", d["kb"]),
+        data_source={"source": d["source"], "folder_url": d["folder_url"], "errors": d["errors"],
+                     "slots": len(d["slots"]), "free_slots": sum(s["free"] for s in d["slots"]),
+                     "bookings": len(d["bookings"]), "doctors": len({r for v in d["service_resources"].values() for r in v})},
         tools=[{"name": t["name"], "description": t["description"],
                 "params": list(t["input_schema"]["properties"])} for t in TOOLS],
-        kb={p.name: p.read_text() for p in sorted((ROOT / "kb").glob("*.md"))},
+        kb=d["kb"],
         prices={m: PRICES[m] for m in MODELS},
         cases=dict(Counter(c["type"] for c in cases)),
         results=results,
@@ -88,7 +93,8 @@ def chat():
     if patient_turns >= MAX_PATIENT_MESSAGES:
         return jsonify(error=f"Demo limit: {MAX_PATIENT_MESSAGES} messages per conversation. Press Reset."), 429
 
-    agent = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log))
+    d = get_data()
+    agent = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log, d), kb_docs=d["kb"])
     agent.messages = messages
     try:
         reply = agent.send(text)
@@ -102,6 +108,7 @@ def chat():
         mis_log=agent.mis.log,
         usage=agent.usage,
         cost_usd=cost_usd(model, agent.usage),
+        data_source=d["source"],
         new_bookings=agent.mis.new_bookings(),
         cancelled=agent.mis.cancelled_ids(),
     )
@@ -130,7 +137,9 @@ def call():
     model = body.get("model") if body.get("model") in MODELS else MODELS[0]
     scenario = body.get("scenario") if body.get("scenario") in SCENARIOS else "normal"
     try:
-        agent = process_call(anthropic.Anthropic(max_retries=3), model, text, mis=MIS(SCENARIOS[scenario]))
+        d = get_data()
+        agent = process_call(anthropic.Anthropic(max_retries=3), model, text, mis=MIS(SCENARIOS[scenario], d),
+                             kb_docs=d["kb"])
     except anthropic.APIError as e:
         return jsonify(error=f"Model API error: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
     reply = next((t["text"] for t in reversed(agent.transcript) if t["role"] == "assistant"), "")

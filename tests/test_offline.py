@@ -93,6 +93,37 @@ def test_call_pipeline():
     assert a.usage["input_tokens"] == 250
 
 
+def test_drive_datasource():
+    """Drive sheets parse into the same MIS the evals use; a failed fetch falls back to the repo per item."""
+    from pathlib import Path
+    from agent.datasource import drive_data
+    fx = Path(__file__).parent / "fixtures"
+    cfg = {"kb": {"01.md": "D1"}, "doctors": "DOC", "slots": "SLOTS", "bookings": "BOOK"}
+    files = {"DOC": "doctors.csv", "SLOTS": "slots.csv", "BOOK": "bookings.csv"}
+
+    def fake_fetch(url):
+        for fid, name in files.items():
+            if f"/d/{fid}/" in url:
+                text = (fx / name).read_text()
+                return text.replace(",08:00,", ",8:00,")  # Sheets may drop the leading zero
+        if "/d/D1/" in url:
+            return "# Clinic from Drive"
+        raise OSError("not shared")
+
+    d = drive_data(cfg, fetch=fake_fetch)
+    assert d["source"] == {"kb": "drive", "doctors": "drive", "slots": "drive", "bookings": "drive"}, d["errors"]
+    m_drive, m_repo = MIS(data=d), MIS()
+    q = ("blood_cbc", "2026-12-07", "2026-12-12")
+    assert m_drive.find_slots(*q) == m_repo.find_slots(*q)
+    assert m_drive.find_slots("therapist_consult", "2026-12-08", "2026-12-08") == \
+        m_repo.find_slots("therapist_consult", "2026-12-08", "2026-12-08")
+    assert m_drive.cancel("B-1002", "+380500000102")["ok"]
+    assert "Clinic from Drive" in BookingAgent(model="x", client=object(), kb_docs=d["kb"]).system
+
+    d2 = drive_data({**cfg, "slots": "MISSING"}, fetch=fake_fetch)
+    assert d2["source"]["slots"] == "repo" and d2["errors"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

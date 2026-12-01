@@ -145,6 +145,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
     <div class="box"><h3>Real</h3>Claude API calls and tool use, prompt, knowledge base, guardrails, token counts and cost per dialogue.</div>
     <div class="box"><h3>Simulated</h3>The clinic (fictional), the MIS (in-memory, one week of slots, "today" fixed to Mon 7 Dec 2026) and the patients. The MIS failure modes are switchable above.</div>
   </div>
+  <div class="box" id="dsrc"><h3>📂 Data source</h3><span class="k">Checking…</span></div>
   <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank">Spec</a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/build_cases.py" target="_blank">Test cases</a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank">Knowledge base</a><a href="https://github.com/stasHrytsko/spacelife" target="_blank">Code</a></div>
   <details class="insp" id="insp"><summary>👁 Open what the agent sees: system prompt, knowledge base, tool schemas, prices</summary><div id="inspbody">Loading…</div></details>
 </div>
@@ -351,12 +352,23 @@ $('insp').addEventListener('toggle',async()=>{
   if(!$('insp').open||$('insp').dataset.loaded)return;
   try{const j=await (await fetch('/api/inspect')).json(); $('insp').dataset.loaded=1;
     let h='<h4>Tools</h4><pre>'+esc(j.tools.map(t=>`${t.name}(${t.params.join(', ')})\n  ${t.description}`).join('\n\n'))+'</pre>';
+    if(j.data_source)h+='<h4>Data source</h4><pre>'+esc(JSON.stringify(j.data_source.source,null,1))+'</pre>';
     h+='<h4>Prices, USD per 1M tokens</h4><pre>'+esc(Object.entries(j.prices).map(([m,p])=>`${m}: input ${p.input} · output ${p.output}`).join('\n'))+'</pre>';
     h+='<h4>System prompt with the knowledge base inlined, exactly as sent</h4><pre>'+esc(j.system_prompt)+'</pre>';
     $('inspbody').innerHTML=h;}catch(e){$('inspbody').textContent='Could not load: '+e}
 });
+function renderSrc(ds){
+  if(!ds)return; const src=ds.source, items=[['kb','Clinic info, prices, rules (Docs)'],['doctors','Doctors (Sheet)'],['slots','Schedule & slots (Sheet)'],['bookings','Existing bookings (Sheet)']];
+  const allDrive=items.every(([k])=>src[k]==='drive');
+  let h='<h3>📂 Data source: '+(allDrive?'Google Drive, live':(items.some(([k])=>src[k]==='drive')?'partly Google Drive':'repo copy'))+'</h3>';
+  h+='<ul>'+items.map(([k,l])=>`<li>${src[k]==='drive'?'🟢 Drive':'⚪ repo'} · ${l}</li>`).join('')+'</ul>';
+  h+=`<div class="k">${ds.slots} slots (${ds.free_slots} free) · ${ds.doctors} doctors/resources · ${ds.bookings} bookings. Edits in Drive reach the agent within ~60 s. Evals always use the fixed repo copy so results stay reproducible.`;
+  if(ds.folder_url)h+=` <a href="${ds.folder_url}" target="_blank">Open the folder</a>`;
+  if(ds.errors&&ds.errors.length)h+='<br>Fallback reason: '+esc(ds.errors.slice(0,3).join(' · '));
+  $('dsrc').innerHTML=h+'</div>';
+}
 fetch('/api/inspect').then(r=>r.json()).then(j=>{
-  const c=j.cases; $('casecount').textContent=`${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration · ${c.call||0} call transcripts`;
+  renderSrc(j.data_source); const c=j.cases; $('casecount').textContent=`${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration · ${c.call||0} call transcripts`;
   if(j.results.length) $('evalstatus').innerHTML='Eval results: '+j.results.map(f=>`<a href="https://github.com/stasHrytsko/spacelife/blob/main/results/${encodeURIComponent(f)}" target="_blank">${esc(f.replace('.md',''))}</a>`).join(' · ');
 }).catch(()=>{});
 let totals={calls:0,in:0,out:0,cost:0};

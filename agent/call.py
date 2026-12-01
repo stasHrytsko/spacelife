@@ -73,11 +73,12 @@ def extract(client: anthropic.Anthropic, model: str, transcript: str):
 
 
 def process_call(client: anthropic.Anthropic, model: str, transcript: str, mis: MIS | None = None,
-                 prompt_version: str = "v1", effort: str | None = None) -> BookingAgent:
+                 prompt_version: str = "v1", effort: str | None = None,
+                 kb_docs: dict[str, str] | None = None) -> BookingAgent:
     """Run extract + act. Returns the agent (transcript, MIS state, usage include the extraction step)."""
     fields, u = extract(client, model, transcript)
     agent = BookingAgent(model=model, prompt_version=prompt_version, mis=mis or MIS(), effort=effort,
-                         client=client, extra_system=CALL_MODE)
+                         client=client, extra_system=CALL_MODE, kb_docs=kb_docs)
     for k in agent.usage:
         agent.usage[k] += getattr(u, k, 0) or 0
     agent.api_calls += 1

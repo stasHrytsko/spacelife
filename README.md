@@ -62,6 +62,17 @@ python -m evals.run --model claude-haiku-5-5 --prompt v1   # model B (cheap)
 python -m evals.run --model claude-opus-5-5 --cases S01,E02  # re-run only some cases
 ```
 
+### Clinic data in Google Drive (demo)
+
+The web demo reads the clinic data from a Google Drive folder (`data/drive.json` lists the file IDs):
+3 Docs (clinic & branches, services & prices, preparation rules → the KB in the system prompt) and
+3 Sheets (doctors → which doctor provides which service; schedule → MIS slots, `status` free/booked;
+existing bookings). Edit a price or mark a slot `free` and the agent uses it within ~60 s.
+No Google credentials: the files are shared as *Anyone with the link: Viewer* and fetched via their export URLs
+(`agent/datasource.py`). Anything that fails to load falls back to the repo copy, per item, and the page shows
+which source is live. Evals and `chat.py` always use the repo copy (`DATA_SOURCE=repo` behaviour) so results stay
+reproducible. Adding a brand-new *service* still needs a code change (the tool schema lists services).
+
 ### Web demo (Vercel)
 
 `app.py` is a tiny Flask app: a chat page plus a panel that shows every tool call, the MIS response,

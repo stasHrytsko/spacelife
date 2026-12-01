@@ -1,0 +1,5 @@
+booking_id,slot_id,service,patient_name,patient_phone,status
+B-1001,kovalenko-1208-0900,therapist_consult,Olena Koval,+380500000101,active
+B-1002,kovalenko-1208-1100,therapist_consult,Andrii Tkachenko,+380500000102,active
+B-1003,bondar-1209-1000,therapist_consult,Petro Sydorenko,+380500000103,active
+B-1004,kovalenko-1209-1000,therapist_consult,Mariia Savchuk,+380500000104,active
