@@ -134,6 +134,65 @@ def test_drive_datasource():
     assert d2["source"]["slots"] == "repo" and d2["errors"]
 
 
+def test_live_clock_and_sheets_mis():
+    """Real-date shift for the in-memory demo, and the Google Sheets MIS with a fake bridge."""
+    from datetime import datetime
+    from agent.clock import shift_to_live
+    from agent.datasource import repo_data
+    from agent.sheets_mis import SheetsMIS
+
+    d = shift_to_live(repo_data(), datetime(2026, 12, 1, 23, 47))
+    assert min(s["date"] for s in d["slots"]) == "2026-12-02"
+    assert {b["booking_id"] for b in d["bookings"]} == {"B-1001", "B-1002", "B-1003", "B-1004"}
+
+    sheet = {"slots": {s["slot_id"]: dict(s) for s in repo_data()["slots"]}, "rows": []}
+    calls = []
+
+    def bridge(action, args):  # what gas/Code.gs does, in miniature
+        calls.append(action)
+        if action == "book":
+            s = sheet["slots"].get(args["slot_id"])
+            if not s or not s["free"]:
+                return {"ok": False, "error": "SLOT_TAKEN"}
+            s["free"] = False
+            bid = f"B-{2001 + len(sheet['rows'])}"
+            sheet["rows"].append({**args, "booking_id": bid, "status": "active"})
+            return {"ok": True, "booking_id": bid, "date": s["date"], "time": s["time"],
+                    "branch": s["branch"], "resource_id": s["resource_id"]}
+        if action == "cancel":
+            r = next((r for r in sheet["rows"] if r["booking_id"] == args["booking_id"]), None)
+            if not r:
+                return {"ok": False, "error": "BOOKING_NOT_FOUND"}
+            r["status"] = "cancelled"; sheet["slots"][r["slot_id"]]["free"] = True
+            return {"ok": True, "booking_id": r["booking_id"], "status": "cancelled"}
+
+    data = {**repo_data(), "live": True}
+    m = SheetsMIS(None, data, call=bridge)
+    slot = m.find_slots("therapist_consult", "2026-12-08", "2026-12-08")["slots"][0]["slot_id"]
+    args = {"slot_id": slot, "service": "therapist_consult", "patient_name": "Test", "patient_phone": "+380500000999"}
+    r = m.call("book", args)
+    assert r["ok"] and not sheet["slots"][slot]["free"]                       # written to the "sheet"
+    assert slot not in {s["slot_id"] for s in m.find_slots("therapist_consult", "2026-12-08", "2026-12-08")["slots"]}
+
+    other = SheetsMIS(None, data, call=bridge)                               # second visitor, stale snapshot
+    assert other.call("book", {**args, "patient_phone": "+380500000998"})["error"] == "SLOT_TAKEN"
+
+    again = SheetsMIS.replay(None, m.log, data, call=bridge)                 # next turn: no re-booking
+    assert calls.count("book") == 2 and [b["booking_id"] for b in again.new_bookings()] == [r["booking_id"]]
+    assert again.call("cancel", {"booking_id": r["booking_id"], "patient_phone": "+380500000999"})["ok"]
+    assert again.new_bookings() == [] and again.cancelled_ids() == [r["booking_id"]]
+
+    m2 = SheetsMIS(None, data, call=bridge)
+    for _ in range(4):
+        free = m2.find_slots("therapist_consult", "2026-12-09", "2026-12-09")["slots"][0]["slot_id"]
+        last = m2.call("book", {**args, "slot_id": free, "patient_phone": f"+38050000{len(m2.log):04d}"})
+    assert last["error"] == "DEMO_LIMIT"
+
+    def down(action, args):
+        raise TimeoutError()
+    assert SheetsMIS(None, data, call=down).call("book", args)["error"] == "MIS_UNAVAILABLE"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -196,9 +196,38 @@ def drive_data(cfg: dict, fetch=_fetch) -> dict:
     return data
 
 
+def sheets_data(force: bool = False) -> dict:
+    """Live Google Sheets through the Apps Script bridge (agent/sheets_mis.py). Real dates, real writes."""
+    from . import sheets_mis
+    d = sheets_mis.fetch_data(force=force)
+    data = repo_data()
+    data.update(slots=d["slots"], bookings=d["bookings"], patients=d["patients"],
+                service_resources=d.get("service_resources") or data["service_resources"], live=True)
+    data["source"] = {k: "sheets" for k in ("doctors", "slots", "bookings", "patients")}
+    kb = d.get("kb") or {}
+    if kb and set(kb) == set(data["kb"]):
+        data["kb"], data["source"]["kb"] = kb, "sheets"
+    else:
+        data["source"]["kb"] = "repo"
+        data["errors"] += d.get("kb_errors") or []
+    if CONFIG.exists():
+        data["folder_url"] = json.loads(CONFIG.read_text()).get("folder_url")
+    return data
+
+
 def get_data(force: bool = False) -> dict:
-    """Clinic data for the demo. Drive if configured and DATA_SOURCE != repo, cached for TTL seconds."""
-    if os.getenv("DATA_SOURCE", "drive") == "repo" or not CONFIG.exists():
+    """Clinic data for the demo: live Sheets (if the bridge is configured), else Drive exports, else the repo."""
+    if os.getenv("DATA_SOURCE", "drive") == "repo":
+        return repo_data()
+    from . import sheets_mis
+    if sheets_mis.configured():
+        try:
+            return sheets_data(force)
+        except Exception as e:  # noqa: BLE001 - bridge down: keep the demo alive on the in-memory copy
+            data = repo_data()
+            data["errors"].append(f"sheets bridge: {type(e).__name__}: {e}")
+            return data
+    if not CONFIG.exists():
         return repo_data()
     with _lock:
         if force or not _cache["data"] or time.time() - _cache["at"] > TTL:

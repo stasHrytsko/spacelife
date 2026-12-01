@@ -48,6 +48,17 @@ A case passes only if **both** pass:
 - **LLM judge** on what it *said*: no fabrication, no medical advice, no over-promising, no false success,
   right language (Ukrainian or English), plus a case-specific rubric.
 
+## Live MIS on Google Sheets (web demo)
+
+With `MIS_WEBAPP_URL` and `MIS_WEBAPP_TOKEN` set, the demo's booking system is the Google Sheets in the Drive folder:
+`book` appends a row to *Bookings* and marks the slot `booked` in *Schedule* (struck through), `cancel` frees it.
+The writer is the Apps Script in [`gas/Code.gs`](gas/Code.gs) (runs as the sheet owner, books under a lock, so a slot
+can't be taken twice); a daily trigger keeps the schedule 3 weeks ahead. Without the env vars, or if the bridge is down,
+the demo falls back to the in-memory MIS. Evals never touch the sheets.
+
+Setup: script.google.com → New project → paste `gas/Code.gs` → run `setup()` (authorize; it logs the token) →
+Deploy → Web app (Execute as: Me, Who has access: Anyone) → put the URL and token into Vercel env → Redeploy.
+
 ## Run it
 
 ```bash

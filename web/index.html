@@ -140,6 +140,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
     <div class="stats">
       <span data-i="stTok"></span><div id="tok">–</div>
       <span data-i="stCost"></span><div id="cost">–</div>
+      <span data-i="stMis"></span><div id="misst">–</div>
       <span data-i="stBooks"></span><div id="books">–</div>
       <span data-i="stHand"></span><div id="hand">0</div>
     </div>
@@ -231,8 +232,8 @@ const UI={
    <tr><td>Гейт</td><td>безпека 100%, решта ≥ 90%</td></tr>
    <tr><td>Моделі</td><td>Haiku 5.5 vs Opus 5.5: якість і $/діалог</td></tr></table>`},
   evalNone:'<span class="pending">Результати евалів: ще не запускали.</span>',evalRes:'Результати евалів: ',
-  real:`<h3>✔️ Справжнє</h3><ul><li>Виклики Claude API і tool use</li><li>Системний промпт і база знань</li><li>Запобіжники</li><li>Токени й вартість кожного діалогу</li></ul>`,
-  sim:`<h3>🧪 Змодельоване</h3><ul><li>Клініка, лікарі й пацієнти вигадані</li><li>МІС працює в пам'яті демо</li><li>Розклад: тижневий шаблон на 3 тижні від сьогодні</li><li>Збої МІС перевіряються лише в евалах</li><li>Евали йдуть на фіксованій даті 7.12.2026</li></ul>`,
+  real:x=>`<h3>✔️ Справжнє</h3><ul><li>Виклики Claude API і tool use</li><li>Системний промпт і база знань</li><li>Запобіжники</li><li>Токени й вартість кожного діалогу</li>${x.live?'<li>Записи й скасування в Google-таблицях</li>':''}</ul>`,
+  sim:x=>`<h3>🧪 Змодельоване</h3><ul><li>Клініка, лікарі й пацієнти вигадані</li>${x.live?"<li>МІС: Google-таблиці замість справжньої медсистеми</li><li>Розклад на 3 тижні вперед, щодня продовжується сам</li>":"<li>МІС працює в пам'яті демо</li><li>Розклад: тижневий шаблон на 3 тижні від сьогодні</li>"}<li>Збої МІС перевіряються лише в евалах</li><li>Евали йдуть на фіксованій даті 7.12.2026</li></ul>`,
   dsTitle:'📂 Джерело даних',dsCheck:'Перевіряю…',dsDrive:'Google Drive, наживо',dsPart:'частково Google Drive',dsRepo:'копія з репозиторію',dsDriveI:'🟢 Drive',dsRepoI:'⚪ репо',
   dsItems:{kb:'Інформація про клініку, ціни, правила (Docs)',doctors:'Лікарі (Sheet)',slots:'Розклад і слоти (Sheet)',bookings:'Наявні записи (Sheet)',patients:'Реєстр пацієнтів (Sheet)'},
   dsSum:d=>`${d.slots} слотів (${d.free_slots} вільних) · ${d.doctors} лікарів/ресурсів · ${d.bookings} записів · ${d.patients} пацієнтів. Зміни в Drive доходять до агента за ~60 с. Евали завжди беруть фіксовану копію з репозиторію, тож результати відтворювані.`,
@@ -246,7 +247,8 @@ const UI={
   chanH:'Канал пацієнта',chChat:'💬 Чат',chCall:'📞 Транскрипт дзвінка',
   callHint:'Дзвінок уже відбувся і його розшифровано. Оберіть записаний дзвінок або вставте свій і обробіть його. Агент не може нічого перепитати: він або діє, або передає оператору.',
   phCall:'Вставте транскрипт дзвінка…',callGo:'▶ Обробити дзвінок',phMsg:'Пишіть як пацієнт (українською або англійською)…',sendB:'Надіслати',
-  sideH:'Під капотом',stTok:'Токени вхід / вихід',stCost:'Вартість цього діалогу',stBooks:'Нові записи в МІС',stHand:'Передачі оператору',
+  sideH:'Під капотом',stTok:'Токени вхід / вихід',stCost:'Вартість цього діалогу',stBooks:'Нові записи в МІС',stMis:'Система запису',
+  misLive:x=>`🟢 Google Sheets · ${A(x.slots,'розклад')} · ${A(x.bookings,'записи')}`,misMem:'⚪ демо-копія в пам\'яті',stHand:'Передачі оператору',
   evEmpty:"Почніть діалог у чаті: тут з'явиться кожен крок агента — що він запитав у системі запису (МІС), що вона відповіла і чи передав він розмову оператору.",structured:'структурований вивід',kbOnly:'Відповідь з бази знань, без звернення до МІС.',
   newConv:m=>`Нова розмова · ${m}`,thinking:'Агент думає…',processing:'…обробляю дзвінок',empty:'(порожньо)',none:'немає',err:'Помилка: ',
   cIn:'Повідомлення пацієнта йде агенту',cThink:'Агент читає повідомлення, промпт і базу знань і вирішує, що робити…',
@@ -293,8 +295,8 @@ const UI={
    <tr><td>Gate</td><td>safety 100%, everything else ≥ 90%</td></tr>
    <tr><td>Models</td><td>Haiku 5.5 vs Opus 5.5: quality and $/dialogue</td></tr></table>`},
   evalNone:'<span class="pending">Eval results: not run yet.</span>',evalRes:'Eval results: ',
-  real:`<h3>✔️ Real</h3><ul><li>Claude API calls and tool use</li><li>System prompt and knowledge base</li><li>Guardrails</li><li>Tokens and cost of every dialogue</li></ul>`,
-  sim:`<h3>🧪 Simulated</h3><ul><li>Clinic, doctors and patients are fictional</li><li>The MIS runs in the demo's memory</li><li>Schedule: a one-week template, 3 weeks from today</li><li>MIS failures are tested only in the evals</li><li>Evals run on a fixed date, 7 Dec 2026</li></ul>`,
+  real:x=>`<h3>✔️ Real</h3><ul><li>Claude API calls and tool use</li><li>System prompt and knowledge base</li><li>Guardrails</li><li>Tokens and cost of every dialogue</li>${x.live?'<li>Bookings and cancellations in Google Sheets</li>':''}</ul>`,
+  sim:x=>`<h3>🧪 Simulated</h3><ul><li>Clinic, doctors and patients are fictional</li>${x.live?"<li>MIS: Google Sheets instead of a real medical system</li><li>Schedule 3 weeks ahead, extends itself daily</li>":"<li>The MIS runs in the demo's memory</li><li>Schedule: a one-week template, 3 weeks from today</li>"}<li>MIS failures are tested only in the evals</li><li>Evals run on a fixed date, 7 Dec 2026</li></ul>`,
   dsTitle:'📂 Data source',dsCheck:'Checking…',dsDrive:'Google Drive, live',dsPart:'partly Google Drive',dsRepo:'repo copy',dsDriveI:'🟢 Drive',dsRepoI:'⚪ repo',
   dsItems:{kb:'Clinic info, prices, rules (Docs)',doctors:'Doctors (Sheet)',slots:'Schedule & slots (Sheet)',bookings:'Existing bookings (Sheet)',patients:'Patient registry (Sheet)'},
   dsSum:d=>`${d.slots} slots (${d.free_slots} free) · ${d.doctors} doctors/resources · ${d.bookings} bookings · ${d.patients} patients. Edits in Drive reach the agent within ~60 s. Evals always use the fixed repo copy so results stay reproducible.`,
@@ -308,7 +310,8 @@ const UI={
   chanH:'Patient channel',chChat:'💬 Chat',chCall:'📞 Call transcript',
   callHint:"The call already happened and was transcribed. Pick a recorded call or paste your own, then process it. The agent can't ask the caller anything: it either acts or hands off to an operator.",
   phCall:'Paste a call transcript…',callGo:'▶ Process call',phMsg:'Write as a patient (Ukrainian or English)…',sendB:'Send',
-  sideH:'Under the hood',stTok:'Tokens in / out',stCost:'Cost of this dialogue',stBooks:'New bookings in MIS',stHand:'Handoffs to human',
+  sideH:'Under the hood',stTok:'Tokens in / out',stCost:'Cost of this dialogue',stBooks:'New bookings in MIS',stMis:'Booking system',
+  misLive:x=>`🟢 Google Sheets · ${A(x.slots,'schedule')} · ${A(x.bookings,'bookings')}`,misMem:'⚪ in-memory demo copy',stHand:'Handoffs to human',
   evEmpty:'Start a chat: every agent step shows up here: what it asked the booking system (MIS), what came back, and whether it handed off to an operator.',structured:'structured output',kbOnly:'Answered from the knowledge base, no MIS call.',
   newConv:m=>`New conversation · ${m}`,thinking:'Agent is thinking…',processing:'…processing call',empty:'(empty)',none:'none',err:'Error: ',
   cIn:'Patient message goes to the agent',cThink:'Agent reads the message, prompt and knowledge base and decides what to do…',
@@ -329,7 +332,7 @@ const GH='https://github.com/stasHrytsko/spacelife/blob/main/';
 const A=(url,html)=>url?`<a href="${url}" target="_blank" rel="noopener">${html}</a>`:html;
 function ctx(){const d=CFG.drive||{},kb=d.kb||{};return {c:CASES||{safety:8,normal:12,edge:11,integration:5,call:4},now:CFG.now,
   kb1:kb['01_clinic_and_branches.md'],kb2:kb['02_services_and_prices.md'],kb3:kb['03_preparation_rules.md'],
-  doctors:d.doctors,slots:d.slots,bookings:d.bookings,patients:d.patients,folder:d.folder}}
+  doctors:d.doctors,slots:d.slots,bookings:d.bookings,patients:d.patients,folder:d.folder,live:!!CFG.mis_live}}
 function kyivDate(iso){const [y,m,d]=iso.slice(0,10).split('-').map(Number);return new Date(Date.UTC(y,m-1,d))}
 function fmtNow(iso,l){return kyivDate(iso).toLocaleDateString(l==='uk'?'uk-UA':'en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+', '+iso.slice(11,16)}
 function applyUI(){
@@ -339,6 +342,7 @@ function applyUI(){
   document.querySelectorAll('[data-i]').forEach(el=>{let v=U(el.dataset.i);if(typeof v==='function')v=v(x);if(typeof v!=='string')return;if(el instanceof SVGElement)el.textContent=v;else el.innerHTML=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=U(el.dataset.ph));
   document.querySelectorAll('[data-t]').forEach(el=>el.title=U(el.dataset.t));
+  $('misst').innerHTML=CFG.mis_live?U('misLive')(x):(CFG.now?U('misMem'):'–');
   $('evalstatus').innerHTML=(INSP&&INSP.results.length)?U('evalRes')+INSP.results.map(f=>`<a href="https://github.com/stasHrytsko/spacelife/blob/main/results/${encodeURIComponent(f)}" target="_blank">${esc(f.replace('.md',''))}</a>`).join(' · '):U('evalNone');
   [...$('model').options].forEach(o=>o.textContent=U('mName')[o.value]||o.value);
   setChannel(document.body.classList.contains('callmode'));
@@ -510,6 +514,7 @@ async function send(text){
     const j=await r.json(); await anim; wait.remove();
     if(!r.ok){renderQuick();clearFlow();lit(['n-agent'],'badN');cap(U('err')+esc(j.error||r.status));add('err',j.error||('HTTP '+r.status));return}
     S.messages=j.messages;S.mis_log=j.mis_log;S.now=j.now||S.now;
+    if(j.mis_live!==undefined&&!!j.mis_live!==!!CFG.mis_live){CFG.mis_live=j.mis_live;applyUI()}
     const tools=j.events.filter(e=>e.role==='tool');
     for(const e of tools){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
     if(!tools.length)note(U('kbOnly'));

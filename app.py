@@ -20,7 +20,8 @@ import json
 
 from agent.agent import BookingAgent
 from agent.call import process_call
-from agent.clock import live_now, shift_to_live
+from agent.clock import live_now, now_text, shift_to_live
+from agent.sheets_mis import SheetsMIS
 from agent.datasource import CONFIG as DRIVE_CONFIG, get_data
 from agent.mis import MIS
 from agent.pricing import cost_usd
@@ -55,8 +56,18 @@ def live_data(force: bool = False, pinned: str | None = None):
                 now = p
         except ValueError:
             pass
-    return shift_to_live(get_data(force=force), now), now
+    d = get_data(force=force)
+    if d.get("live"):  # real dates already: just hide slots that are in the past
+        key = (now.date().isoformat(), now_text(now))
+        d = {**d, "slots": [s for s in d["slots"] if (s["date"], s["time"]) > key], "today": now.date().isoformat()}
+        return d, now
+    return shift_to_live(d, now), now
 
+
+def make_mis(scenario: str, log: list, d: dict):
+    """Live Google Sheets MIS when the bridge works, otherwise the in-memory one rebuilt from the chat log."""
+    cls = SheetsMIS if d.get("live") else MIS
+    return cls.replay(SCENARIOS[scenario], log, d)
 
 def _strip_thinking(messages: list) -> list:
     """Earlier turns without thinking blocks (fallback if the API still refuses their signatures)."""
@@ -107,12 +118,19 @@ def index():
     return send_file(ROOT / "web" / "index.html")
 
 
+def _mis_live() -> bool:
+    try:
+        return bool(get_data().get("live"))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 @app.get("/api/config")
 def config():
     now = live_now()
     return jsonify(models=MODELS, scenarios=list(SCENARIOS), need_code=bool(os.getenv("DEMO_ACCESS_CODE")),
                    key_set=bool(os.getenv("ANTHROPIC_API_KEY")), max_messages=MAX_PATIENT_MESSAGES,
-                   now=now.strftime("%Y-%m-%dT%H:%M"), drive=drive_links())
+                   now=now.strftime("%Y-%m-%dT%H:%M"), drive=drive_links(), mis_live=_mis_live())
 
 
 @app.get("/api/inspect")
@@ -163,7 +181,7 @@ def chat():
     d, now = live_data(pinned=body.get("now") if messages else None)
 
     def run(history):
-        a = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log, d), kb_docs=d["kb"], now=now)
+        a = BookingAgent(model=model, mis=make_mis(scenario, mis_log, d), kb_docs=d["kb"], now=now)
         a.messages = list(history)
         return a, a.send(text)
 
@@ -185,6 +203,7 @@ def chat():
         usage=agent.usage,
         cost_usd=cost_usd(model, agent.usage),
         data_source=d["source"],
+        mis_live=bool(d.get("live")),
         new_bookings=agent.mis.new_bookings(),
         cancelled=agent.mis.cancelled_ids(),
         now=now.strftime("%Y-%m-%dT%H:%M"),
@@ -215,12 +234,12 @@ def call():
     scenario = body.get("scenario") if body.get("scenario") in SCENARIOS else "normal"
     try:
         d, now = live_data()
-        agent = process_call(anthropic.Anthropic(max_retries=3), model, text, mis=MIS(SCENARIOS[scenario], d),
+        agent = process_call(anthropic.Anthropic(max_retries=3), model, text, mis=make_mis(scenario, [], d),
                              kb_docs=d["kb"], now=now)
     except anthropic.APIError as e:
         return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
     reply = next((t["text"] for t in reversed(agent.transcript) if t["role"] == "assistant"), "")
-    return jsonify(reply=reply, events=agent.transcript, usage=agent.usage,
+    return jsonify(reply=reply, events=agent.transcript, usage=agent.usage, mis_live=bool(d.get("live")),
                    cost_usd=cost_usd(model, agent.usage), new_bookings=agent.mis.new_bookings(),
                    cancelled=agent.mis.cancelled_ids())
 
