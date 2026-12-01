@@ -9,21 +9,30 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#171b23;--ink:#e6e8ec;--muted:#98a2b3;--line:#2a303b;--accent:#5b8def;--me:#3b6fd8;--bot:#222833;--ok:#4ade80;--bad:#f97066;--warn:#fdb022;--code:#1e232c}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+header{position:sticky;top:0;z-index:5;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 header h1{font-size:17px;margin:0 auto 0 0}
-header .note{font-size:12px;color:var(--muted);width:100%}
+header label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+#intro{max-width:1200px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+#intro h2{margin:0;font-size:22px;line-height:1.3}
+#intro p{margin:0;color:var(--muted);font-size:14px;width:100%}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);background:var(--code);border-radius:999px;padding:3px 10px}
+.sec{max-width:1200px;margin:28px auto 0;padding:0 16px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 select,button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 button{cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:16px;max-width:1200px;margin:0 auto}
-@media (max-width:820px){main{grid-template-columns:1fr}#chat{height:82vh}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:12px 16px 0;max-width:1200px;margin:0 auto}
+@media (max-width:820px){main{grid-template-columns:minmax(0,1fr)}#chat{height:78vh}
+  header{position:static;padding:8px 12px}header h1{width:100%;font-size:16px}header label span{display:none}
+  #intro h2{font-size:18px}#intro{margin-top:12px}}
+header select,header button{font-size:13px;padding:5px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}
-#chat{height:min(62vh,640px)}
+#chat{height:min(68vh,620px)}
 #log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}
+.msg{max-width:85%;padding:9px 13px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;line-height:1.5}
 .me{align-self:flex-end;background:var(--me);color:var(--meInk);border-bottom-right-radius:4px}
 .bot{align-self:flex-start;background:var(--bot);border-bottom-left-radius:4px}
 .sys{align-self:center;font-size:12px;color:var(--muted)}
+.typing{align-self:flex-start;color:var(--muted);font-size:13px}
 .err{align-self:center;color:var(--bad);font-size:13px}
 form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 form input{flex:1;min-width:0}
@@ -31,8 +40,9 @@ form input{flex:1;min-width:0}
 .chips button{font-size:14px;padding:6px 12px;border-radius:999px;border-color:var(--accent);color:var(--accent)}
 .chips button.back{border-color:var(--line);color:var(--muted)}
 .chips .hint{width:100%;font-size:12px;color:var(--muted)}
-#side{gap:0}
-#events{overflow-y:auto;max-height:min(62vh,640px);padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+#side{gap:0;height:min(68vh,620px)}
+@media (max-width:820px){#side{height:auto}#events{max-height:60vh}}
+#events{overflow-y:auto;flex:1;min-height:0;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
 .ev{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
 .ev b{font-family:ui-monospace,Menlo,monospace}
 .ev pre{margin:6px 0 0;background:var(--code);border-radius:6px;padding:6px 8px;overflow-x:auto;font-size:12px;white-space:pre-wrap;word-break:break-all}
@@ -43,6 +53,7 @@ form input{flex:1;min-width:0}
 .empty{color:var(--muted);font-size:13px}
 
 #flowcard{max-width:1200px;margin:16px auto 0;padding:0 16px}
+footer{max-width:1200px;margin:24px auto 32px;padding:0 16px;font-size:12px;color:var(--muted)}
 #flowcard .card{padding-bottom:8px}
 #flow{width:100%;height:auto;display:block}
 @media (max-width:700px){#flowcard section{overflow-x:auto}#flow{min-width:680px}}
@@ -65,7 +76,8 @@ form input{flex:1;min-width:0}
 #caption{padding:4px 14px 6px;font-size:14px;min-height:1.6em;color:var(--muted)}
 #caption b{color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-weight:600}
 
-#how{max-width:1200px;margin:16px auto 0;padding:0 16px}
+#how{max-width:1200px;margin:10px auto 0;padding:0 16px}
+#how>.box{margin-top:12px}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .hero h2{margin:0 0 6px;font-size:20px;line-height:1.3}
 .hero p{margin:0;color:var(--muted)}
@@ -82,7 +94,7 @@ details.insp{margin-top:12px;background:var(--card);border:1px solid var(--line)
 details.insp summary{cursor:pointer;font-weight:600}
 details.insp pre{background:var(--code);border-radius:8px;padding:10px;font-size:12px;white-space:pre-wrap;max-height:340px;overflow:auto}
 details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.pending{color:var(--warn)}
+.pending{color:var(--muted)}
 
 .xonly{opacity:.25;transition:opacity .3s}body.callmode .xonly{opacity:1}
 .chan{display:flex;gap:6px;padding:10px 12px 0}
@@ -102,31 +114,39 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
   <h1 data-i="h1"></h1>
   <label data-t="tModel"><span data-i="lModel"></span> <select id="model"></select></label>
   <label><span data-i="lLang"></span> <select id="lang"><option value="uk">Українська</option><option value="en">English</option></select></label>
-  <label data-t="tScen"><span data-i="lScen"></span> <select id="scenario"></select></label>
   <input id="code" data-ph="phCode" size="10" hidden>
   <button id="reset" data-i="reset"></button>
-  <div class="note" data-i="note"></div>
 </header>
-<div id="how">
-  <div class="hero">
-    <h2 data-i="heroH"></h2>
-    <div style="margin-top:12px"><a href="#flowcard" style="display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:600" data-i="try"></a></div>
-  </div>
-  <div class="grid4">
-    <div class="box" data-i="boxKnows"></div>
-    <div class="box" data-i="boxTools"></div>
-    <div class="box" data-i="boxGuard"></div>
-    <div class="box"><div data-i="boxEvid"></div>
-      <div class="k" id="evalstatus"></div></div>
-  </div>
-  <div class="rs">
-    <div class="box" data-i="real"></div>
-    <div class="box" data-i="sim"></div>
-  </div>
-  <div class="box" id="dsrc"></div>
-  <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank" data-i="lnSpec"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/CASES.md" target="_blank" data-i="lnCases"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank" data-i="lnKb"></a><a href="https://github.com/stasHrytsko/spacelife" target="_blank" data-i="lnCode"></a></div>
-  <details class="insp" id="insp"><summary data-i="inspSum"></summary><div id="inspbody"></div></details>
-</div>
+<section id="intro">
+  <h2 data-i="heroH"></h2>
+  <span class="pill" data-i="note"></span>
+  <p data-i="heroP"></p>
+</section>
+<main>
+  <section class="card" id="chat">
+    <h2 data-i="chanH"></h2>
+    <div class="chan"><button type="button" id="chChat" class="sel" data-i="chChat"></button><button type="button" id="chCall" data-i="chCall"></button></div>
+    <div id="log"></div>
+    <div class="chips" id="chips"></div>
+    <div id="callpanel">
+      <div class="hint" style="font-size:12px;color:var(--muted)" data-i="callHint"></div>
+      <div class="row" id="callbtns"></div>
+      <textarea id="calltext" data-ph="phCall" maxlength="4000"></textarea>
+      <div style="margin-top:8px"><button class="primary" id="callgo" type="button" data-i="callGo"></button></div>
+    </div>
+    <form id="f"><input id="t" autocomplete="off" data-ph="phMsg" maxlength="800"><button class="primary" data-i="sendB"></button></form>
+  </section>
+  <section class="card" id="side">
+    <h2 data-i="sideH"></h2>
+    <div class="stats">
+      <span data-i="stTok"></span><div id="tok">–</div>
+      <span data-i="stCost"></span><div id="cost">–</div>
+      <span data-i="stBooks"></span><div id="books">–</div>
+      <span data-i="stHand"></span><div id="hand">0</div>
+    </div>
+    <div id="events"></div>
+  </section>
+</main>
 <div id="flowcard"><section class="card">
   <h2 data-i="flowH"></h2>
   <svg id="flow" viewBox="0 0 1000 270" role="img" aria-label="Agent flow diagram">
@@ -158,43 +178,40 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
   </svg>
   <div id="caption"></div>
 </section></div>
-<main>
-  <section class="card" id="chat">
-    <h2 data-i="chanH"></h2>
-    <div class="chan"><button type="button" id="chChat" class="sel" data-i="chChat"></button><button type="button" id="chCall" data-i="chCall"></button></div>
-    <div id="log"></div>
-    <div class="chips" id="chips"></div>
-    <div id="callpanel">
-      <div class="hint" style="font-size:12px;color:var(--muted)" data-i="callHint"></div>
-      <div class="row" id="callbtns"></div>
-      <textarea id="calltext" data-ph="phCall" maxlength="4000"></textarea>
-      <div style="margin-top:8px"><button class="primary" id="callgo" type="button" data-i="callGo"></button></div>
-    </div>
-    <form id="f"><input id="t" autocomplete="off" data-ph="phMsg" maxlength="800"><button class="primary" data-i="sendB"></button></form>
-  </section>
-  <section class="card" id="side">
-    <h2 data-i="sideH"></h2>
-    <div class="stats">
-      <span data-i="stTok"></span><div id="tok">–</div>
-      <span data-i="stCost"></span><div id="cost">–</div>
-      <span data-i="stBooks"></span><div id="books">–</div>
-      <span data-i="stHand"></span><div id="hand">0</div>
-    </div>
-    <div id="events"></div>
-  </section>
-</main>
+<h2 class="sec" data-i="howH"></h2>
+<div id="how">
+  <div class="grid4">
+    <div class="box" data-i="boxKnows"></div>
+    <div class="box" data-i="boxTools"></div>
+    <div class="box" data-i="boxGuard"></div>
+    <div class="box"><div data-i="boxEvid"></div>
+      <div class="k" id="evalstatus"></div></div>
+  </div>
+  <div class="rs">
+    <div class="box" data-i="real"></div>
+    <div class="box" data-i="sim"></div>
+  </div>
+  <div class="box" id="dsrc"></div>
+  <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank" data-i="lnSpec"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/CASES.md" target="_blank" data-i="lnCases"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank" data-i="lnKb"></a><a href="https://github.com/stasHrytsko/spacelife" target="_blank" data-i="lnCode"></a></div>
+  <details class="insp" id="insp"><summary data-i="inspSum"></summary><div id="inspbody"></div></details>
+</div>
+<footer data-i="foot"></footer>
+
+
 <script>
 let S = {messages: [], mis_log: [], handoffs: 0, usage: null};
 const $ = id => document.getElementById(id);
 // ---------- page language (uk / en): UI text + the patient's language for the buttons ----------
 const UI={
  uk:{
-  h1:'🩺 SpaceLife — агент запису',lModel:'Модель',lLang:'Мова',lScen:'Збій МІС',
-  tModel:'Яка модель Claude відповідає пацієнту. Haiku — швидка й дешева, Opus — найсильніша. Вартість діалогу видно праворуч.',
-  tScen:'МІС — медична інформаційна система, тобто система запису клініки. Тут можна вмикати її збої й дивитися, як агент на них реагує.',phCode:'код доступу',reset:'Скинути',
-  note:x=>`Вигадана клініка, синтетичні дані, змодельована система запису. ${x.now?`Зараз у Києві: ${fmtNow(x.now,'uk')}, агент бачить вільні слоти від цього моменту. `:''}Не вводьте реальних персональних даних.`,
+  h1:'🩺 SpaceLife — агент запису',lModel:'Модель',lLang:'Мова',
+  tModel:'Яка модель Claude відповідає пацієнту. Вартість діалогу видно праворуч.',phCode:'код доступу',reset:'↺ Нова розмова',
+  mName:{'claude-haiku-5-5':'Haiku 5.5 · швидка','claude-opus-5-5':'Opus 5.5 · найсильніша'},
+  heroP:'Оберіть дію в чаті або напишіть своїми словами. У «Під капотом» видно кожен виклик інструмента, а схема нижче підсвічує кроки агента наживо.',
+  hello:'Вітаю! Я асистент запису клініки SpaceLife. Можу записати до лікаря, розповісти про ціни й підготовку або скасувати запис. Оберіть дію нижче чи напишіть своїми словами.',
+  howH:'Як це влаштовано',foot:'Особистий кейс Стаса Грицька на синтетичних даних. Не медичний сервіс.',
+  note:x=>`🧪 Вигадана клініка й дані — не вводьте реальних персональних даних${x.now?` · 🕘 Київ: ${fmtNow(x.now,'uk')}`:''}`,
   heroH:'ШІ-агент, який записує пацієнтів до клініки з чату або транскрипту дзвінка й показує кожен свій крок.',
-  try:'▶ Спробувати наживо ↓',
   boxKnows:x=>`<h3>🧠 Що він знає</h3><ul>
    <li>${A(GH+'agent/prompts/system_v1.md','<b>Системний промпт</b>')}: межі, список «ніколи не робити» і правила передачі оператору</li>
    <li><b>База знань</b>, 3 документи: ${A(x.kb1,'лікарі й філії')} · ${A(x.kb2,'послуги й ціни')} · ${A(x.kb3,'правила підготовки')}</li>
@@ -221,7 +238,7 @@ const UI={
    <div class="k">${A(GH+'evals/CASES.md','Усі 40 кейсів: що пише пацієнт і що перевіряється →')}</div>`},
   evalNone:'<span class="pending">Результати евалів: ще не запускали. Жодних цифр, доки не буде реального прогону.</span>',evalRes:'Результати евалів: ',
   real:'<h3>Справжнє</h3>Виклики Claude API і tool use, промпт, база знань, запобіжники, кількість токенів і вартість діалогу.',
-  sim:'<h3>Змодельоване</h3>Клініка (вигадана), МІС (у пам\'яті: тижневий розклад-шаблон накладається на реальні дати на 3 тижні вперед) і пацієнти. Збої МІС перемикаються вгорі. Евали працюють на фіксованій даті (пн, 7 грудня 2026), щоб результати були відтворювані.',
+  sim:'<h3>Змодельоване</h3>Клініка (вигадана), МІС (у пам\'яті: тижневий розклад-шаблон накладається на реальні дати на 3 тижні вперед) і пацієнти. Збої МІС (не відповідає, слот зайняли, запис не проходить) перевіряються в евалах. Евали працюють на фіксованій даті (пн, 7 грудня 2026), щоб результати були відтворювані.',
   dsTitle:'📂 Джерело даних',dsCheck:'Перевіряю…',dsDrive:'Google Drive, наживо',dsPart:'частково Google Drive',dsRepo:'копія з репозиторію',dsDriveI:'🟢 Drive',dsRepoI:'⚪ репо',
   dsItems:{kb:'Інформація про клініку, ціни, правила (Docs)',doctors:'Лікарі (Sheet)',slots:'Розклад і слоти (Sheet)',bookings:'Наявні записи (Sheet)',patients:'Реєстр пацієнтів (Sheet)'},
   dsSum:d=>`${d.slots} слотів (${d.free_slots} вільних) · ${d.doctors} лікарів/ресурсів · ${d.bookings} записів · ${d.patients} пацієнтів. Зміни в Drive доходять до агента за ~60 с. Евали завжди беруть фіксовану копію з репозиторію, тож результати відтворювані.`,
@@ -236,9 +253,8 @@ const UI={
   callHint:'Дзвінок уже відбувся і його розшифровано. Оберіть записаний дзвінок або вставте свій і обробіть його. Агент не може нічого перепитати: він або діє, або передає оператору.',
   phCall:'Вставте транскрипт дзвінка…',callGo:'▶ Обробити дзвінок',phMsg:'Пишіть як пацієнт (українською або англійською)…',sendB:'Надіслати',
   sideH:'Під капотом',stTok:'Токени вхід / вихід',stCost:'Вартість цього діалогу',stBooks:'Нові записи в МІС',stHand:'Передачі оператору',
-  evEmpty:"Тут з'являться виклики інструментів, відповіді МІС і передачі оператору.",structured:'структурований вивід',
-  newConv:(m,s)=>`Нова розмова · ${m} · сценарій: ${s}`,thinking:'…думає',processing:'…обробляю дзвінок',empty:'(порожньо)',none:'немає',err:'Помилка: ',
-  scen:{normal:'без збою',mis_down:'МІС не відповідає',slot_taken:'слот щойно зайняли',book_fails:'запис не проходить'},
+  evEmpty:"Почніть діалог у чаті: тут з'явиться кожен крок агента — що він запитав у системі запису (МІС), що вона відповіла і чи передав він розмову оператору.",structured:'структурований вивід',
+  newConv:m=>`Нова розмова · ${m}`,thinking:'Агент думає…',processing:'…обробляю дзвінок',empty:'(порожньо)',none:'немає',err:'Помилка: ',
   cIn:'Повідомлення пацієнта йде агенту',cThink:'Агент читає повідомлення, промпт і базу знань і вирішує, що робити…',
   cExtract:'LLM витягує структуровані поля з «брудного» транскрипту…',
   cExtracted:(r,ph,fl,ms)=>`Витягнуто: намір <b>${r}</b>`+ph+fl+ms,cPhone:ok=>` · телефон <b>${ok?'ok':'неповний'}</b>`,cFlags:'тривожні ознаки',cMissing:'бракує',
@@ -251,12 +267,14 @@ const UI={
   cCallIn:'Транскрипт дзвінка отримано',cCallOut:'Агент пише нотатку в CRM і SMS пацієнту',cCallDone:'Готово. Оберіть інший дзвінок.',
   noKey:'Живий агент вимкнений: на сервері ще не налаштовано API-ключ.',noBackend:'Бекенд недоступний.'},
  en:{
-  h1:'🩺 SpaceLife booking agent',lModel:'Model',lLang:'Language',lScen:'MIS failure',
-  tModel:'Which Claude model answers the patient. Haiku is fast and cheap, Opus is the strongest. Cost per dialogue is shown on the right.',
-  tScen:'MIS is the clinic booking system. Switch on its failures here and see how the agent handles them.',phCode:'access code',reset:'Reset',
-  note:x=>`Fictional clinic, synthetic data, simulated booking system. ${x.now?`Now in Kyiv: ${fmtNow(x.now,'en')}; the agent sees free slots from this moment on. `:''}Don't enter real personal data.`,
+  h1:'🩺 SpaceLife booking agent',lModel:'Model',lLang:'Language',
+  tModel:'Which Claude model answers the patient. Cost per dialogue is shown on the right.',phCode:'access code',reset:'↺ New chat',
+  mName:{'claude-haiku-5-5':'Haiku 5.5 · fast','claude-opus-5-5':'Opus 5.5 · strongest'},
+  heroP:'Pick an action in the chat or type in your own words. Every tool call shows up under “Under the hood”, and the agent flow below lights up step by step.',
+  hello:"Hi! I'm the SpaceLife booking assistant. I can book you in with a doctor, tell you about prices and preparation, or cancel a booking. Pick an option below or just type.",
+  howH:'How it is built',foot:"Stas Hrytsko's personal case on synthetic data. Not a medical service.",
+  note:x=>`🧪 Fictional clinic and data — don't enter real personal data${x.now?` · 🕘 Kyiv: ${fmtNow(x.now,'en')}`:''}`,
   heroH:'An AI agent that books clinic appointments from chat or a call transcript, and shows every step it takes.',
-  try:'▶ Try it live ↓',
   boxKnows:x=>`<h3>🧠 What it knows</h3><ul>
    <li>${A(GH+'agent/prompts/system_v1.md','<b>System prompt</b>')}: scope, the never-do list and handoff rules</li>
    <li><b>Knowledge base</b>, 3 docs: ${A(x.kb1,'doctors & branches')} · ${A(x.kb2,'services & prices')} · ${A(x.kb3,'preparation rules')}</li>
@@ -283,7 +301,7 @@ const UI={
    <div class="k">${A(GH+'evals/CASES.md','All 40 cases: what the patient says and what is checked →')}</div>`},
   evalNone:'<span class="pending">Eval results: not run yet. No numbers are shown until a real run.</span>',evalRes:'Eval results: ',
   real:'<h3>Real</h3>Claude API calls and tool use, prompt, knowledge base, guardrails, token counts and cost per dialogue.',
-  sim:'<h3>Simulated</h3>The clinic (fictional), the MIS (in-memory: a one-week template schedule laid over real dates, 3 weeks ahead) and the patients. MIS failures are switchable above. Evals run on a fixed date (Mon 7 Dec 2026) so results are reproducible.',
+  sim:'<h3>Simulated</h3>The clinic (fictional), the MIS (in-memory: a one-week template schedule laid over real dates, 3 weeks ahead) and the patients. MIS failures (down, slot taken, booking failing) are covered by the evals. Evals run on a fixed date (Mon 7 Dec 2026) so results are reproducible.',
   dsTitle:'📂 Data source',dsCheck:'Checking…',dsDrive:'Google Drive, live',dsPart:'partly Google Drive',dsRepo:'repo copy',dsDriveI:'🟢 Drive',dsRepoI:'⚪ repo',
   dsItems:{kb:'Clinic info, prices, rules (Docs)',doctors:'Doctors (Sheet)',slots:'Schedule & slots (Sheet)',bookings:'Existing bookings (Sheet)',patients:'Patient registry (Sheet)'},
   dsSum:d=>`${d.slots} slots (${d.free_slots} free) · ${d.doctors} doctors/resources · ${d.bookings} bookings · ${d.patients} patients. Edits in Drive reach the agent within ~60 s. Evals always use the fixed repo copy so results stay reproducible.`,
@@ -298,9 +316,8 @@ const UI={
   callHint:"The call already happened and was transcribed. Pick a recorded call or paste your own, then process it. The agent can't ask the caller anything: it either acts or hands off to an operator.",
   phCall:'Paste a call transcript…',callGo:'▶ Process call',phMsg:'Write as a patient (Ukrainian or English)…',sendB:'Send',
   sideH:'Under the hood',stTok:'Tokens in / out',stCost:'Cost of this dialogue',stBooks:'New bookings in MIS',stHand:'Handoffs to human',
-  evEmpty:'Tool calls, MIS results and handoffs appear here.',structured:'structured output',
-  newConv:(m,s)=>`New conversation · ${m} · scenario: ${s}`,thinking:'…thinking',processing:'…processing call',empty:'(empty)',none:'none',err:'Error: ',
-  scen:{normal:'no failure',mis_down:'MIS down',slot_taken:'slot taken mid-dialogue',book_fails:'booking keeps failing'},
+  evEmpty:'Start a chat: every agent step shows up here: what it asked the booking system (MIS), what came back, and whether it handed off to an operator.',structured:'structured output',
+  newConv:m=>`New conversation · ${m}`,thinking:'Agent is thinking…',processing:'…processing call',empty:'(empty)',none:'none',err:'Error: ',
   cIn:'Patient message goes to the agent',cThink:'Agent reads the message, prompt and knowledge base and decides what to do…',
   cExtract:'LLM extracts structured fields from the messy transcript…',
   cExtracted:(r,ph,fl,ms)=>`Extracted: intent <b>${r}</b>`+ph+fl+ms,cPhone:ok=>` · phone <b>${ok?'ok':'incomplete'}</b>`,cFlags:'red flags',cMissing:'missing',
@@ -331,7 +348,7 @@ function applyUI(){
   document.querySelectorAll('[data-t]').forEach(el=>el.title=U(el.dataset.t));
   $('evalstatus').innerHTML=(INSP&&INSP.results.length)?U('evalRes')+INSP.results.map(f=>`<a href="https://github.com/stasHrytsko/spacelife/blob/main/results/${encodeURIComponent(f)}" target="_blank">${esc(f.replace('.md',''))}</a>`).join(' · '):U('evalNone');
   if(DS)renderSrc(DS);else $('dsrc').innerHTML=`<h3>${U('dsTitle')}</h3><span class="k">${U('dsCheck')}</span>`;
-  [...$('scenario').options].forEach(o=>o.textContent=U('scen')[o.value]||o.value);
+  [...$('model').options].forEach(o=>o.textContent=U('mName')[o.value]||o.value);
   setChannel(document.body.classList.contains('callmode'));
   if(!BUSY)cap(U('capIdle'));
   const evb=$('events').querySelector('.empty'); if(evb||!$('events').children.length)$('events').innerHTML=`<div class="empty">${U('evEmpty')}</div>`;
@@ -368,7 +385,8 @@ function reset(){
   S={messages:[],mis_log:[],handoffs:0,usage:null};
   $('log').innerHTML='';$('events').innerHTML=`<div class="empty">${U('evEmpty')}</div>`;
   $('tok').textContent='–';$('cost').textContent='–';$('books').textContent='–';$('hand').textContent='0';
-  add('sys',U('newConv')($('model').value,U('scen')[$('scenario').value]||$('scenario').value));
+  add('sys',U('newConv')(U('mName')[$('model').value]||$('model').value));
+  add('bot',U('hello'));
 }
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -515,11 +533,11 @@ fetch('/api/inspect').then(r=>r.json()).then(j=>{
 let totals={calls:0,in:0,out:0,cost:0};
 async function send(text){
   if(!text.trim())return;
-  add('me',text); $('t').value=''; const wait=add('sys',U('thinking')); BUSY=true; const anim=flowIn(); $('chips').innerHTML='';
-  $('model').disabled=$('scenario').disabled=true;
+  add('me',text); $('t').value=''; const wait=add('typing',U('thinking')); BUSY=true; const anim=flowIn(); $('chips').innerHTML='';
+  $('model').disabled=true;
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      text,model:$('model').value,scenario:$('scenario').value,messages:S.messages,mis_log:S.mis_log,code:$('code').value,lang:$('lang').value})});
+      text,model:$('model').value,scenario:'normal',messages:S.messages,mis_log:S.mis_log,code:$('code').value,lang:$('lang').value})});
     const j=await r.json(); await anim; wait.remove();
     if(!r.ok){renderQuick();clearFlow();lit(['n-agent'],'badN');cap(U('err')+esc(j.error||r.status));add('err',j.error||('HTTP '+r.status));return}
     S.messages=j.messages;S.mis_log=j.mis_log;
@@ -547,11 +565,11 @@ function renderCallBtns(){$('callbtns').innerHTML='';CALLS.forEach(c=>{const b=d
 fetch('/api/calls').then(r=>r.json()).then(cs=>{CALLS=cs;renderCallBtns()});
 $('callgo').onclick=async()=>{
   const text=$('calltext').value.trim(); if(!text)return;
-  add('me tr',text); const wait=add('sys',U('processing')); BUSY=true;
+  add('me tr',text); const wait=add('typing',U('processing')); BUSY=true;
   clearFlow(); lit(['n-patient'],'on'); cap(U('cCallIn'));
   $('callgo').disabled=true;
   try{
-    const r=await fetch('/api/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript:text,model:$('model').value,scenario:$('scenario').value,code:$('code').value,lang:$('lang').value})});
+    const r=await fetch('/api/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript:text,model:$('model').value,scenario:'normal',code:$('code').value,lang:$('lang').value})});
     const j=await r.json(); wait.remove();
     if(!r.ok){clearFlow();lit(['n-agent'],'badN');cap(U('err')+esc(j.error||r.status));add('err',j.error||('HTTP '+r.status));return}
     for(const e of j.events.filter(e=>e.role==='tool')){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
@@ -564,14 +582,14 @@ $('callgo').onclick=async()=>{
   finally{$('callgo').disabled=false;BUSY=false}
 };
 $('f').onsubmit=e=>{e.preventDefault();send($('t').value)};
-$('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};$('model').disabled=$('scenario').disabled=false;resetFlow();reset();lastReply='';go('intent')};
-$('lang').onchange=()=>{applyUI();renderQuick()};
+$('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};$('model').disabled=false;resetFlow();reset();lastReply='';go('intent')};
+$('lang').onchange=()=>{applyUI();if(!S.messages.length)reset();renderQuick()};
+$('model').onchange=()=>{if(!S.messages.length)reset()};
 try{const sv=localStorage.getItem('lang');if(sv==='uk'||sv==='en')$('lang').value=sv}catch(e){}
 applyUI();
 fetch('/api/config').then(r=>r.json()).then(c=>{
   CFG=c;
   c.models.forEach(m=>$('model').add(new Option(m,m)));
-  c.scenarios.forEach(s=>$('scenario').add(new Option(s,s)));
   if(c.need_code)$('code').hidden=false;
   applyUI(); reset(); renderQuick();
   if(!c.key_set)add('err',U('noKey'));
