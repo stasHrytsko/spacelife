@@ -39,6 +39,29 @@ form input{flex:1;min-width:0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
 .stats span{color:var(--muted)}
 .empty{color:var(--muted);font-size:13px}
+
+#flowcard{max-width:1200px;margin:16px auto 0;padding:0 16px}
+#flowcard .card{padding-bottom:8px}
+#flow{width:100%;height:auto;display:block}
+@media (max-width:700px){#flowcard section{overflow-x:auto}#flow{min-width:680px}}
+.node rect{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:all .25s}
+.node text{fill:var(--ink);font:600 14px system-ui,sans-serif;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.node text.sub{fill:var(--muted);font:12px system-ui,sans-serif}
+.node .badge{fill:var(--accent);opacity:0;transition:opacity .2s}
+.node .badgeT{fill:#fff;font:700 11px system-ui,sans-serif;opacity:0}
+.node.used .badge,.node.used .badgeT{opacity:1}
+.node.on rect{stroke:var(--accent);stroke-width:3;filter:drop-shadow(0 0 8px var(--accent))}
+.node.okN rect{stroke:var(--ok);stroke-width:3;filter:drop-shadow(0 0 8px var(--ok))}
+.node.badN rect{stroke:var(--bad);stroke-width:3;filter:drop-shadow(0 0 8px var(--bad))}
+.node.warnN rect{stroke:var(--warn);stroke-width:3;filter:drop-shadow(0 0 8px var(--warn))}
+.node.think rect{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{stroke:var(--accent);stroke-width:3}}
+.edge{fill:none;stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.edge.on{stroke:var(--accent);stroke-width:3;stroke-dasharray:8 6;animation:flow .5s linear infinite}
+.edge.okE{stroke:var(--ok)}.edge.badE{stroke:var(--bad)}.edge.warnE{stroke:var(--warn)}
+@keyframes flow{to{stroke-dashoffset:-14}}
+#caption{padding:4px 14px 6px;font-size:14px;min-height:1.6em;color:var(--muted)}
+#caption b{color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-weight:600}
 </style>
 </head>
 <body>
@@ -50,6 +73,31 @@ form input{flex:1;min-width:0}
   <button id="reset">Reset</button>
   <div class="note">Fictional clinic, synthetic data, simulated booking system. "Today" is Mon 7 Dec 2026, 09:00. Don't enter real personal data.</div>
 </header>
+<div id="flowcard"><section class="card">
+  <h2>How the agent works · live</h2>
+  <svg id="flow" viewBox="0 0 1000 270" role="img" aria-label="Agent flow diagram">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+    <path id="e-in"  class="edge" marker-end="url(#arr)" d="M170,118 C210,118 215,112 248,112"/>
+    <path id="e-out" class="edge" marker-end="url(#arr)" d="M250,152 C210,152 210,146 172,146"/>
+    <path id="e-find_slots" class="edge" marker-end="url(#arr)" d="M410,115 C450,115 450,42 488,42"/>
+    <path id="e-book"   class="edge" marker-end="url(#arr)" d="M410,125 C450,125 450,102 488,102"/>
+    <path id="e-cancel" class="edge" marker-end="url(#arr)" d="M410,138 C450,138 450,162 488,162"/>
+    <path id="e-handoff_to_human" class="edge" marker-end="url(#arr)" d="M410,150 C450,150 450,226 488,226"/>
+    <path id="m-find_slots" class="edge" marker-end="url(#arr)" d="M640,42 C690,42 680,95 718,95"/>
+    <path id="m-book"   class="edge" marker-end="url(#arr)" d="M640,102 C680,102 690,110 718,110"/>
+    <path id="m-cancel" class="edge" marker-end="url(#arr)" d="M640,162 C690,162 680,125 718,125"/>
+    <path id="m-handoff_to_human" class="edge" marker-end="url(#arr)" d="M640,226 C680,226 690,226 718,226"/>
+    <g class="node" id="n-patient"><rect x="40" y="100" width="130" height="64" rx="12"/><text x="105" y="122">🙂 Patient</text><text class="sub" x="105" y="145">web chat</text></g>
+    <g class="node" id="n-agent"><rect x="250" y="90" width="160" height="84" rx="12"/><text x="330" y="114">🤖 Agent</text><text class="sub" x="330" y="136">Claude + prompt</text><text class="sub" x="330" y="154">+ knowledge base</text></g>
+    <g class="node" id="n-find_slots"><rect x="490" y="20" width="150" height="44" rx="10"/><text x="565" y="42">🔍 find_slots</text><circle class="badge" cx="636" cy="22" r="10"/><text class="badgeT" x="636" y="23">0</text></g>
+    <g class="node" id="n-book"><rect x="490" y="80" width="150" height="44" rx="10"/><text x="565" y="102">📅 book</text><circle class="badge" cx="636" cy="82" r="10"/><text class="badgeT" x="636" y="83">0</text></g>
+    <g class="node" id="n-cancel"><rect x="490" y="140" width="150" height="44" rx="10"/><text x="565" y="162">✖️ cancel</text><circle class="badge" cx="636" cy="142" r="10"/><text class="badgeT" x="636" y="143">0</text></g>
+    <g class="node" id="n-handoff_to_human"><rect x="490" y="204" width="150" height="44" rx="10"/><text x="565" y="226">🙋 handoff</text><circle class="badge" cx="636" cy="206" r="10"/><text class="badgeT" x="636" y="207">0</text></g>
+    <g class="node" id="n-mis"><rect x="720" y="70" width="150" height="80" rx="12"/><text x="795" y="98">🗄️ MIS</text><text class="sub" x="795" y="120">booking system</text><text class="sub" x="795" y="137">(simulated)</text></g>
+    <g class="node" id="n-operator"><rect x="720" y="200" width="150" height="52" rx="12"/><text x="795" y="220">👩‍💼 Operator</text><text class="sub" x="795" y="238">human queue</text></g>
+  </svg>
+  <div id="caption">Send a message: each step lights up here.</div>
+</section></div>
 <main>
   <section class="card" id="chat">
     <h2>Patient chat</h2>
@@ -105,18 +153,63 @@ function reset(){
   $('tok').textContent='–';$('cost').textContent='–';$('books').textContent='–';$('hand').textContent='0';
   add('sys','New conversation · '+$('model').value+' · scenario: '+$('scenario').value);
 }
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const STEP=650;
+const counts={find_slots:0,book:0,cancel:0,handoff_to_human:0};
+function clearFlow(keepBadges){
+  document.querySelectorAll('#flow .node').forEach(n=>n.classList.remove('on','okN','badN','warnN','think'));
+  document.querySelectorAll('#flow .edge').forEach(e=>e.classList.remove('on','okE','badE','warnE'));
+}
+function lit(ids,cls){ids.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add(cls)})}
+function cap(html){$('caption').innerHTML=html}
+function argsShort(a){return Object.entries(a).map(([k,v])=>`${k}=${v}`).join(', ')}
+async function flowIn(){
+  clearFlow(); lit(['n-patient'],'on'); lit(['e-in'],'on'); cap('Patient message goes to the agent');
+  await sleep(STEP); lit(['n-agent'],'think'); cap('Agent reads the message, prompt and knowledge base and decides what to do…');
+}
+async function flowTool(e){
+  clearFlow(); lit(['n-agent'],'on');
+  const t=e.name, isH=t==='handoff_to_human';
+  counts[t]=(counts[t]||0)+1;
+  const node=document.getElementById('n-'+t); node.classList.add('used'); node.querySelector('.badgeT').textContent=counts[t];
+  lit(['e-'+t],'on'); lit(['n-'+t],'on');
+  cap(isH?`Agent escalates: <b>handoff_to_human</b> (${esc(e.args.category)})`:`Agent calls <b>${t}</b>(${esc(argsShort(e.args))})`);
+  await sleep(STEP);
+  const ok=e.result&&e.result.ok;
+  const cls=isH?'warn':(ok?'ok':'bad');
+  lit(['m-'+t],'on'); lit(['m-'+t],cls+'E'); lit([isH?'n-operator':'n-mis'],cls+'N'); lit(['n-'+t],cls+'N');
+  let r;
+  if(isH) r='Operator gets the case with a summary';
+  else if(!ok) r=`MIS answers <b>${esc(e.result.error)}</b>`;
+  else if(t==='find_slots') r=`MIS returns ${e.result.total_found} free slot(s)`;
+  else if(t==='book') r=`MIS confirms booking <b>${esc(e.result.booking_id)}</b> · ${esc(e.result.date)} ${esc(e.result.time)}`;
+  else r=`MIS cancels <b>${esc(e.result.booking_id)}</b>`;
+  cap(r); await sleep(STEP);
+  clearFlow(); lit(['n-agent'],'think'); cap('Result goes back to the agent');
+  await sleep(STEP*0.6);
+}
+async function flowOut(){
+  clearFlow(); lit(['n-agent'],'on'); lit(['e-out'],'on'); lit(['n-patient'],'okN'); cap('Agent replies to the patient');
+  await sleep(STEP); clearFlow(); cap('Done. Send the next message.');
+}
+function resetFlow(){
+  clearFlow(); Object.keys(counts).forEach(k=>{counts[k]=0;const n=document.getElementById('n-'+k);n.classList.remove('used');n.querySelector('.badgeT').textContent='0'});
+  cap('Send a message: each step lights up here.');
+}
 let totals={calls:0,in:0,out:0,cost:0};
 async function send(text){
   if(!text.trim())return;
-  add('me',text); $('t').value=''; const wait=add('sys','…thinking');
+  add('me',text); $('t').value=''; const wait=add('sys','…thinking'); const anim=flowIn();
   $('model').disabled=$('scenario').disabled=true;
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       text,model:$('model').value,scenario:$('scenario').value,messages:S.messages,mis_log:S.mis_log,code:$('code').value})});
-    const j=await r.json(); wait.remove();
-    if(!r.ok){add('err',j.error||('HTTP '+r.status));return}
+    const j=await r.json(); await anim; wait.remove();
+    if(!r.ok){clearFlow();lit(['n-agent'],'badN');cap('Error: '+esc(j.error||r.status));add('err',j.error||('HTTP '+r.status));return}
     S.messages=j.messages;S.mis_log=j.mis_log;
-    j.events.filter(e=>e.role==='tool').forEach(e=>{ev(e);if(e.name==='handoff_to_human')S.handoffs++});
+    for(const e of j.events.filter(e=>e.role==='tool')){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
+    await flowOut();
     add('bot',j.reply||'(empty)');
     const u=j.usage; totals.calls+=1;
     totals.in+=u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens; totals.out+=u.output_tokens; totals.cost+=j.cost_usd;
@@ -124,10 +217,10 @@ async function send(text){
     $('cost').textContent='$'+totals.cost.toFixed(4);
     $('books').textContent=j.new_bookings.length?j.new_bookings.map(b=>`${b.booking_id} ${b.date} ${b.time} ${b.resource_id}`).join(', '):'none';
     $('hand').textContent=S.handoffs;
-  }catch(e){wait.remove();add('err',String(e))}
+  }catch(e){wait.remove();clearFlow();add('err',String(e))}
 }
 $('f').onsubmit=e=>{e.preventDefault();send($('t').value)};
-$('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};$('model').disabled=$('scenario').disabled=false;reset()};
+$('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};$('model').disabled=$('scenario').disabled=false;resetFlow();reset()};
 EXAMPLES.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.length>42?x.slice(0,40)+'…':x;b.title=x;b.onclick=()=>send(x);$('chips').appendChild(b)});
 fetch('/api/config').then(r=>r.json()).then(c=>{
   c.models.forEach(m=>$('model').add(new Option(m,m)));
