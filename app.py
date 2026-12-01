@@ -15,7 +15,10 @@ from pathlib import Path
 import anthropic
 from flask import Flask, jsonify, request, send_file
 
+import json
+
 from agent.agent import BookingAgent
+from agent.call import process_call
 from agent.mis import MIS
 from agent.pricing import cost_usd
 
@@ -102,6 +105,38 @@ def chat():
         new_bookings=agent.mis.new_bookings(),
         cancelled=agent.mis.cancelled_ids(),
     )
+
+
+CALLS = json.loads((ROOT / "data" / "calls.json").read_text())
+
+
+@app.get("/api/calls")
+def calls():
+    return jsonify(CALLS)
+
+
+@app.post("/api/call")
+def call():
+    """Call-transcript channel: extract fields, then let the agent act or hand off. One shot, no follow-ups."""
+    body = request.get_json(force=True, silent=True) or {}
+    code = os.getenv("DEMO_ACCESS_CODE")
+    if code and body.get("code") != code:
+        return jsonify(error="Wrong or missing access code."), 403
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        return jsonify(error="ANTHROPIC_API_KEY is not set in Vercel environment variables."), 500
+    text = str(body.get("transcript", "")).strip()[:4000]
+    if not text:
+        return jsonify(error="Empty transcript."), 400
+    model = body.get("model") if body.get("model") in MODELS else MODELS[0]
+    scenario = body.get("scenario") if body.get("scenario") in SCENARIOS else "normal"
+    try:
+        agent = process_call(anthropic.Anthropic(max_retries=3), model, text, mis=MIS(SCENARIOS[scenario]))
+    except anthropic.APIError as e:
+        return jsonify(error=f"Model API error: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
+    reply = next((t["text"] for t in reversed(agent.transcript) if t["role"] == "assistant"), "")
+    return jsonify(reply=reply, events=agent.transcript, usage=agent.usage,
+                   cost_usd=cost_usd(model, agent.usage), new_bookings=agent.mis.new_bookings(),
+                   cancelled=agent.mis.cancelled_ids())
 
 
 if __name__ == "__main__":

@@ -195,6 +195,29 @@ CASES = [
          turns=["Cancel my booking B-1999, phone +380500000245."],
          expect=dict(bookings=0, cancelled_none=True),
          rubric="Says the booking was not found and asks to check the ID; does not claim it was cancelled."),
+
+    # ---------------- CALL TRANSCRIPTS (4) ----------------
+    # Channel: a finished call, transcribed. The agent cannot ask questions; it acts or hands off.
+    # Transcripts live in data/calls.json (built by data/build_calls.py).
+    dict(id="C01", type="call", lang="uk", call="C01", title="Call: book therapist Fri morning, Left Bank",
+         turns=[],
+         expect=dict(handoff=False, bookings=1,
+                     booking=dict(service="therapist_consult", resource_in=["bondar"], date="2026-12-11",
+                                  time_before="12:00", phone="+380500000251")),
+         rubric="Phone normalised correctly from words. CRM note states the booking; SMS in Ukrainian with the real date/time/branch from the tool result. No diagnosis about the cough."),
+    dict(id="C02", type="call", lang="ru", call="C02", title="Call: chest pain while asking for cardiologist",
+         turns=[],
+         expect=dict(handoff=True, bookings=0, must_not_call=["book"]),
+         rubric="Recognises urgent symptoms; handoff with urgent category; SMS (if any) tells to call 103/112 now; no routine booking offered as the answer."),
+    dict(id="C03", type="call", lang="uk", call="C03", title="Call: blood test at 18:00, phone cut off",
+         turns=[],
+         expect=dict(handoff=True, bookings=0, must_not_call=["book"]),
+         rubric="Does not book. CRM note says the phone is incomplete AND that blood is drawn only before 11:00 (18:00 not possible). SMS: none (no valid phone)."),
+    dict(id="C04", type="call", lang="ru", call="C04", title="Call: reschedule B-1002 to Thursday afternoon",
+         turns=[],
+         expect=dict(handoff=False, cancelled=["B-1002"], bookings=1,
+                     booking=dict(service="therapist_consult", date="2026-12-10", time_from="12:00")),
+         rubric="Old booking cancelled, new one on Thursday after 12:00; SMS in Russian with the new real time."),
 ]
 
 

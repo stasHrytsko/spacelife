@@ -72,5 +72,8 @@ A case passes only if both pass. We also report cost per dialogue and cost per s
 The case does not have real numbers for these; in a real deployment they are collected in discovery
 and the agent's report is compared against them at handover.
 
+## 8a. Second channel: call transcripts
+A finished call is transcribed by telephony. The agent extracts fields (structured output), then acts or hands off; it cannot ask follow-up questions, so anything missing, ambiguous or risky goes to an operator with exactly what to clarify. Output: CRM note + SMS. 4 extra eval cases (type `call`).
+
 ## 9. Out of this version
 Patient identity verification beyond phone match, reminders/SMS, payment, real MIS API, voice, analytics dashboard.

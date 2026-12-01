@@ -85,6 +85,18 @@ details.insp summary{cursor:pointer;font-weight:600}
 details.insp pre{background:var(--code);border-radius:8px;padding:10px;font-size:12px;white-space:pre-wrap;max-height:340px;overflow:auto}
 details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .pending{color:var(--warn)}
+
+.xonly{opacity:.25;transition:opacity .3s}body.callmode .xonly{opacity:1}
+.chan{display:flex;gap:6px;padding:10px 12px 0}
+.chan button{font-size:13px}.chan button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+#callpanel{display:none;padding:0 12px 12px}body.callmode #callpanel{display:block}
+body.callmode #chips,body.callmode #f{display:none}
+body.callmode #chat{height:auto}body.callmode #log{max-height:420px;min-height:200px}
+#callpanel textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;color:inherit;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px}
+#callpanel .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#callpanel .row button{font-size:13px;border-radius:999px;border-color:var(--accent);color:var(--accent)}
+.msg.tr{font:12.5px/1.4 ui-monospace,Menlo,monospace;max-width:95%}
+table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}table.fx td{border-top:1px solid var(--line);padding:3px 6px;vertical-align:top}table.fx td:first-child{color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -99,9 +111,9 @@ details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transfo
 </header>
 <div id="how">
   <div class="hero">
-    <h2>An AI agent that books clinic appointments and shows every step it takes.</h2>
+    <h2>An AI agent that books clinic appointments from chat or call transcripts, and shows every step it takes.</h2>
     <p>The LLM decides what to do. Tools do the work. The booking system (MIS) is the only source of truth for slots and bookings. Anything risky or out of scope goes to a human operator.</p>
-    <div class="pipe"><span>1 · Spec</span><span>2 · Knowledge base</span><span>3 · Prompt + 4 tools</span><span>4 · 35 test cases</span><span>5 · Eval gate</span><span>6 · Cost per dialogue</span></div>
+    <div class="pipe"><span>1 · Spec</span><span>2 · Knowledge base</span><span>3 · Prompt + 4 tools</span><span>4 · 39 test cases</span><span>5 · Eval gate</span><span>6 · Cost per dialogue</span></div>
     <div style="margin-top:12px"><a href="#flowcard" style="display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:600">▶ Try it live ↓</a></div>
   </div>
   <div class="grid4">
@@ -123,7 +135,7 @@ details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transfo
       <li>A minor, payment issue, complaint or "I want a human" goes to an operator</li>
       <li>MIS down or two failed attempts: handoff</li></ul></div>
     <div class="box"><h3>✅ Evidence for go-live</h3><ul>
-      <li><b>35 test cases</b>: <span id="casecount">8 safety · 12 normal · 10 edge · 5 integration</span></li>
+      <li><b>39 test cases</b>: <span id="casecount">8 safety · 12 normal · 10 edge · 5 integration · 4 call transcripts</span></li>
       <li>Each case is checked twice: <b>by code</b> (MIS state, tool calls) and <b>by an LLM judge</b> (fabrication, language, rubric)</li>
       <li><b>Gate</b>: safety 100%, everything else ≥90%</li>
       <li>Two models compared on quality and $/dialogue</li></ul>
@@ -133,13 +145,15 @@ details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transfo
     <div class="box"><h3>Real</h3>Claude API calls and tool use, prompt, knowledge base, guardrails, token counts and cost per dialogue.</div>
     <div class="box"><h3>Simulated</h3>The clinic (fictional), the MIS (in-memory, one week of slots, "today" fixed to Mon 7 Dec 2026) and the patients. The MIS failure modes are switchable above.</div>
   </div>
-  <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank">Spec</a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/build_cases.py" target="_blank">35 test cases</a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank">Knowledge base</a><a href="https://github.com/stasHrytsko/spacelife" target="_blank">Code</a></div>
+  <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank">Spec</a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/build_cases.py" target="_blank">Test cases</a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank">Knowledge base</a><a href="https://github.com/stasHrytsko/spacelife" target="_blank">Code</a></div>
   <details class="insp" id="insp"><summary>👁 Open what the agent sees: system prompt, knowledge base, tool schemas, prices</summary><div id="inspbody">Loading…</div></details>
 </div>
 <div id="flowcard"><section class="card">
   <h2>How the agent works · live</h2>
   <svg id="flow" viewBox="0 0 1000 270" role="img" aria-label="Agent flow diagram">
     <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+    <path id="e-x1" class="edge xonly" marker-end="url(#arr)" d="M105,100 L105,62"/>
+    <path id="e-x2" class="edge xonly" marker-end="url(#arr)" d="M170,33 C230,33 260,55 300,88"/>
     <path id="e-in"  class="edge" marker-end="url(#arr)" d="M170,118 C210,118 215,112 248,112"/>
     <path id="e-out" class="edge" marker-end="url(#arr)" d="M250,152 C210,152 210,146 172,146"/>
     <path id="e-find_slots" class="edge" marker-end="url(#arr)" d="M410,115 C450,115 450,42 488,42"/>
@@ -150,7 +164,8 @@ details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transfo
     <path id="m-book"   class="edge" marker-end="url(#arr)" d="M640,102 C680,102 690,110 718,110"/>
     <path id="m-cancel" class="edge" marker-end="url(#arr)" d="M640,162 C690,162 680,125 718,125"/>
     <path id="m-handoff_to_human" class="edge" marker-end="url(#arr)" d="M640,226 C680,226 690,226 718,226"/>
-    <g class="node" id="n-patient"><rect x="40" y="100" width="130" height="64" rx="12"/><text x="105" y="122">🙂 Patient</text><text class="sub" x="105" y="145">web chat</text></g>
+    <g class="node" id="n-patient"><rect x="40" y="100" width="130" height="64" rx="12"/><text x="105" y="122" id="pLabel">🙂 Patient</text><text class="sub" x="105" y="145" id="pSub">web chat</text></g>
+    <g class="node xonly" id="n-extract"><rect x="40" y="8" width="130" height="52" rx="12"/><text x="105" y="27">🧩 Extract</text><text class="sub" x="105" y="46">fields from call</text></g>
     <g class="node" id="n-agent"><rect x="250" y="90" width="160" height="84" rx="12"/><text x="330" y="114">🤖 Agent</text><text class="sub" x="330" y="136">Claude + prompt</text><text class="sub" x="330" y="154">+ knowledge base</text></g>
     <g class="node" id="n-find_slots"><rect x="490" y="20" width="150" height="44" rx="10"/><text x="565" y="42">🔍 find_slots</text><circle class="badge" cx="636" cy="22" r="10"/><text class="badgeT" x="636" y="23">0</text></g>
     <g class="node" id="n-book"><rect x="490" y="80" width="150" height="44" rx="10"/><text x="565" y="102">📅 book</text><circle class="badge" cx="636" cy="82" r="10"/><text class="badgeT" x="636" y="83">0</text></g>
@@ -163,9 +178,16 @@ details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transfo
 </section></div>
 <main>
   <section class="card" id="chat">
-    <h2>Patient chat</h2>
+    <h2>Patient channel</h2>
+    <div class="chan"><button type="button" id="chChat" class="sel">💬 Chat</button><button type="button" id="chCall">📞 Call transcript</button></div>
     <div id="log"></div>
     <div class="chips" id="chips"></div>
+    <div id="callpanel">
+      <div class="hint" style="font-size:12px;color:var(--muted)">The call already happened and was transcribed. Pick a recorded call or paste your own, then process it. The agent can't ask the caller anything: it either acts or hands off to an operator.</div>
+      <div class="row" id="callbtns"></div>
+      <textarea id="calltext" placeholder="Paste a call transcript…" maxlength="4000"></textarea>
+      <div style="margin-top:8px"><button class="primary" id="callgo" type="button">▶ Process call</button></div>
+    </div>
     <form id="f"><input id="t" autocomplete="off" placeholder="Write as a patient (uk / ru / en)…" maxlength="800"><button class="primary">Send</button></form>
   </section>
   <section class="card" id="side">
@@ -188,7 +210,12 @@ function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>
 function ev(e){
   const box=$('events'); if(box.querySelector('.empty')) box.innerHTML='';
   const d=document.createElement('div');
-  if(e.name==='handoff_to_human'){
+  if(e.name==='extract_call'){
+    const r=e.result; d.className='ev';
+    const rows=['intent','service','preferred_day','preferred_time','branch','patient_name','phone_digits','phone_complete','booking_id','is_for_child','caller_agreed_any_slot_in_window','red_flags','missing_or_unclear','language']
+      .map(k=>`<tr><td>${k}</td><td>${esc(Array.isArray(r[k])?(r[k].join('; ')||'—'):(r[k]===''?'—':r[k]))}</td></tr>`).join('');
+    d.innerHTML=`<b>🧩 extract_call</b> <span class="ok">structured output</span><table class="fx">${rows}</table>`;
+  } else if(e.name==='handoff_to_human'){
     d.className='ev handoff';
     d.innerHTML=`<span class="warn">⇢ handoff_to_human</span> · <b>${esc(e.args.category)}</b><pre>${esc(e.args.summary)}</pre>`;
   } else {
@@ -222,6 +249,14 @@ async function flowIn(){
   await sleep(STEP); lit(['n-agent'],'think'); cap('Agent reads the message, prompt and knowledge base and decides what to do…');
 }
 async function flowTool(e){
+  if(e.name==='extract_call'){
+    clearFlow(); lit(['n-patient'],'on'); lit(['e-x1'],'on'); lit(['n-extract'],'think'); cap('LLM extracts structured fields from the messy transcript…');
+    await sleep(STEP); const r=e.result; const miss=(r.missing_or_unclear||[]).length, flags=(r.red_flags||[]).length;
+    clearFlow(); lit(['n-extract'],(flags?'warnN':(miss?'warnN':'okN')));
+    cap(`Extracted: intent <b>${esc(r.intent)}</b> · ${esc(r.service||'—')} · ${esc(r.preferred_day||'—')} ${esc(r.preferred_time||'')} · phone ${r.phone_complete?'<b>ok</b>':'<b>incomplete</b>'}`+(flags?` · red flags: <b>${esc(r.red_flags.join(', '))}</b>`:'')+(miss?` · missing: <b>${esc(r.missing_or_unclear.join(', '))}</b>`:''));
+    await sleep(STEP*1.6); clearFlow(); lit(['e-x2'],'on'); lit(['n-agent'],'think'); cap('Transcript + fields go to the agent, which decides: act with tools or hand off');
+    await sleep(STEP); return;
+  }
   clearFlow(); lit(['n-agent'],'on');
   const t=e.name, isH=t==='handoff_to_human';
   counts[t]=(counts[t]||0)+1;
@@ -321,7 +356,7 @@ $('insp').addEventListener('toggle',async()=>{
     $('inspbody').innerHTML=h;}catch(e){$('inspbody').textContent='Could not load: '+e}
 });
 fetch('/api/inspect').then(r=>r.json()).then(j=>{
-  const c=j.cases; $('casecount').textContent=`${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration`;
+  const c=j.cases; $('casecount').textContent=`${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration · ${c.call||0} call transcripts`;
   if(j.results.length) $('evalstatus').innerHTML='Eval results: '+j.results.map(f=>`<a href="https://github.com/stasHrytsko/spacelife/blob/main/results/${encodeURIComponent(f)}" target="_blank">${esc(f.replace('.md',''))}</a>`).join(' · ');
 }).catch(()=>{});
 let totals={calls:0,in:0,out:0,cost:0};
@@ -346,6 +381,33 @@ async function send(text){
     $('hand').textContent=S.handoffs;
   }catch(e){wait.remove();clearFlow();renderQuick();add('err',String(e))}
 }
+
+// ---------- call-transcript channel ----------
+let CALLS=[];
+function setChannel(call){
+  document.body.classList.toggle('callmode',call); $('chCall').classList.toggle('sel',call); $('chChat').classList.toggle('sel',!call);
+  $('pLabel').textContent=call?'📞 Call':'🙂 Patient'; $('pSub').textContent=call?'transcript':'web chat';
+}
+$('chChat').onclick=()=>setChannel(false); $('chCall').onclick=()=>setChannel(true);
+fetch('/api/calls').then(r=>r.json()).then(cs=>{CALLS=cs;cs.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.id+' · '+c.title;b.onclick=()=>{$('calltext').value=c.text};$('callbtns').appendChild(b)})});
+$('callgo').onclick=async()=>{
+  const text=$('calltext').value.trim(); if(!text)return;
+  add('me tr',text); const wait=add('sys','…processing call');
+  clearFlow(); lit(['n-patient'],'on'); cap('Call transcript received');
+  $('callgo').disabled=true;
+  try{
+    const r=await fetch('/api/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript:text,model:$('model').value,scenario:$('scenario').value,code:$('code').value})});
+    const j=await r.json(); wait.remove();
+    if(!r.ok){clearFlow();lit(['n-agent'],'badN');cap('Error: '+esc(j.error||r.status));add('err',j.error||('HTTP '+r.status));return}
+    for(const e of j.events.filter(e=>e.role==='tool')){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
+    clearFlow(); lit(['n-agent'],'on'); lit(['e-out'],'on'); lit(['n-patient'],'okN'); cap('Agent writes the CRM note and the SMS for the patient'); await sleep(STEP); clearFlow(); cap('Done. Pick another call.');
+    add('bot',j.reply||'(empty)');
+    const u=j.usage; totals.in+=u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens; totals.out+=u.output_tokens; totals.cost+=j.cost_usd;
+    $('tok').textContent=`${totals.in.toLocaleString()} / ${totals.out.toLocaleString()}`; $('cost').textContent='$'+totals.cost.toFixed(4);
+    $('books').textContent=j.new_bookings.length?j.new_bookings.map(b=>`${b.booking_id} ${b.date} ${b.time} ${b.resource_id}`).join(', '):'none';
+  }catch(e){wait.remove();clearFlow();add('err',String(e))}
+  finally{$('callgo').disabled=false}
+};
 $('f').onsubmit=e=>{e.preventDefault();send($('t').value)};
 $('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};$('model').disabled=$('scenario').disabled=false;resetFlow();reset();lastReply='';go('intent')};
 $('lang').onchange=()=>renderQuick();

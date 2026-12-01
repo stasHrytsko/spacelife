@@ -69,6 +69,30 @@ def test_prompt_renders():
     assert "{kb}" not in p and "Blood is drawn only before 11:00" in p and "Ivanova" in p
 
 
+
+def test_call_pipeline():
+    import json as _j
+    from agent.call import CallExtraction, process_call
+    fields = CallExtraction(intent="book", service="терапевт", preferred_day="п'ятниця", preferred_time="зранку",
+                            branch="Лівий берег", patient_name="Наталя Ковальчук", phone_digits="0500000251",
+                            phone_complete=True, booking_id="", is_for_child=False,
+                            caller_agreed_any_slot_in_window=True, red_flags=[], missing_or_unclear=[], language="uk")
+    u = NS(input_tokens=50, output_tokens=10, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+
+    class C(FakeClient):
+        def parse(self, **kw):
+            return NS(parsed_output=fields, usage=u)
+    tu = NS(type="tool_use", id="t1", name="book",
+            input={"slot_id": "bondar-1211-0900", "service": "therapist_consult", "patient_name": "Наталя Ковальчук", "patient_phone": "0500000251"})
+    c = C([_resp([tu], "tool_use"), _resp([NS(type="text", text="CRM NOTE: booked\nSMS TO PATIENT: ...")], "end_turn")])
+    calls = {x["id"]: x["text"] for x in _j.loads(open("data/calls.json").read())}
+    a = process_call(c, "claude-haiku-5-5", calls["C01"])
+    assert a.transcript[0]["name"] == "extract_call" and "Channel: phone call transcript" in a.system
+    assert run_checks({"handoff": False, "bookings": 1, "booking": {"resource_in": ["bondar"], "date": "2026-12-11",
+                       "time_before": "12:00", "phone": "+380500000251"}}, a) == []
+    assert a.usage["input_tokens"] == 250
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

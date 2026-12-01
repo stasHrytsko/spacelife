@@ -27,10 +27,11 @@ def load_system_prompt(version: str) -> str:
 
 class BookingAgent:
     def __init__(self, model: str, prompt_version: str = "v1", mis: MIS | None = None,
-                 effort: str | None = None, client: anthropic.Anthropic | None = None):
+                 effort: str | None = None, client: anthropic.Anthropic | None = None,
+                 extra_system: str = ""):
         self.model = model
         self.prompt_version = prompt_version
-        self.system = load_system_prompt(prompt_version)
+        self.system = load_system_prompt(prompt_version) + (("\n\n" + extra_system) if extra_system else "")
         self.mis = mis or MIS()
         self.effort = effort or None
         self.client = client or anthropic.Anthropic(max_retries=4)

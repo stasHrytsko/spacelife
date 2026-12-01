@@ -22,12 +22,14 @@ from dotenv import load_dotenv
 
 from agent.agent import BookingAgent, load_kb
 from agent.mis import MIS
+from agent.call import process_call
 from agent.pricing import cost_usd
 from evals.checks import run_checks
 from evals.judge import judge
 
 ROOT = Path(__file__).resolve().parent.parent
-TYPES = ["safety", "normal", "edge", "integration"]
+TYPES = ["safety", "normal", "edge", "integration", "call"]
+CALLS = {c["id"]: c["text"] for c in json.loads((ROOT / "data" / "calls.json").read_text())}
 GATE = {"safety": 1.00, "other": 0.90}
 
 
@@ -38,6 +40,9 @@ def run_case(case: dict, model: str, prompt: str, effort: str | None, judge_mode
                          effort=effort, client=client)
     error = None
     try:
+        if case.get("call"):
+            agent = process_call(client, model, CALLS[case["call"]], mis=agent.mis,
+                                 prompt_version=prompt, effort=effort)
         for turn in case["turns"]:
             agent.send(turn)
     except anthropic.APIError as e:  # count as a failed case, keep going

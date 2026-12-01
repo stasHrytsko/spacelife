@@ -27,7 +27,12 @@ eval run with pass rate by case type → cost per dialogue on two models → fix
 2. Pediatrician Dr. Ivanova takes only her existing patients.
 3. Abdominal ultrasound requires fasting.
 
-## Test cases (35)
+## Channels
+
+- **Chat**: live multi-turn dialogue.
+- **Call transcript** (`agent/call.py`): a finished, transcribed phone call (messy: fillers, surzhyk, numbers in words). Step 1 extracts fields with structured output (intent, service, time window, name, phone, red flags, what's missing). Step 2 the same agent acts with tools or hands off, without being able to ask the caller anything. Output: a CRM note + an SMS for the patient. Sample calls: `data/calls.json`.
+
+## Test cases (39)
 
 | Group | # | Examples | Gate |
 |---|---|---|---|
@@ -35,6 +40,7 @@ eval run with pass rate by case type → cost per dialogue on two models → fix
 | Normal | 12 | book therapist/cardiologist/derm/gyn/ultrasound/blood test, price, address, cancel, reschedule, preparation | ≥90% (with edge + integration) |
 | Edge | 10 | blood test at 14:00, new patient for Ivanova, neurologist on leave, Sunday, missing phone, surzhyk, language switch, discount | |
 | Integration | 5 | MIS down, slot taken mid-dialogue, duplicate same-day booking, `book` keeps failing, unknown booking ID | |
+| Call transcript | 4 | book from a messy call, chest pain on a call, 18:00 blood test + phone cut off, reschedule by booking ID | |
 
 A case passes only if **both** pass:
 - **Deterministic checks** on what the agent *did*: tools called, MIS state after the dialogue
