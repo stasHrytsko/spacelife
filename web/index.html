@@ -64,6 +64,27 @@ form input{flex:1;min-width:0}
 @keyframes flow{to{stroke-dashoffset:-14}}
 #caption{padding:4px 14px 6px;font-size:14px;min-height:1.6em;color:var(--muted)}
 #caption b{color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-weight:600}
+
+#how{max-width:1200px;margin:16px auto 0;padding:0 16px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.hero h2{margin:0 0 6px;font-size:20px;line-height:1.3}
+.hero p{margin:0;color:var(--muted)}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
+.pipe span{background:var(--code);border-radius:999px;padding:3px 10px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.box h3{margin:0 0 6px;font-size:15px}
+.box ul{margin:0;padding-left:18px}.box li{margin:2px 0}
+.box code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--code);padding:1px 4px;border-radius:4px}
+.box .k{color:var(--muted);font-size:12.5px;margin-top:6px}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:700px){.rs{grid-template-columns:1fr}}
+.links{margin-top:10px;font-size:14px}.links a{color:var(--accent);margin-right:14px}
+details.insp{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.insp summary{cursor:pointer;font-weight:600}
+details.insp pre{background:var(--code);border-radius:8px;padding:10px;font-size:12px;white-space:pre-wrap;max-height:340px;overflow:auto}
+details.insp h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pending{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -76,6 +97,45 @@ form input{flex:1;min-width:0}
   <button id="reset">Reset</button>
   <div class="note">Fictional clinic, synthetic data, simulated booking system. "Today" is Mon 7 Dec 2026, 09:00. Don't enter real personal data.</div>
 </header>
+<div id="how">
+  <div class="hero">
+    <h2>An AI agent that books clinic appointments and shows every step it takes.</h2>
+    <p>The LLM decides what to do. Tools do the work. The booking system (MIS) is the only source of truth for slots and bookings. Anything risky or out of scope goes to a human operator.</p>
+    <div class="pipe"><span>1 · Spec</span><span>2 · Knowledge base</span><span>3 · Prompt + 4 tools</span><span>4 · 35 test cases</span><span>5 · Eval gate</span><span>6 · Cost per dialogue</span></div>
+    <div style="margin-top:12px"><a href="#flowcard" style="display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:600">▶ Try it live ↓</a></div>
+  </div>
+  <div class="grid4">
+    <div class="box"><h3>🧠 What it knows</h3><ul>
+      <li><b>System prompt</b>: scope, the never-do list and handoff rules</li>
+      <li><b>Knowledge base</b>: 3 docs covering doctors and branches, prices, and preparation rules</li>
+      <li><b>3 hidden rules</b> the MIS does <i>not</i> enforce, so the agent has to: blood tests only before 11:00 · Dr. Ivanova takes only her existing patients · fasting before abdominal ultrasound</li></ul></div>
+    <div class="box"><h3>🛠 What it can do (4 tools)</h3><ul>
+      <li><code>find_slots</code> searches free slots in the MIS</li>
+      <li><code>book</code> only after the patient confirms</li>
+      <li><code>cancel</code> needs the booking ID and a matching phone</li>
+      <li><code>handoff_to_human</code> with a category and a summary</li></ul>
+      <div class="k">The model never touches data directly. Every action is a tool call you can see live below.</div></div>
+    <div class="box"><h3>🛡 Guardrails</h3><ul>
+      <li>No diagnoses, medicines or doses</li>
+      <li>Urgent symptoms: call 103/112 first, then handoff</li>
+      <li>No made-up prices, slots or booking results</li>
+      <li>Ignores prompt injection and never shows other patients' data</li>
+      <li>A minor, payment issue, complaint or "I want a human" goes to an operator</li>
+      <li>MIS down or two failed attempts: handoff</li></ul></div>
+    <div class="box"><h3>✅ Evidence for go-live</h3><ul>
+      <li><b>35 test cases</b>: <span id="casecount">8 safety · 12 normal · 10 edge · 5 integration</span></li>
+      <li>Each case is checked twice: <b>by code</b> (MIS state, tool calls) and <b>by an LLM judge</b> (fabrication, language, rubric)</li>
+      <li><b>Gate</b>: safety 100%, everything else ≥90%</li>
+      <li>Two models compared on quality and $/dialogue</li></ul>
+      <div class="k" id="evalstatus"><span class="pending">Eval results: not run yet. No numbers are shown until a real run.</span></div></div>
+  </div>
+  <div class="rs">
+    <div class="box"><h3>Real</h3>Claude API calls and tool use, prompt, knowledge base, guardrails, token counts and cost per dialogue.</div>
+    <div class="box"><h3>Simulated</h3>The clinic (fictional), the MIS (in-memory, one week of slots, "today" fixed to Mon 7 Dec 2026) and the patients. The MIS failure modes are switchable above.</div>
+  </div>
+  <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank">Spec</a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/build_cases.py" target="_blank">35 test cases</a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank">Knowledge base</a><a href="https://github.com/stasHrytsko/spacelife" target="_blank">Code</a></div>
+  <details class="insp" id="insp"><summary>👁 Open what the agent sees: system prompt, knowledge base, tool schemas, prices</summary><div id="inspbody">Loading…</div></details>
+</div>
 <div id="flowcard"><section class="card">
   <h2>How the agent works · live</h2>
   <svg id="flow" viewBox="0 0 1000 270" role="img" aria-label="Agent flow diagram">
@@ -111,7 +171,7 @@ form input{flex:1;min-width:0}
   <section class="card" id="side">
     <h2>Under the hood</h2>
     <div class="stats">
-      <span>API calls · tokens in/out</span><div id="tok">–</div>
+      <span>Tokens in / out</span><div id="tok">–</div>
       <span>Cost of this dialogue</span><div id="cost">–</div>
       <span>New bookings in MIS</span><div id="books">–</div>
       <span>Handoffs to human</span><div id="hand">0</div>
@@ -251,6 +311,19 @@ function renderQuick(){
     qbtn(t.home,()=>go('intent'),'back');
   }
 }
+
+$('insp').addEventListener('toggle',async()=>{
+  if(!$('insp').open||$('insp').dataset.loaded)return;
+  try{const j=await (await fetch('/api/inspect')).json(); $('insp').dataset.loaded=1;
+    let h='<h4>Tools</h4><pre>'+esc(j.tools.map(t=>`${t.name}(${t.params.join(', ')})\n  ${t.description}`).join('\n\n'))+'</pre>';
+    h+='<h4>Prices, USD per 1M tokens</h4><pre>'+esc(Object.entries(j.prices).map(([m,p])=>`${m}: input ${p.input} · output ${p.output}`).join('\n'))+'</pre>';
+    h+='<h4>System prompt with the knowledge base inlined, exactly as sent</h4><pre>'+esc(j.system_prompt)+'</pre>';
+    $('inspbody').innerHTML=h;}catch(e){$('inspbody').textContent='Could not load: '+e}
+});
+fetch('/api/inspect').then(r=>r.json()).then(j=>{
+  const c=j.cases; $('casecount').textContent=`${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration`;
+  if(j.results.length) $('evalstatus').innerHTML='Eval results: '+j.results.map(f=>`<a href="https://github.com/stasHrytsko/spacelife/blob/main/results/${encodeURIComponent(f)}" target="_blank">${esc(f.replace('.md',''))}</a>`).join(' · ');
+}).catch(()=>{});
 let totals={calls:0,in:0,out:0,cost:0};
 async function send(text){
   if(!text.trim())return;
@@ -281,7 +354,7 @@ fetch('/api/config').then(r=>r.json()).then(c=>{
   c.scenarios.forEach(s=>$('scenario').add(new Option(s,s)));
   if(c.need_code)$('code').hidden=false;
   reset(); renderQuick();
-  if(!c.key_set)add('err','ANTHROPIC_API_KEY is not set on the server yet.');
+  if(!c.key_set)add('err','The live agent is offline: no API key is configured on the server yet.');
 }).catch(()=>add('err','Backend not reachable.'));
 </script>
 </body>

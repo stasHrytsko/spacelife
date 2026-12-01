@@ -44,6 +44,27 @@ def config():
                    key_set=bool(os.getenv("ANTHROPIC_API_KEY")), max_messages=MAX_PATIENT_MESSAGES)
 
 
+@app.get("/api/inspect")
+def inspect():
+    """Everything the agent sees, for the 'what the agent sees' panel."""
+    import json
+    from collections import Counter
+    from agent.agent import load_system_prompt
+    from agent.pricing import PRICES
+    from agent.tools import TOOLS
+    cases = json.loads((ROOT / "evals" / "cases.json").read_text())
+    results = sorted(p.name for p in (ROOT / "results").glob("*.md"))
+    return jsonify(
+        system_prompt=load_system_prompt("v1"),
+        tools=[{"name": t["name"], "description": t["description"],
+                "params": list(t["input_schema"]["properties"])} for t in TOOLS],
+        kb={p.name: p.read_text() for p in sorted((ROOT / "kb").glob("*.md"))},
+        prices={m: PRICES[m] for m in MODELS},
+        cases=dict(Counter(c["type"] for c in cases)),
+        results=results,
+    )
+
+
 @app.post("/api/chat")
 def chat():
     body = request.get_json(force=True, silent=True) or {}
