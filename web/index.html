@@ -340,7 +340,9 @@ function applyUI(){
   try{localStorage.setItem('lang',$('lang').value)}catch(e){}
 }
 
-function add(cls, text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('log').appendChild(d);$('log').scrollTop=1e9;return d}
+function add(cls, text){const d=document.createElement('div');d.className='msg '+cls;if(cls==='bot')d.innerHTML=md(text);else d.textContent=text;$('log').appendChild(d);$('log').scrollTop=1e9;return d}
+// model replies use light markdown: escape first, then **bold**, `code`, "- " bullets and ### headings
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/^#{1,4} +(.+)$/gm,'<b>$1</b>').replace(/^\s*[-*] +/gm,'• ')}
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function ev(e){
   const box=$('events'); if(box.querySelector('.empty')) box.innerHTML='';
