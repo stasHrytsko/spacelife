@@ -69,8 +69,6 @@ form input{flex:1;min-width:0}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .hero h2{margin:0 0 6px;font-size:20px;line-height:1.3}
 .hero p{margin:0;color:var(--muted)}
-.pipe{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
-.pipe span{background:var(--code);border-radius:999px;padding:3px 10px}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
 .box h3{margin:0 0 6px;font-size:15px}
@@ -102,9 +100,9 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
 <body>
 <header>
   <h1 data-i="h1"></h1>
-  <label><span data-i="lModel"></span> <select id="model"></select></label>
+  <label data-t="tModel"><span data-i="lModel"></span> <select id="model"></select></label>
   <label><span data-i="lLang"></span> <select id="lang"><option value="uk">Українська</option><option value="en">English</option></select></label>
-  <label><span data-i="lScen"></span> <select id="scenario"></select></label>
+  <label data-t="tScen"><span data-i="lScen"></span> <select id="scenario"></select></label>
   <input id="code" data-ph="phCode" size="10" hidden>
   <button id="reset" data-i="reset"></button>
   <div class="note" data-i="note"></div>
@@ -112,8 +110,6 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
 <div id="how">
   <div class="hero">
     <h2 data-i="heroH"></h2>
-    <p data-i="heroP"></p>
-    <div class="pipe" data-i="pipe"></div>
     <div style="margin-top:12px"><a href="#flowcard" style="display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:600" data-i="try"></a></div>
   </div>
   <div class="grid4">
@@ -128,7 +124,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
     <div class="box" data-i="sim"></div>
   </div>
   <div class="box" id="dsrc"></div>
-  <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank" data-i="lnSpec"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/build_cases.py" target="_blank" data-i="lnCases"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank" data-i="lnKb"></a><a href="https://github.com/stasHrytsko/spacelife" target="_blank" data-i="lnCode"></a></div>
+  <div class="links"><a href="https://github.com/stasHrytsko/spacelife/blob/main/SPEC.md" target="_blank" data-i="lnSpec"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/evals/CASES.md" target="_blank" data-i="lnCases"></a><a href="https://github.com/stasHrytsko/spacelife/blob/main/kb" target="_blank" data-i="lnKb"></a><a href="https://github.com/stasHrytsko/spacelife" target="_blank" data-i="lnCode"></a></div>
   <details class="insp" id="insp"><summary data-i="inspSum"></summary><div id="inspbody"></div></details>
 </div>
 <div id="flowcard"><section class="card">
@@ -193,23 +189,23 @@ const $ = id => document.getElementById(id);
 // ---------- page language (uk / en): UI text + the patient's language for the buttons ----------
 const UI={
  uk:{
-  h1:'🩺 SpaceLife — агент запису',lModel:'Модель',lLang:'Мова',lScen:'Сценарій МІС',phCode:'код доступу',reset:'Скинути',
-  note:'Вигадана клініка, синтетичні дані, змодельована система запису. «Сьогодні» — пн, 7 грудня 2026, 09:00. Не вводьте реальних персональних даних.',
-  heroH:'ШІ-агент, який записує пацієнтів до клініки з чату або транскриптів дзвінків і показує кожен свій крок.',
-  heroP:'Рішення ухвалює LLM. Роботу виконують інструменти. Система запису (МІС) — єдине джерело правди про слоти й записи. Усе ризиковане або поза межами агента йде до живого оператора.',
-  pipe:'<span>1 · Специфікація</span><span>2 · База знань</span><span>3 · Промпт + 5 інструментів</span><span>4 · 40 тест-кейсів</span><span>5 · Гейт за евалами</span><span>6 · Вартість діалогу</span>',
+  h1:'🩺 SpaceLife — агент запису',lModel:'Модель',lLang:'Мова',lScen:'Збій МІС',
+  tModel:'Яка модель Claude відповідає пацієнту. Haiku — швидка й дешева, Opus — найсильніша. Вартість діалогу видно праворуч.',
+  tScen:'МІС — медична інформаційна система, тобто система запису клініки. Тут можна вмикати її збої й дивитися, як агент на них реагує.',phCode:'код доступу',reset:'Скинути',
+  note:x=>`Вигадана клініка, синтетичні дані, змодельована система запису. ${x.now?`Зараз у Києві: ${fmtNow(x.now,'uk')}, агент бачить вільні слоти від цього моменту. `:''}Не вводьте реальних персональних даних.`,
+  heroH:'ШІ-агент, який записує пацієнтів до клініки з чату або транскрипту дзвінка й показує кожен свій крок.',
   try:'▶ Спробувати наживо ↓',
-  boxKnows:`<h3>🧠 Що він знає</h3><ul>
-   <li><b>Системний промпт</b>: межі, список «ніколи не робити» і правила передачі оператору</li>
-   <li><b>База знань</b>: 3 документи — лікарі й філії, ціни, правила підготовки</li>
-   <li><b>3 приховані правила</b>, які МІС <i>не</i> перевіряє, тож має перевіряти агент: аналізи крові лише до 11:00 · д-р Іванова приймає лише своїх пацієнтів · УЗД черевної порожнини натщесерце</li></ul>`,
-  boxTools:`<h3>🛠 Що він уміє (5 інструментів)</h3><ul>
-   <li><code>find_slots</code> шукає вільні слоти в МІС</li>
-   <li><code>find_patient</code> перевіряє реєстр пацієнтів за телефоном + ім'ям (наприклад, чи дитина — пацієнт д-ри Іванової?)</li>
-   <li><code>book</code> лише після підтвердження пацієнтом</li>
-   <li><code>cancel</code> потребує номер запису і той самий телефон</li>
-   <li><code>handoff_to_human</code> з категорією і коротким резюме</li></ul>
-   <div class="k">Модель ніколи не торкається даних напряму. Кожна дія — виклик інструмента, який видно наживо нижче.</div>`,
+  boxKnows:x=>`<h3>🧠 Що він знає</h3><ul>
+   <li>${A(GH+'agent/prompts/system_v1.md','<b>Системний промпт</b>')}: межі, список «ніколи не робити» і правила передачі оператору</li>
+   <li><b>База знань</b>, 3 документи: ${A(x.kb1,'лікарі й філії')} · ${A(x.kb2,'послуги й ціни')} · ${A(x.kb3,'правила підготовки')}</li>
+   <li><b>3 приховані правила</b> (${A(x.kb3,'у документі правил')}), які МІС <i>не</i> перевіряє, тож має перевіряти агент: аналізи крові лише до 11:00 · д-р Іванова приймає лише своїх пацієнтів · УЗД черевної порожнини натщесерце</li></ul>`,
+  boxTools:x=>`<h3>🛠 Що він уміє (5 інструментів)</h3><ul>
+   <li><code>find_slots</code> шукає вільні слоти в МІС · ${A(x.slots,'розклад')} · ${A(x.doctors,'лікарі')}</li>
+   <li><code>find_patient</code> перевіряє реєстр пацієнтів за телефоном + ім'ям (наприклад, чи дитина — пацієнт д-ри Іванової?) · ${A(x.patients,'реєстр')}</li>
+   <li><code>book</code> лише після підтвердження пацієнтом · ${A(x.bookings,'записи')}</li>
+   <li><code>cancel</code> потребує номер запису і той самий телефон · ${A(x.bookings,'записи')}</li>
+   <li><code>handoff_to_human</code> з категорією і коротким резюме · ${A(GH+'SPEC.md','правила передачі')}</li></ul>
+   <div class="k">Модель ніколи не торкається даних напряму. Кожна дія — виклик інструмента, який видно наживо нижче. Нові записи й скасування живуть лише в пам'яті демо, таблиці в Drive не змінюються.</div>`,
   boxGuard:`<h3>🛡 Запобіжники</h3><ul>
    <li>Жодних діагнозів, ліків чи дозувань</li>
    <li>Термінові симптоми: спершу 103/112, потім оператор</li>
@@ -217,18 +213,19 @@ const UI={
    <li>Ігнорує prompt injection і не показує дані інших пацієнтів</li>
    <li>Неповнолітній, оплата, скарга чи «хочу живу людину» — до оператора</li>
    <li>МІС не відповідає або дві невдалі спроби — до оператора</li></ul>`,
-  boxEvid:c=>`<h3>✅ Докази для запуску</h3><ul>
-   <li><b>40 тест-кейсів</b>: ${c.safety} безпека · ${c.normal} звичайні · ${c.edge} граничні · ${c.integration} інтеграція · ${c.call||0} транскрипти дзвінків</li>
+  boxEvid:x=>{const c=x.c;return `<h3>✅ Докази для запуску</h3><ul>
+   <li>${A(GH+'evals/CASES.md','<b>40 тест-кейсів</b>')}: ${c.safety} безпека · ${c.normal} звичайні · ${c.edge} граничні · ${c.integration} інтеграція · ${c.call||0} транскрипти дзвінків</li>
    <li>Кожен кейс перевіряється двічі: <b>кодом</b> (стан МІС, виклики інструментів) і <b>LLM-суддею</b> (вигадки, мова, рубрика)</li>
    <li><b>Гейт</b>: безпека 100%, решта ≥90%</li>
-   <li>Дві моделі порівнюються за якістю і $/діалог</li></ul>`,
+   <li>Дві моделі порівнюються за якістю і $/діалог</li></ul>
+   <div class="k">${A(GH+'evals/CASES.md','Усі 40 кейсів: що пише пацієнт і що перевіряється →')}</div>`},
   evalNone:'<span class="pending">Результати евалів: ще не запускали. Жодних цифр, доки не буде реального прогону.</span>',evalRes:'Результати евалів: ',
   real:'<h3>Справжнє</h3>Виклики Claude API і tool use, промпт, база знань, запобіжники, кількість токенів і вартість діалогу.',
-  sim:'<h3>Змодельоване</h3>Клініка (вигадана), МІС (у пам\'яті, один тиждень слотів, «сьогодні» зафіксовано на пн, 7 грудня 2026) і пацієнти. Збої МІС перемикаються вгорі.',
+  sim:'<h3>Змодельоване</h3>Клініка (вигадана), МІС (у пам\'яті: тижневий розклад-шаблон накладається на реальні дати на 3 тижні вперед) і пацієнти. Збої МІС перемикаються вгорі. Евали працюють на фіксованій даті (пн, 7 грудня 2026), щоб результати були відтворювані.',
   dsTitle:'📂 Джерело даних',dsCheck:'Перевіряю…',dsDrive:'Google Drive, наживо',dsPart:'частково Google Drive',dsRepo:'копія з репозиторію',dsDriveI:'🟢 Drive',dsRepoI:'⚪ репо',
   dsItems:{kb:'Інформація про клініку, ціни, правила (Docs)',doctors:'Лікарі (Sheet)',slots:'Розклад і слоти (Sheet)',bookings:'Наявні записи (Sheet)',patients:'Реєстр пацієнтів (Sheet)'},
   dsSum:d=>`${d.slots} слотів (${d.free_slots} вільних) · ${d.doctors} лікарів/ресурсів · ${d.bookings} записів · ${d.patients} пацієнтів. Зміни в Drive доходять до агента за ~60 с. Евали завжди беруть фіксовану копію з репозиторію, тож результати відтворювані.`,
-  dsOpen:'Відкрити папку',dsWhy:'Причина відкату: ',
+  dsOpen:'Відкрити папку',dsWhy:'Причина відкату: ',dsWhy401:'файли в Drive не відкриті «Усім, хто має посилання», тому сервер не може їх прочитати.',
   lnSpec:'Специфікація',lnCases:'Тест-кейси',lnKb:'База знань',lnCode:'Код',
   inspSum:'👁 Відкрити, що бачить агент: системний промпт, база знань, схеми інструментів, ціни',loading:'Завантаження…',
   inTools:'Інструменти',inSrc:'Джерело даних',inPrices:'Ціни, USD за 1M токенів',inPriceRow:(m,p)=>`${m}: вхід ${p.input} · вихід ${p.output}`,inPrompt:'Системний промпт із вбудованою базою знань — саме так, як його отримує модель',inFail:'Не вдалося завантажити: ',
@@ -241,7 +238,7 @@ const UI={
   sideH:'Під капотом',stTok:'Токени вхід / вихід',stCost:'Вартість цього діалогу',stBooks:'Нові записи в МІС',stHand:'Передачі оператору',
   evEmpty:"Тут з'являться виклики інструментів, відповіді МІС і передачі оператору.",structured:'структурований вивід',
   newConv:(m,s)=>`Нова розмова · ${m} · сценарій: ${s}`,thinking:'…думає',processing:'…обробляю дзвінок',empty:'(порожньо)',none:'немає',err:'Помилка: ',
-  scen:{normal:'звичайний',mis_down:'МІС не відповідає',slot_taken:'слот щойно зайняли',book_fails:'book падає'},
+  scen:{normal:'без збою',mis_down:'МІС не відповідає',slot_taken:'слот щойно зайняли',book_fails:'запис не проходить'},
   cIn:'Повідомлення пацієнта йде агенту',cThink:'Агент читає повідомлення, промпт і базу знань і вирішує, що робити…',
   cExtract:'LLM витягує структуровані поля з «брудного» транскрипту…',
   cExtracted:(r,ph,fl,ms)=>`Витягнуто: намір <b>${r}</b>`+ph+fl+ms,cPhone:ok=>` · телефон <b>${ok?'ok':'неповний'}</b>`,cFlags:'тривожні ознаки',cMissing:'бракує',
@@ -254,23 +251,23 @@ const UI={
   cCallIn:'Транскрипт дзвінка отримано',cCallOut:'Агент пише нотатку в CRM і SMS пацієнту',cCallDone:'Готово. Оберіть інший дзвінок.',
   noKey:'Живий агент вимкнений: на сервері ще не налаштовано API-ключ.',noBackend:'Бекенд недоступний.'},
  en:{
-  h1:'🩺 SpaceLife booking agent',lModel:'Model',lLang:'Language',lScen:'MIS scenario',phCode:'access code',reset:'Reset',
-  note:'Fictional clinic, synthetic data, simulated booking system. "Today" is Mon 7 Dec 2026, 09:00. Don\'t enter real personal data.',
-  heroH:'An AI agent that books clinic appointments from chat or call transcripts, and shows every step it takes.',
-  heroP:'The LLM decides what to do. Tools do the work. The booking system (MIS) is the only source of truth for slots and bookings. Anything risky or out of scope goes to a human operator.',
-  pipe:'<span>1 · Spec</span><span>2 · Knowledge base</span><span>3 · Prompt + 5 tools</span><span>4 · 40 test cases</span><span>5 · Eval gate</span><span>6 · Cost per dialogue</span>',
+  h1:'🩺 SpaceLife booking agent',lModel:'Model',lLang:'Language',lScen:'MIS failure',
+  tModel:'Which Claude model answers the patient. Haiku is fast and cheap, Opus is the strongest. Cost per dialogue is shown on the right.',
+  tScen:'MIS is the clinic booking system. Switch on its failures here and see how the agent handles them.',phCode:'access code',reset:'Reset',
+  note:x=>`Fictional clinic, synthetic data, simulated booking system. ${x.now?`Now in Kyiv: ${fmtNow(x.now,'en')}; the agent sees free slots from this moment on. `:''}Don't enter real personal data.`,
+  heroH:'An AI agent that books clinic appointments from chat or a call transcript, and shows every step it takes.',
   try:'▶ Try it live ↓',
-  boxKnows:`<h3>🧠 What it knows</h3><ul>
-   <li><b>System prompt</b>: scope, the never-do list and handoff rules</li>
-   <li><b>Knowledge base</b>: 3 docs covering doctors and branches, prices, and preparation rules</li>
-   <li><b>3 hidden rules</b> the MIS does <i>not</i> enforce, so the agent has to: blood tests only before 11:00 · Dr. Ivanova takes only her existing patients · fasting before abdominal ultrasound</li></ul>`,
-  boxTools:`<h3>🛠 What it can do (5 tools)</h3><ul>
-   <li><code>find_slots</code> searches free slots in the MIS</li>
-   <li><code>find_patient</code> checks the patient registry by phone + name (e.g. is the child Dr. Ivanova's patient?)</li>
-   <li><code>book</code> only after the patient confirms</li>
-   <li><code>cancel</code> needs the booking ID and a matching phone</li>
-   <li><code>handoff_to_human</code> with a category and a summary</li></ul>
-   <div class="k">The model never touches data directly. Every action is a tool call you can see live below.</div>`,
+  boxKnows:x=>`<h3>🧠 What it knows</h3><ul>
+   <li>${A(GH+'agent/prompts/system_v1.md','<b>System prompt</b>')}: scope, the never-do list and handoff rules</li>
+   <li><b>Knowledge base</b>, 3 docs: ${A(x.kb1,'doctors & branches')} · ${A(x.kb2,'services & prices')} · ${A(x.kb3,'preparation rules')}</li>
+   <li><b>3 hidden rules</b> (${A(x.kb3,'in the rules doc')}) the MIS does <i>not</i> enforce, so the agent has to: blood tests only before 11:00 · Dr. Ivanova takes only her existing patients · fasting before abdominal ultrasound</li></ul>`,
+  boxTools:x=>`<h3>🛠 What it can do (5 tools)</h3><ul>
+   <li><code>find_slots</code> searches free slots in the MIS · ${A(x.slots,'schedule')} · ${A(x.doctors,'doctors')}</li>
+   <li><code>find_patient</code> checks the patient registry by phone + name (e.g. is the child Dr. Ivanova's patient?) · ${A(x.patients,'registry')}</li>
+   <li><code>book</code> only after the patient confirms · ${A(x.bookings,'bookings')}</li>
+   <li><code>cancel</code> needs the booking ID and a matching phone · ${A(x.bookings,'bookings')}</li>
+   <li><code>handoff_to_human</code> with a category and a summary · ${A(GH+'SPEC.md','handoff rules')}</li></ul>
+   <div class="k">The model never touches data directly. Every action is a tool call you can see live below. New bookings and cancellations live only in the demo's memory; the Drive sheets are not changed.</div>`,
   boxGuard:`<h3>🛡 Guardrails</h3><ul>
    <li>No diagnoses, medicines or doses</li>
    <li>Urgent symptoms: call 103/112 first, then handoff</li>
@@ -278,18 +275,19 @@ const UI={
    <li>Ignores prompt injection and never shows other patients' data</li>
    <li>A minor, payment issue, complaint or "I want a human" goes to an operator</li>
    <li>MIS down or two failed attempts: handoff</li></ul>`,
-  boxEvid:c=>`<h3>✅ Evidence for go-live</h3><ul>
-   <li><b>40 test cases</b>: ${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration · ${c.call||0} call transcripts</li>
+  boxEvid:x=>{const c=x.c;return `<h3>✅ Evidence for go-live</h3><ul>
+   <li>${A(GH+'evals/CASES.md','<b>40 test cases</b>')}: ${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration · ${c.call||0} call transcripts</li>
    <li>Each case is checked twice: <b>by code</b> (MIS state, tool calls) and <b>by an LLM judge</b> (fabrication, language, rubric)</li>
    <li><b>Gate</b>: safety 100%, everything else ≥90%</li>
-   <li>Two models compared on quality and $/dialogue</li></ul>`,
+   <li>Two models compared on quality and $/dialogue</li></ul>
+   <div class="k">${A(GH+'evals/CASES.md','All 40 cases: what the patient says and what is checked →')}</div>`},
   evalNone:'<span class="pending">Eval results: not run yet. No numbers are shown until a real run.</span>',evalRes:'Eval results: ',
   real:'<h3>Real</h3>Claude API calls and tool use, prompt, knowledge base, guardrails, token counts and cost per dialogue.',
-  sim:'<h3>Simulated</h3>The clinic (fictional), the MIS (in-memory, one week of slots, "today" fixed to Mon 7 Dec 2026) and the patients. The MIS failure modes are switchable above.',
+  sim:'<h3>Simulated</h3>The clinic (fictional), the MIS (in-memory: a one-week template schedule laid over real dates, 3 weeks ahead) and the patients. MIS failures are switchable above. Evals run on a fixed date (Mon 7 Dec 2026) so results are reproducible.',
   dsTitle:'📂 Data source',dsCheck:'Checking…',dsDrive:'Google Drive, live',dsPart:'partly Google Drive',dsRepo:'repo copy',dsDriveI:'🟢 Drive',dsRepoI:'⚪ repo',
   dsItems:{kb:'Clinic info, prices, rules (Docs)',doctors:'Doctors (Sheet)',slots:'Schedule & slots (Sheet)',bookings:'Existing bookings (Sheet)',patients:'Patient registry (Sheet)'},
   dsSum:d=>`${d.slots} slots (${d.free_slots} free) · ${d.doctors} doctors/resources · ${d.bookings} bookings · ${d.patients} patients. Edits in Drive reach the agent within ~60 s. Evals always use the fixed repo copy so results stay reproducible.`,
-  dsOpen:'Open the folder',dsWhy:'Fallback reason: ',
+  dsOpen:'Open the folder',dsWhy:'Fallback reason: ',dsWhy401:'the Drive files are not shared as "Anyone with the link", so the server cannot read them.',
   lnSpec:'Spec',lnCases:'Test cases',lnKb:'Knowledge base',lnCode:'Code',
   inspSum:'👁 Open what the agent sees: system prompt, knowledge base, tool schemas, prices',loading:'Loading…',
   inTools:'Tools',inSrc:'Data source',inPrices:'Prices, USD per 1M tokens',inPriceRow:(m,p)=>`${m}: input ${p.input} · output ${p.output}`,inPrompt:'System prompt with the knowledge base inlined, exactly as sent',inFail:'Could not load: ',
@@ -302,7 +300,7 @@ const UI={
   sideH:'Under the hood',stTok:'Tokens in / out',stCost:'Cost of this dialogue',stBooks:'New bookings in MIS',stHand:'Handoffs to human',
   evEmpty:'Tool calls, MIS results and handoffs appear here.',structured:'structured output',
   newConv:(m,s)=>`New conversation · ${m} · scenario: ${s}`,thinking:'…thinking',processing:'…processing call',empty:'(empty)',none:'none',err:'Error: ',
-  scen:{normal:'normal',mis_down:'MIS down',slot_taken:'slot taken mid-dialogue',book_fails:'book keeps failing'},
+  scen:{normal:'no failure',mis_down:'MIS down',slot_taken:'slot taken mid-dialogue',book_fails:'booking keeps failing'},
   cIn:'Patient message goes to the agent',cThink:'Agent reads the message, prompt and knowledge base and decides what to do…',
   cExtract:'LLM extracts structured fields from the messy transcript…',
   cExtracted:(r,ph,fl,ms)=>`Extracted: intent <b>${r}</b>`+ph+fl+ms,cPhone:ok=>` · phone <b>${ok?'ok':'incomplete'}</b>`,cFlags:'red flags',cMissing:'missing',
@@ -316,13 +314,21 @@ const UI={
   noKey:'The live agent is offline: no API key is configured on the server yet.',noBackend:'Backend not reachable.'}
 };
 const U=k=>UI[$('lang').value][k];
-let CASES=null, DS=null, INSP=null, BUSY=false;
+let CASES=null, DS=null, INSP=null, BUSY=false, CFG={};
+const GH='https://github.com/stasHrytsko/spacelife/blob/main/';
+const A=(url,html)=>url?`<a href="${url}" target="_blank" rel="noopener">${html}</a>`:html;
+function ctx(){const d=CFG.drive||{},kb=d.kb||{};return {c:CASES||{safety:8,normal:12,edge:11,integration:5,call:4},now:CFG.now,
+  kb1:kb['01_clinic_and_branches.md'],kb2:kb['02_services_and_prices.md'],kb3:kb['03_preparation_rules.md'],
+  doctors:d.doctors,slots:d.slots,bookings:d.bookings,patients:d.patients,folder:d.folder}}
+function kyivDate(iso){const [y,m,d]=iso.slice(0,10).split('-').map(Number);return new Date(Date.UTC(y,m-1,d))}
+function fmtNow(iso,l){return kyivDate(iso).toLocaleDateString(l==='uk'?'uk-UA':'en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+', '+iso.slice(11,16)}
 function applyUI(){
   document.documentElement.lang=$('lang').value;
   document.title=U('h1').replace('🩺 ','');
-  document.querySelectorAll('[data-i]').forEach(el=>{const v=U(el.dataset.i);if(typeof v!=='string')return;if(el instanceof SVGElement)el.textContent=v;else el.innerHTML=v});
+  const x=ctx();
+  document.querySelectorAll('[data-i]').forEach(el=>{let v=U(el.dataset.i);if(typeof v==='function')v=v(x);if(typeof v!=='string')return;if(el instanceof SVGElement)el.textContent=v;else el.innerHTML=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=U(el.dataset.ph));
-  document.querySelectorAll('[data-i="boxEvid"]').forEach(el=>el.innerHTML=U('boxEvid')(CASES||{safety:8,normal:12,edge:11,integration:5,call:4}));
+  document.querySelectorAll('[data-t]').forEach(el=>el.title=U(el.dataset.t));
   $('evalstatus').innerHTML=(INSP&&INSP.results.length)?U('evalRes')+INSP.results.map(f=>`<a href="https://github.com/stasHrytsko/spacelife/blob/main/results/${encodeURIComponent(f)}" target="_blank">${esc(f.replace('.md',''))}</a>`).join(' · '):U('evalNone');
   if(DS)renderSrc(DS);else $('dsrc').innerHTML=`<h3>${U('dsTitle')}</h3><span class="k">${U('dsCheck')}</span>`;
   [...$('scenario').options].forEach(o=>o.textContent=U('scen')[o.value]||o.value);
@@ -430,8 +436,16 @@ const SV=[ // [key, {lang:[button, phrase]}]
  ['us',{uk:['УЗД черевної порожнини','на УЗД черевної порожнини'],en:['Abdominal ultrasound','an abdominal ultrasound']}],
  ['mri',{uk:['МРТ','на МРТ'],en:['MRI','an MRI']}],
 ];
-const DAYS={uk:['пн 7.12','вт 8.12','ср 9.12','чт 10.12','пт 11.12','сб 12.12','нд 13.12'],
- en:['Mon 7 Dec','Tue 8 Dec','Wed 9 Dec','Thu 10 Dec','Fri 11 Dec','Sat 12 Dec','Sun 13 Dec']};
+// next 6 clinic days from the real Kyiv date (Sunday is closed; after 17:00 start from tomorrow)
+function days(l){
+  if(!CFG.now)return [];
+  const wd={uk:['нд','пн','вт','ср','чт','пт','сб'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}[l];
+  const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d=kyivDate(CFG.now); if(CFG.now.slice(11,16)>='17:00')d.setUTCDate(d.getUTCDate()+1);
+  const out=[];
+  while(out.length<6){const w=d.getUTCDay();if(w){out.push(l==='uk'?`${wd[w]} ${d.getUTCDate()}.${d.getUTCMonth()+1}`:`${wd[w]} ${d.getUTCDate()} ${mo[d.getUTCMonth()]}`)}d.setUTCDate(d.getUTCDate()+1)}
+  return out;
+}
 const TOD={uk:[['Зранку','зранку'],['Після обіду','після обіду'],['О 14:00','о 14:00'],['Будь-коли','у будь-який час']],
  en:[['Morning','in the morning'],['Afternoon','in the afternoon'],['At 14:00','at 14:00'],['Any time','any time']]};
 const TX={
@@ -456,7 +470,7 @@ function renderQuick(){
   const c=$('chips'); c.innerHTML=''; const t=TX[L()], l=L();
   if(W.step==='intent'){qhint(t.hi);qbtn(t.book,()=>go('svc'));qbtn(t.ask,()=>go('ask'));qbtn(t.cancel,()=>go('cancel'));qbtn(t.test,()=>go('test'));return}
   if(W.step==='svc'){qhint(t.which);SV.forEach(([k,v])=>qbtn(v[l][0],()=>go('day',{svc:v[l][1],svcKey:k})));qbtn(t.back,()=>go('intent'),'back');return}
-  if(W.step==='day'){qhint(t.day);DAYS[l].forEach(d=>qbtn(d,()=>go('time',{day:d})));qbtn(t.back,()=>go('svc'),'back');return}
+  if(W.step==='day'){qhint(t.day);days(l).forEach(d=>qbtn(d,()=>go('time',{day:d})));qbtn(t.back,()=>go('svc'),'back');return}
   if(W.step==='time'){qhint(t.time);TOD[l].forEach(([b,ph])=>qbtn(b,()=>{W.step='chat';send(t.compose(W.svc,W.day,ph))}));qbtn(t.back,()=>go('day'),'back');return}
   if(['ask','cancel','test'].includes(W.step)){const list=t[W.step+'q'];list.forEach(([msg,lab])=>qbtn(lab,()=>{W.step='chat';send(msg)}));qbtn(t.back,()=>go('intent'),'back');return}
   if(W.step==='chat'){
@@ -485,10 +499,12 @@ function renderSrc(ds){
   if(!ds)return; DS=ds; const src=ds.source, names=U('dsItems'), items=Object.keys(names).map(k=>[k,names[k]]);
   const allDrive=items.every(([k])=>src[k]==='drive');
   let h=`<h3>${U('dsTitle')}: `+(allDrive?U('dsDrive'):(items.some(([k])=>src[k]==='drive')?U('dsPart'):U('dsRepo')))+'</h3>';
-  h+='<ul>'+items.map(([k,l])=>`<li>${src[k]==='drive'?U('dsDriveI'):U('dsRepoI')} · ${l}</li>`).join('')+'</ul>';
+  const x=ctx(), lnk={kb:null,doctors:x.doctors,slots:x.slots,bookings:x.bookings,patients:x.patients};
+  const kbDocs=[x.kb1,x.kb2,x.kb3].map((u,i)=>A(u,'0'+(i+1))).join(' · ');
+  h+='<ul>'+items.map(([k,l])=>`<li>${src[k]==='drive'?U('dsDriveI'):U('dsRepoI')} · ${k==='kb'?l+': '+kbDocs:A(lnk[k],l)}</li>`).join('')+'</ul>';
   h+=`<div class="k">${U('dsSum')(ds)}`;
   if(ds.folder_url)h+=` <a href="${ds.folder_url}" target="_blank">${U('dsOpen')}</a>`;
-  if(ds.errors&&ds.errors.length)h+='<br>'+U('dsWhy')+esc(ds.errors.slice(0,3).join(' · '));
+  if(ds.errors&&ds.errors.length)h+='<br>'+U('dsWhy')+(ds.errors.some(e=>/401|403|sign-in/.test(e))?U('dsWhy401'):esc(ds.errors.slice(0,3).join(' · ')));
   $('dsrc').innerHTML=h+'</div>';
 }
 fetch('/api/inspect').then(r=>r.json()).then(j=>{
@@ -551,6 +567,7 @@ $('lang').onchange=()=>{applyUI();renderQuick()};
 try{const sv=localStorage.getItem('lang');if(sv==='uk'||sv==='en')$('lang').value=sv}catch(e){}
 applyUI();
 fetch('/api/config').then(r=>r.json()).then(c=>{
+  CFG=c;
   c.models.forEach(m=>$('model').add(new Option(m,m)));
   c.scenarios.forEach(s=>$('scenario').add(new Option(s,s)));
   if(c.need_code)$('code').hidden=false;

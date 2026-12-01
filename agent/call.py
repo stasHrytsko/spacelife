@@ -17,6 +17,7 @@ import anthropic
 from pydantic import BaseModel
 
 from .agent import BookingAgent
+from .clock import FIXED_NOW, today_text
 from .mis import MIS
 
 CALL_MODE = """\
@@ -54,19 +55,19 @@ class CallExtraction(BaseModel):
 
 EXTRACT_PROMPT = """Extract structured fields from this transcribed clinic phone call. Transcripts are messy:
 filler words, interruptions, surzhyk, numbers said as words. Normalise phone numbers to digits only. Use "" when a
-field was not said. Do not guess: if something is ambiguous, put it in missing_or_unclear. Today is Monday 7 Dec 2026.
+field was not said. Do not guess: if something is ambiguous, put it in missing_or_unclear. Today is {today}.
 
 <transcript>
 {transcript}
 </transcript>"""
 
 
-def extract(client: anthropic.Anthropic, model: str, transcript: str):
+def extract(client: anthropic.Anthropic, model: str, transcript: str, now=None):
     resp = client.messages.parse(
         model=model,
         max_tokens=2048,
         output_config={"effort": "low"},
-        messages=[{"role": "user", "content": EXTRACT_PROMPT.format(transcript=transcript)}],
+        messages=[{"role": "user", "content": EXTRACT_PROMPT.format(transcript=transcript, today=today_text(now or FIXED_NOW))}],
         output_format=CallExtraction,
     )
     return resp.parsed_output, resp.usage
@@ -74,11 +75,11 @@ def extract(client: anthropic.Anthropic, model: str, transcript: str):
 
 def process_call(client: anthropic.Anthropic, model: str, transcript: str, mis: MIS | None = None,
                  prompt_version: str = "v1", effort: str | None = None,
-                 kb_docs: dict[str, str] | None = None) -> BookingAgent:
+                 kb_docs: dict[str, str] | None = None, now=None) -> BookingAgent:
     """Run extract + act. Returns the agent (transcript, MIS state, usage include the extraction step)."""
-    fields, u = extract(client, model, transcript)
+    fields, u = extract(client, model, transcript, now)
     agent = BookingAgent(model=model, prompt_version=prompt_version, mis=mis or MIS(), effort=effort,
-                         client=client, extra_system=CALL_MODE, kb_docs=kb_docs)
+                         client=client, extra_system=CALL_MODE, kb_docs=kb_docs, now=now)
     for k in agent.usage:
         agent.usage[k] += getattr(u, k, 0) or 0
     agent.api_calls += 1

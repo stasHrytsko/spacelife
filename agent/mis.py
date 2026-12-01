@@ -46,6 +46,7 @@ class MIS:
         base_bookings = data.get("bookings") if data.get("slots") else _BASE_BOOKINGS
         self.service_resources = data.get("service_resources") or DEFAULT_SERVICE_RESOURCES
         self.patients = data.get("patients") if data.get("patients") is not None else _BASE_PATIENTS
+        self.today = data.get("today") or "2026-12-07"
         self.slots = {s["slot_id"]: copy.deepcopy(s) for s in base_slots}
         self.bookings = {b["booking_id"]: copy.deepcopy(b) for b in base_bookings if b["slot_id"] in self.slots}
         self._base_ids = set(self.bookings)
@@ -142,7 +143,7 @@ class MIS:
         for p in self.patients:
             if _norm_phone(p.get("phone", "")) == phone and _name_match(patient_name, p.get("full_name", "")):
                 return {"ok": True, "found": True, "patient_id": p["patient_id"],
-                        "is_child": _is_child(p.get("birth_date", "")),
+                        "is_child": _is_child(p.get("birth_date", ""), self.today),
                         "pediatrician": p.get("pediatrician") or None}
         return {"ok": True, "found": False,
                 "message": "No patient with this name and phone in the registry (new patient, or different phone/name)."}

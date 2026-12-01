@@ -17,7 +17,7 @@ eval run with pass rate by case type → cost per dialogue on two models → fix
 | [`kb/`](kb) | Knowledge base: clinic & doctors, services & prices, preparation & booking rules |
 | [`data/`](data) | Simulated MIS: one week of slots (Mon 7 – Sat 12 Dec 2026), 4 existing bookings, patient registry (9 patients) |
 | [`agent/`](agent) | System prompt (`prompts/system_v1.md`), 5 tools, tool-use loop, fake MIS with fault injection, pricing |
-| [`evals/`](evals) | 40 cases (36 chat + 4 call transcripts), deterministic checks, LLM judge, runner that writes `results/*.md` |
+| [`evals/`](evals) | 40 cases (36 chat + 4 call transcripts, readable list in [`CASES.md`](evals/CASES.md)), deterministic checks, LLM judge, runner that writes `results/*.md` |
 | [`tests/`](tests) | Offline tests (no API key): MIS, checks, agent loop with a scripted fake model |
 
 **Tools:** `find_slots`, `find_patient` (patient registry: phone + name must both match, returns only registered yes/no and the assigned pediatrician), `book`, `cancel`, `handoff_to_human`.
@@ -110,4 +110,4 @@ _Not run yet: numbers below get filled from `results/*.md` after a real run. No 
   The system prompt + KB + tools are marked for prompt caching; if they are below the model's minimum
   cacheable size, caching silently does nothing and you'll see 0 cache reads in the usage.
 - **Judge** is a different model from the agent under test by default (`claude-sonnet-5-5`), with structured output.
-- **"Today"** is fixed to Mon 7 Dec 2026 09:00 so slots and expected dates are deterministic.
+- **"Today"**: evals and offline tests use a fixed clock (Mon 7 Dec 2026, 09:00) so slots and expected dates are deterministic. The web demo runs on the real Kyiv date and time: the one-week template schedule is laid over the current and next weeks (weekdays kept, past slots dropped), see `agent/clock.py`.

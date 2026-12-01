@@ -19,7 +19,8 @@ import json
 
 from agent.agent import BookingAgent
 from agent.call import process_call
-from agent.datasource import get_data
+from agent.clock import live_now, shift_to_live
+from agent.datasource import CONFIG as DRIVE_CONFIG, get_data
 from agent.mis import MIS
 from agent.pricing import cost_usd
 
@@ -34,6 +35,26 @@ SCENARIOS = {
     "book_fails": {"down": ["book"]},
 }
 MAX_PATIENT_MESSAGES = 12
+
+
+def live_data(force: bool = False):
+    """Clinic data on the real Kyiv clock (evals use the fixed repo week instead)."""
+    now = live_now()
+    return shift_to_live(get_data(force=force), now), now
+
+
+def drive_links() -> dict:
+    """Edit links to every Drive file, for the page (KB docs, sheets, folder)."""
+    if not DRIVE_CONFIG.exists():
+        return {}
+    c = json.loads(DRIVE_CONFIG.read_text())
+    doc = lambda i: f"https://docs.google.com/document/d/{i}/edit"
+    sheet = lambda i: f"https://docs.google.com/spreadsheets/d/{i}/edit"
+    out = {"folder": c.get("folder_url"), "kb": {k: doc(v) for k, v in c.get("kb", {}).items()}}
+    for k in ("doctors", "slots", "bookings", "patients"):
+        if c.get(k):
+            out[k] = sheet(c[k])
+    return out
 MAX_CHARS = 800
 
 ERRORS = {  # page language: uk (default) or en
@@ -59,8 +80,10 @@ def index():
 
 @app.get("/api/config")
 def config():
+    now = live_now()
     return jsonify(models=MODELS, scenarios=list(SCENARIOS), need_code=bool(os.getenv("DEMO_ACCESS_CODE")),
-                   key_set=bool(os.getenv("ANTHROPIC_API_KEY")), max_messages=MAX_PATIENT_MESSAGES)
+                   key_set=bool(os.getenv("ANTHROPIC_API_KEY")), max_messages=MAX_PATIENT_MESSAGES,
+                   now=now.strftime("%Y-%m-%dT%H:%M"), drive=drive_links())
 
 
 @app.get("/api/inspect")
@@ -70,12 +93,12 @@ def inspect():
     from collections import Counter
     from agent.agent import load_system_prompt
     from agent.pricing import PRICES
-    d = get_data(force=request.args.get("refresh") == "1")
+    d, now = live_data(force=request.args.get("refresh") == "1")
     from agent.tools import TOOLS
     cases = json.loads((ROOT / "evals" / "cases.json").read_text())
     results = sorted(p.name for p in (ROOT / "results").glob("*.md"))
     return jsonify(
-        system_prompt=load_system_prompt("v1", d["kb"]),
+        system_prompt=load_system_prompt("v1", d["kb"], now),
         data_source={"source": d["source"], "folder_url": d["folder_url"], "errors": d["errors"],
                      "slots": len(d["slots"]), "free_slots": sum(s["free"] for s in d["slots"]),
                      "bookings": len(d["bookings"]), "patients": len(d["patients"]), "doctors": len({r for v in d["service_resources"].values() for r in v})},
@@ -108,8 +131,8 @@ def chat():
     if patient_turns >= MAX_PATIENT_MESSAGES:
         return jsonify(error=_err("limit", body)), 429
 
-    d = get_data()
-    agent = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log, d), kb_docs=d["kb"])
+    d, now = live_data()
+    agent = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log, d), kb_docs=d["kb"], now=now)
     agent.messages = messages
     try:
         reply = agent.send(text)
@@ -152,9 +175,9 @@ def call():
     model = body.get("model") if body.get("model") in MODELS else MODELS[0]
     scenario = body.get("scenario") if body.get("scenario") in SCENARIOS else "normal"
     try:
-        d = get_data()
+        d, now = live_data()
         agent = process_call(anthropic.Anthropic(max_retries=3), model, text, mis=MIS(SCENARIOS[scenario], d),
-                             kb_docs=d["kb"])
+                             kb_docs=d["kb"], now=now)
     except anthropic.APIError as e:
         return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
     reply = next((t["text"] for t in reversed(agent.transcript) if t["role"] == "assistant"), "")

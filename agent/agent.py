@@ -7,12 +7,11 @@ from pathlib import Path
 
 import anthropic
 
+from .clock import FIXED_NOW, now_text, today_text
 from .mis import MIS
 from .tools import TOOLS
 
 ROOT = Path(__file__).resolve().parent.parent
-TODAY = "Monday, 7 December 2026"
-NOW = "09:00"
 MAX_TOOL_ROUNDS = 8  # per patient message
 
 
@@ -23,18 +22,20 @@ def load_kb(docs: dict[str, str] | None = None) -> str:
     return "\n\n".join(docs[k].strip() for k in sorted(docs))
 
 
-def load_system_prompt(version: str, kb_docs: dict[str, str] | None = None) -> str:
+def load_system_prompt(version: str, kb_docs: dict[str, str] | None = None, now=None) -> str:
+    """`now` (naive Kyiv datetime) defaults to the fixed eval clock; the web demo passes the real time."""
+    now = now or FIXED_NOW
     tpl = (ROOT / "agent" / "prompts" / f"system_{version}.md").read_text()
-    return tpl.replace("{today}", TODAY).replace("{now}", NOW).replace("{kb}", load_kb(kb_docs))
+    return tpl.replace("{today}", today_text(now)).replace("{now}", now_text(now)).replace("{kb}", load_kb(kb_docs))
 
 
 class BookingAgent:
     def __init__(self, model: str, prompt_version: str = "v1", mis: MIS | None = None,
                  effort: str | None = None, client: anthropic.Anthropic | None = None,
-                 extra_system: str = "", kb_docs: dict[str, str] | None = None):
+                 extra_system: str = "", kb_docs: dict[str, str] | None = None, now=None):
         self.model = model
         self.prompt_version = prompt_version
-        self.system = load_system_prompt(prompt_version, kb_docs) + (("\n\n" + extra_system) if extra_system else "")
+        self.system = load_system_prompt(prompt_version, kb_docs, now) + (("\n\n" + extra_system) if extra_system else "")
         self.mis = mis or MIS()
         self.effort = effort or None
         self.client = client or anthropic.Anthropic(max_retries=4)
