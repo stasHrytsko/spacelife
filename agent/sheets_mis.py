@@ -57,7 +57,8 @@ def fetch_data(force: bool = False, call=call_script) -> dict:
         if force or not _cache["data"] or time.time() - _cache["at"] > TTL:
             d = call("data")
             if not d.get("ok"):
-                raise ValueError(f"MIS bridge: {d.get('error')} {d.get('message', '')}".strip())
+                hint = f" (token length {len(_token())}, expected 64)" if d.get("error") == "UNAUTHORIZED" else ""
+                raise ValueError(f"MIS bridge: {d.get('error')}{hint} {d.get('message', '')}".strip())
             _cache["data"], _cache["at"] = d, time.time()
         return _cache["data"]
 
