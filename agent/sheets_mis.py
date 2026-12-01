@@ -28,7 +28,9 @@ def _token() -> str:
     """Tolerant to copy-paste from the Apps Script log: line breaks, spaces, quotes, the 'MIS_WEBAPP_TOKEN =' prefix."""
     t = os.getenv("MIS_WEBAPP_TOKEN", "")
     t = re.sub(r"^\s*MIS_WEBAPP_TOKEN\s*=", "", t)
-    return re.sub(r"[\s'\"]+", "", t)
+    t = re.sub(r"[\s'\"]+", "", t)
+    m = re.search(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", t)  # setup() makes 64 hex chars; ignore anything copied around it
+    return m.group(0) if m else t
 
 
 def _url() -> str:
