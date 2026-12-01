@@ -10,6 +10,7 @@ Env vars (set in Vercel → Project → Settings → Environment Variables):
 from __future__ import annotations
 
 import os
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import anthropic
@@ -37,10 +38,38 @@ SCENARIOS = {
 MAX_PATIENT_MESSAGES = 12
 
 
-def live_data(force: bool = False):
-    """Clinic data on the real Kyiv clock (evals use the fixed repo week instead)."""
-    now = live_now()
+def live_data(force: bool = False, pinned: str | None = None):
+    """Clinic data on the real Kyiv clock (evals use the fixed repo week instead).
+
+    `pinned` is the conversation's start time ("YYYY-MM-DDTHH:MM", sent back by the page). Using it for every
+    turn keeps the system prompt byte-identical within a conversation: the API binds thinking blocks to the
+    system prompt, so a prompt whose clock moved by a minute would reject the earlier turns. It also keeps
+    slot ids stable for the MIS replay and keeps the prompt cache warm.
+    """
+    live = live_now()
+    now = live
+    if pinned:
+        try:
+            p = datetime.strptime(pinned, "%Y-%m-%dT%H:%M")
+            if live - timedelta(hours=6) <= p <= live + timedelta(minutes=5):
+                now = p
+        except ValueError:
+            pass
     return shift_to_live(get_data(force=force), now), now
+
+
+def _strip_thinking(messages: list) -> list:
+    """Earlier turns without thinking blocks (fallback if the API still refuses their signatures)."""
+    out = []
+    for m in messages:
+        c = m.get("content")
+        if m.get("role") == "assistant" and isinstance(c, list):
+            c = [b for b in c if not (isinstance(b, dict) and b.get("type") in ("thinking", "redacted_thinking"))]
+            if not c:
+                continue
+            m = {**m, "content": c}
+        out.append(m)
+    return out
 
 
 def drive_links() -> dict:
@@ -131,11 +160,20 @@ def chat():
     if patient_turns >= MAX_PATIENT_MESSAGES:
         return jsonify(error=_err("limit", body)), 429
 
-    d, now = live_data()
-    agent = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log, d), kb_docs=d["kb"], now=now)
-    agent.messages = messages
+    d, now = live_data(pinned=body.get("now") if messages else None)
+
+    def run(history):
+        a = BookingAgent(model=model, mis=MIS.replay(SCENARIOS[scenario], mis_log, d), kb_docs=d["kb"], now=now)
+        a.messages = list(history)
+        return a, a.send(text)
+
     try:
-        reply = agent.send(text)
+        try:
+            agent, reply = run(messages)
+        except anthropic.BadRequestError as e:
+            if "signature" not in str(e) or not messages:
+                raise
+            agent, reply = run(_strip_thinking(messages))
     except anthropic.APIError as e:
         return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
 
@@ -149,6 +187,7 @@ def chat():
         data_source=d["source"],
         new_bookings=agent.mis.new_bookings(),
         cancelled=agent.mis.cancelled_ids(),
+        now=now.strftime("%Y-%m-%dT%H:%M"),
     )
 
 

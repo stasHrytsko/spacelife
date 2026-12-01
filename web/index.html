@@ -194,7 +194,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
 
 
 <script>
-let S = {messages: [], mis_log: [], handoffs: 0, usage: null};
+let S = {messages: [], mis_log: [], handoffs: 0, usage: null, now: null};
 const $ = id => document.getElementById(id);
 // ---------- page language (uk / en): UI text + the patient's language for the buttons ----------
 const UI={
@@ -374,7 +374,7 @@ function ev(e){
 }
 function note(t){const box=$('events');if(box.querySelector('.empty'))box.innerHTML='';const d=document.createElement('div');d.className='ev';d.innerHTML='📘 '+esc(t);box.appendChild(d);box.scrollTop=1e9}
 function reset(){
-  S={messages:[],mis_log:[],handoffs:0,usage:null};
+  S={messages:[],mis_log:[],handoffs:0,usage:null,now:null};
   $('log').innerHTML='';$('events').innerHTML=`<div class="empty">${U('evEmpty')}</div>`;
   $('tok').textContent='–';$('cost').textContent='–';$('books').textContent='–';$('hand').textContent='0';
   add('sys',U('newConv')(U('mName')[$('model').value]||$('model').value));
@@ -506,10 +506,10 @@ async function send(text){
   $('model').disabled=true;
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      text,model:$('model').value,scenario:'normal',messages:S.messages,mis_log:S.mis_log,code:$('code').value,lang:$('lang').value})});
+      text,model:$('model').value,scenario:'normal',messages:S.messages,mis_log:S.mis_log,now:S.now,code:$('code').value,lang:$('lang').value})});
     const j=await r.json(); await anim; wait.remove();
     if(!r.ok){renderQuick();clearFlow();lit(['n-agent'],'badN');cap(U('err')+esc(j.error||r.status));add('err',j.error||('HTTP '+r.status));return}
-    S.messages=j.messages;S.mis_log=j.mis_log;
+    S.messages=j.messages;S.mis_log=j.mis_log;S.now=j.now||S.now;
     const tools=j.events.filter(e=>e.role==='tool');
     for(const e of tools){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
     if(!tools.length)note(U('kbOnly'));
