@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 import urllib.request
@@ -23,13 +24,24 @@ _lock = threading.Lock()
 _cache: dict = {"at": 0.0, "data": None}
 
 
+def _token() -> str:
+    """Tolerant to copy-paste from the Apps Script log: line breaks, spaces, quotes, the 'MIS_WEBAPP_TOKEN =' prefix."""
+    t = os.getenv("MIS_WEBAPP_TOKEN", "")
+    t = re.sub(r"^\s*MIS_WEBAPP_TOKEN\s*=", "", t)
+    return re.sub(r"[\s'\"]+", "", t)
+
+
+def _url() -> str:
+    return os.getenv("MIS_WEBAPP_URL", "").strip().strip("'\"")
+
+
 def configured() -> bool:
-    return bool(os.getenv("MIS_WEBAPP_URL") and os.getenv("MIS_WEBAPP_TOKEN"))
+    return bool(_url() and _token())
 
 
 def call_script(action: str, args: dict | None = None, timeout: int = 25) -> dict:
-    body = json.dumps({"token": os.getenv("MIS_WEBAPP_TOKEN"), "action": action, "args": args or {}}).encode()
-    req = urllib.request.Request(os.environ["MIS_WEBAPP_URL"], data=body,
+    body = json.dumps({"token": _token(), "action": action, "args": args or {}}).encode()
+    req = urllib.request.Request(_url(), data=body,
                                  headers={"Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(req, timeout=timeout) as r:  # Apps Script answers via a 302 to googleusercontent
         text = r.read().decode("utf-8")
