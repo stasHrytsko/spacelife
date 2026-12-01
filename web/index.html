@@ -253,7 +253,7 @@ const UI={
   callHint:'Дзвінок уже відбувся і його розшифровано. Оберіть записаний дзвінок або вставте свій і обробіть його. Агент не може нічого перепитати: він або діє, або передає оператору.',
   phCall:'Вставте транскрипт дзвінка…',callGo:'▶ Обробити дзвінок',phMsg:'Пишіть як пацієнт (українською або англійською)…',sendB:'Надіслати',
   sideH:'Під капотом',stTok:'Токени вхід / вихід',stCost:'Вартість цього діалогу',stBooks:'Нові записи в МІС',stHand:'Передачі оператору',
-  evEmpty:"Почніть діалог у чаті: тут з'явиться кожен крок агента — що він запитав у системі запису (МІС), що вона відповіла і чи передав він розмову оператору.",structured:'структурований вивід',
+  evEmpty:"Почніть діалог у чаті: тут з'явиться кожен крок агента — що він запитав у системі запису (МІС), що вона відповіла і чи передав він розмову оператору.",structured:'структурований вивід',kbOnly:'Відповідь з бази знань, без звернення до МІС.',
   newConv:m=>`Нова розмова · ${m}`,thinking:'Агент думає…',processing:'…обробляю дзвінок',empty:'(порожньо)',none:'немає',err:'Помилка: ',
   cIn:'Повідомлення пацієнта йде агенту',cThink:'Агент читає повідомлення, промпт і базу знань і вирішує, що робити…',
   cExtract:'LLM витягує структуровані поля з «брудного» транскрипту…',
@@ -316,7 +316,7 @@ const UI={
   callHint:"The call already happened and was transcribed. Pick a recorded call or paste your own, then process it. The agent can't ask the caller anything: it either acts or hands off to an operator.",
   phCall:'Paste a call transcript…',callGo:'▶ Process call',phMsg:'Write as a patient (Ukrainian or English)…',sendB:'Send',
   sideH:'Under the hood',stTok:'Tokens in / out',stCost:'Cost of this dialogue',stBooks:'New bookings in MIS',stHand:'Handoffs to human',
-  evEmpty:'Start a chat: every agent step shows up here: what it asked the booking system (MIS), what came back, and whether it handed off to an operator.',structured:'structured output',
+  evEmpty:'Start a chat: every agent step shows up here: what it asked the booking system (MIS), what came back, and whether it handed off to an operator.',structured:'structured output',kbOnly:'Answered from the knowledge base, no MIS call.',
   newConv:m=>`New conversation · ${m}`,thinking:'Agent is thinking…',processing:'…processing call',empty:'(empty)',none:'none',err:'Error: ',
   cIn:'Patient message goes to the agent',cThink:'Agent reads the message, prompt and knowledge base and decides what to do…',
   cExtract:'LLM extracts structured fields from the messy transcript…',
@@ -381,6 +381,7 @@ function ev(e){
   }
   box.appendChild(d); box.scrollTop=1e9;
 }
+function note(t){const box=$('events');if(box.querySelector('.empty'))box.innerHTML='';const d=document.createElement('div');d.className='ev';d.innerHTML='📘 '+esc(t);box.appendChild(d);box.scrollTop=1e9}
 function reset(){
   S={messages:[],mis_log:[],handoffs:0,usage:null};
   $('log').innerHTML='';$('events').innerHTML=`<div class="empty">${U('evEmpty')}</div>`;
@@ -498,7 +499,8 @@ function renderQuick(){
     times.forEach(tm=>qbtn('🕘 '+tm,()=>send(t.slot(tm))));
     if(/телефон|phone|ім.я|name|контакт/i.test(lastReply))qbtn(t.mydata,()=>send(t.data));
     if(W.svcKey==='ped'&&/Іванов|Ivanova/i.test(lastReply))qbtn(t.newp,()=>send(t.newpT));
-    qbtn(t.yes,()=>send(t.yesT)); qbtn(t.other,()=>send(t.otherT));
+    if(/\?\s*$/.test(lastReply.trim())||times.length)qbtn(t.yes,()=>send(t.yesT));
+    if(times.length)qbtn(t.other,()=>send(t.otherT));
     qbtn(t.home,()=>go('intent'),'back');
   }
 }
@@ -541,7 +543,9 @@ async function send(text){
     const j=await r.json(); await anim; wait.remove();
     if(!r.ok){renderQuick();clearFlow();lit(['n-agent'],'badN');cap(U('err')+esc(j.error||r.status));add('err',j.error||('HTTP '+r.status));return}
     S.messages=j.messages;S.mis_log=j.mis_log;
-    for(const e of j.events.filter(e=>e.role==='tool')){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
+    const tools=j.events.filter(e=>e.role==='tool');
+    for(const e of tools){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
+    if(!tools.length)note(U('kbOnly'));
     await flowOut();
     add('bot',j.reply||U('empty')); lastReply=j.reply||''; W.step='chat'; renderQuick();
     const u=j.usage; totals.calls+=1;
