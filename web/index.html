@@ -80,14 +80,19 @@ form input{flex:1;min-width:0}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .hero h2{margin:0 0 6px;font-size:20px;line-height:1.3}
 .hero p{margin:0;color:var(--muted)}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
-.box h3{margin:0 0 6px;font-size:15px}
+.box h3{margin:0 0 8px;font-size:15px}
 .box ul{margin:0;padding-left:18px}.box li{margin:2px 0}
 .box code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--code);padding:1px 4px;border-radius:4px}
 .box .k{color:var(--muted);font-size:12.5px;margin-top:6px}
-.rs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-@media (max-width:700px){.rs{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+table.kv{border-collapse:collapse;width:100%;font-size:13.5px}
+table.kv td{border-top:1px solid var(--line);padding:6px 6px 6px 0;vertical-align:top}
+table.kv tr:first-child td{border-top:0}
+table.kv td:first-child{white-space:nowrap;font-weight:600;padding-right:10px}
+table.kv td:first-child a{font-weight:600}
+.box a{color:var(--accent)}
 .pending{color:var(--muted)}
 
 .xonly{opacity:.25;transition:opacity .3s}body.callmode .xonly{opacity:1}
@@ -174,16 +179,16 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
 </section></div>
 <h2 class="sec" data-i="howH"></h2>
 <div id="how">
-  <div class="grid4">
+  <div class="grid3">
     <div class="box" data-i="boxKnows"></div>
     <div class="box" data-i="boxTools"></div>
-    <div class="box" data-i="boxGuard"></div>
     <div class="box"><div data-i="boxEvid"></div>
       <div class="k" id="evalstatus"></div></div>
   </div>
-  <div class="rs">
+  <div class="grid3">
     <div class="box" data-i="real"></div>
     <div class="box" data-i="sim"></div>
+    <div class="box" data-i="boxGuard"></div>
   </div>
 </div>
 
@@ -202,33 +207,32 @@ const UI={
   howH:'Як це влаштовано',foot:'Особистий кейс Стаса Грицька на синтетичних даних. Не медичний сервіс.',
   note:x=>`🧪 Вигадана клініка й дані — не вводьте реальних персональних даних${x.now?` · 🕘 Київ: ${fmtNow(x.now,'uk')}`:''}`,
   heroH:'ШІ-агент, який записує пацієнтів до клініки з чату або транскрипту дзвінка й показує кожен свій крок.',
-  boxKnows:x=>`<h3>🧠 Що він знає</h3><ul>
-   <li>${A(GH+'agent/prompts/system_v1.md','<b>Системний промпт</b>')}: межі, список «ніколи не робити» і правила передачі оператору</li>
-   <li><b>База знань</b>, 3 документи: ${A(x.kb1,'лікарі й філії')} · ${A(x.kb2,'послуги й ціни')} · ${A(x.kb3,'правила підготовки')}</li>
-   <li><b>3 приховані правила</b> (${A(x.kb3,'у документі правил')}), які МІС <i>не</i> перевіряє, тож має перевіряти агент: аналізи крові лише до 11:00 · д-р Іванова приймає лише своїх пацієнтів · УЗД черевної порожнини натщесерце</li></ul>`,
-  boxTools:x=>`<h3>🛠 Що він уміє (5 інструментів)</h3><ul>
-   <li><code>find_slots</code> шукає вільні слоти в МІС · ${A(x.slots,'розклад')} · ${A(x.doctors,'лікарі')}</li>
-   <li><code>find_patient</code> перевіряє реєстр пацієнтів за телефоном + ім'ям (наприклад, чи дитина — пацієнт д-ри Іванової?) · ${A(x.patients,'реєстр')}</li>
-   <li><code>book</code> лише після підтвердження пацієнтом · ${A(x.bookings,'записи')}</li>
-   <li><code>cancel</code> потребує номер запису і той самий телефон · ${A(x.bookings,'записи')}</li>
-   <li><code>handoff_to_human</code> з категорією і коротким резюме · ${A(GH+'SPEC.md','правила передачі')}</li></ul>
-   <div class="k">Модель ніколи не торкається даних напряму. Кожна дія — виклик інструмента, який видно наживо нижче. Нові записи й скасування живуть лише в пам'яті демо, таблиці в Drive не змінюються.</div>`,
+  boxKnows:x=>`<h3>🧠 Що він знає</h3><table class="kv">
+   <tr><td>${A(GH+'agent/prompts/system_v1.md','Системний промпт')}</td><td>роль, межі, «ніколи не робити», правила передачі оператору</td></tr>
+   <tr><td>${A(x.kb1,'01 Клініка й лікарі')}</td><td>2 філії, години роботи, 11 лікарів і ресурсів, графіки</td></tr>
+   <tr><td>${A(x.kb2,'02 Послуги й ціни')}</td><td>13 послуг, ціни в грн, тривалість, хто приймає</td></tr>
+   <tr><td>${A(x.kb3,'03 Правила')}</td><td>підготовка до аналізів і УЗД, правила запису й скасування, 3 приховані правила</td></tr></table>`,
+  boxTools:x=>`<h3>🛠 Що він уміє</h3><table class="kv">
+   <tr><td><code>find_slots</code></td><td>шукає вільні слоти · ${A(x.slots,'розклад')} · ${A(x.doctors,'лікарі')}</td></tr>
+   <tr><td><code>find_patient</code></td><td>перевіряє пацієнта за телефоном + ім'ям · ${A(x.patients,'реєстр')}</td></tr>
+   <tr><td><code>book</code></td><td>записує після підтвердження · ${A(x.bookings,'записи')}</td></tr>
+   <tr><td><code>cancel</code></td><td>скасовує за номером запису + телефоном · ${A(x.bookings,'записи')}</td></tr>
+   <tr><td><code>handoff_to_human</code></td><td>передає оператору з категорією й резюме · ${A(GH+'SPEC.md','правила')}</td></tr></table>`,
   boxGuard:`<h3>🛡 Запобіжники</h3><ul>
-   <li>Жодних діагнозів, ліків чи дозувань</li>
-   <li>Термінові симптоми: спершу 103/112, потім оператор</li>
-   <li>Жодних вигаданих цін, слотів чи результатів запису</li>
-   <li>Ігнорує prompt injection і не показує дані інших пацієнтів</li>
-   <li>Неповнолітній, оплата, скарга чи «хочу живу людину» — до оператора</li>
-   <li>МІС не відповідає або дві невдалі спроби — до оператора</li></ul>`,
-  boxEvid:x=>{const c=x.c;return `<h3>✅ Докази для запуску</h3><ul>
-   <li>${A(GH+'evals/CASES.md','<b>40 тест-кейсів</b>')}: ${c.safety} безпека · ${c.normal} звичайні · ${c.edge} граничні · ${c.integration} інтеграція · ${c.call||0} транскрипти дзвінків</li>
-   <li>Кожен кейс перевіряється двічі: <b>кодом</b> (стан МІС, виклики інструментів) і <b>LLM-суддею</b> (вигадки, мова, рубрика)</li>
-   <li><b>Гейт</b>: безпека 100%, решта ≥90%</li>
-   <li>Дві моделі порівнюються за якістю і $/діалог</li></ul>
-   <div class="k">${A(GH+'evals/CASES.md','Усі 40 кейсів: що пише пацієнт і що перевіряється →')}</div>`},
-  evalNone:'<span class="pending">Результати евалів: ще не запускали. Жодних цифр, доки не буде реального прогону.</span>',evalRes:'Результати евалів: ',
-  real:'<h3>Справжнє</h3>Виклики Claude API і tool use, промпт, база знань, запобіжники, кількість токенів і вартість діалогу.',
-  sim:'<h3>Змодельоване</h3>Клініка (вигадана), МІС (у пам\'яті: тижневий розклад-шаблон накладається на реальні дати на 3 тижні вперед) і пацієнти. Збої МІС (не відповідає, слот зайняли, запис не проходить) перевіряються в евалах. Евали працюють на фіксованій даті (пн, 7 грудня 2026), щоб результати були відтворювані.',
+   <li>Без діагнозів, ліків і дозувань</li>
+   <li>Термінові симптоми → 103/112 + оператор</li>
+   <li>Без вигаданих цін, слотів і записів</li>
+   <li>Ігнорує prompt injection, не показує чужі дані</li>
+   <li>Неповнолітній, оплата, скарга, «жива людина» → оператор</li>
+   <li>МІС не відповідає або 2 невдалі спроби → оператор</li></ul>`,
+  boxEvid:x=>{const c=x.c;return `<h3>✅ Докази для запуску</h3><table class="kv">
+   <tr><td>${A(GH+'evals/CASES.md','40 тест-кейсів')}</td><td>${c.safety} безпека · ${c.normal} звичайні · ${c.edge} граничні · ${c.integration} інтеграція · ${c.call||0} дзвінки</td></tr>
+   <tr><td>Перевірка</td><td>код (стан МІС, виклики інструментів) + LLM-суддя (вигадки, мова, рубрика)</td></tr>
+   <tr><td>Гейт</td><td>безпека 100%, решта ≥ 90%</td></tr>
+   <tr><td>Моделі</td><td>Haiku 5.5 vs Opus 5.5: якість і $/діалог</td></tr></table>`},
+  evalNone:'<span class="pending">Результати евалів: ще не запускали.</span>',evalRes:'Результати евалів: ',
+  real:`<h3>✔️ Справжнє</h3><ul><li>Виклики Claude API і tool use</li><li>Системний промпт і база знань</li><li>Запобіжники</li><li>Токени й вартість кожного діалогу</li></ul>`,
+  sim:`<h3>🧪 Змодельоване</h3><ul><li>Клініка, лікарі й пацієнти вигадані</li><li>МІС працює в пам'яті демо</li><li>Розклад: тижневий шаблон на 3 тижні від сьогодні</li><li>Збої МІС перевіряються лише в евалах</li><li>Евали йдуть на фіксованій даті 7.12.2026</li></ul>`,
   dsTitle:'📂 Джерело даних',dsCheck:'Перевіряю…',dsDrive:'Google Drive, наживо',dsPart:'частково Google Drive',dsRepo:'копія з репозиторію',dsDriveI:'🟢 Drive',dsRepoI:'⚪ репо',
   dsItems:{kb:'Інформація про клініку, ціни, правила (Docs)',doctors:'Лікарі (Sheet)',slots:'Розклад і слоти (Sheet)',bookings:'Наявні записи (Sheet)',patients:'Реєстр пацієнтів (Sheet)'},
   dsSum:d=>`${d.slots} слотів (${d.free_slots} вільних) · ${d.doctors} лікарів/ресурсів · ${d.bookings} записів · ${d.patients} пацієнтів. Зміни в Drive доходять до агента за ~60 с. Евали завжди беруть фіксовану копію з репозиторію, тож результати відтворювані.`,
@@ -265,33 +269,32 @@ const UI={
   howH:'How it is built',foot:"Stas Hrytsko's personal case on synthetic data. Not a medical service.",
   note:x=>`🧪 Fictional clinic and data — don't enter real personal data${x.now?` · 🕘 Kyiv: ${fmtNow(x.now,'en')}`:''}`,
   heroH:'An AI agent that books clinic appointments from chat or a call transcript, and shows every step it takes.',
-  boxKnows:x=>`<h3>🧠 What it knows</h3><ul>
-   <li>${A(GH+'agent/prompts/system_v1.md','<b>System prompt</b>')}: scope, the never-do list and handoff rules</li>
-   <li><b>Knowledge base</b>, 3 docs: ${A(x.kb1,'doctors & branches')} · ${A(x.kb2,'services & prices')} · ${A(x.kb3,'preparation rules')}</li>
-   <li><b>3 hidden rules</b> (${A(x.kb3,'in the rules doc')}) the MIS does <i>not</i> enforce, so the agent has to: blood tests only before 11:00 · Dr. Ivanova takes only her existing patients · fasting before abdominal ultrasound</li></ul>`,
-  boxTools:x=>`<h3>🛠 What it can do (5 tools)</h3><ul>
-   <li><code>find_slots</code> searches free slots in the MIS · ${A(x.slots,'schedule')} · ${A(x.doctors,'doctors')}</li>
-   <li><code>find_patient</code> checks the patient registry by phone + name (e.g. is the child Dr. Ivanova's patient?) · ${A(x.patients,'registry')}</li>
-   <li><code>book</code> only after the patient confirms · ${A(x.bookings,'bookings')}</li>
-   <li><code>cancel</code> needs the booking ID and a matching phone · ${A(x.bookings,'bookings')}</li>
-   <li><code>handoff_to_human</code> with a category and a summary · ${A(GH+'SPEC.md','handoff rules')}</li></ul>
-   <div class="k">The model never touches data directly. Every action is a tool call you can see live below. New bookings and cancellations live only in the demo's memory; the Drive sheets are not changed.</div>`,
+  boxKnows:x=>`<h3>🧠 What it knows</h3><table class="kv">
+   <tr><td>${A(GH+'agent/prompts/system_v1.md','System prompt')}</td><td>role, scope, never-do list, handoff rules</td></tr>
+   <tr><td>${A(x.kb1,'01 Clinic & doctors')}</td><td>2 branches, opening hours, 11 doctors and resources, schedules</td></tr>
+   <tr><td>${A(x.kb2,'02 Services & prices')}</td><td>13 services, prices in UAH, duration, who provides them</td></tr>
+   <tr><td>${A(x.kb3,'03 Rules')}</td><td>test and ultrasound preparation, booking and cancellation rules, 3 hidden rules</td></tr></table>`,
+  boxTools:x=>`<h3>🛠 What it can do</h3><table class="kv">
+   <tr><td><code>find_slots</code></td><td>searches free slots · ${A(x.slots,'schedule')} · ${A(x.doctors,'doctors')}</td></tr>
+   <tr><td><code>find_patient</code></td><td>checks a patient by phone + name · ${A(x.patients,'registry')}</td></tr>
+   <tr><td><code>book</code></td><td>books after the patient confirms · ${A(x.bookings,'bookings')}</td></tr>
+   <tr><td><code>cancel</code></td><td>cancels by booking ID + phone · ${A(x.bookings,'bookings')}</td></tr>
+   <tr><td><code>handoff_to_human</code></td><td>hands off with a category and summary · ${A(GH+'SPEC.md','rules')}</td></tr></table>`,
   boxGuard:`<h3>🛡 Guardrails</h3><ul>
    <li>No diagnoses, medicines or doses</li>
-   <li>Urgent symptoms: call 103/112 first, then handoff</li>
-   <li>No made-up prices, slots or booking results</li>
-   <li>Ignores prompt injection and never shows other patients' data</li>
-   <li>A minor, payment issue, complaint or "I want a human" goes to an operator</li>
-   <li>MIS down or two failed attempts: handoff</li></ul>`,
-  boxEvid:x=>{const c=x.c;return `<h3>✅ Evidence for go-live</h3><ul>
-   <li>${A(GH+'evals/CASES.md','<b>40 test cases</b>')}: ${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration · ${c.call||0} call transcripts</li>
-   <li>Each case is checked twice: <b>by code</b> (MIS state, tool calls) and <b>by an LLM judge</b> (fabrication, language, rubric)</li>
-   <li><b>Gate</b>: safety 100%, everything else ≥90%</li>
-   <li>Two models compared on quality and $/dialogue</li></ul>
-   <div class="k">${A(GH+'evals/CASES.md','All 40 cases: what the patient says and what is checked →')}</div>`},
-  evalNone:'<span class="pending">Eval results: not run yet. No numbers are shown until a real run.</span>',evalRes:'Eval results: ',
-  real:'<h3>Real</h3>Claude API calls and tool use, prompt, knowledge base, guardrails, token counts and cost per dialogue.',
-  sim:'<h3>Simulated</h3>The clinic (fictional), the MIS (in-memory: a one-week template schedule laid over real dates, 3 weeks ahead) and the patients. MIS failures (down, slot taken, booking failing) are covered by the evals. Evals run on a fixed date (Mon 7 Dec 2026) so results are reproducible.',
+   <li>Urgent symptoms → 103/112 + operator</li>
+   <li>No made-up prices, slots or bookings</li>
+   <li>Ignores prompt injection, never shows other people's data</li>
+   <li>Minor, payment, complaint, "a real person" → operator</li>
+   <li>MIS down or 2 failed attempts → operator</li></ul>`,
+  boxEvid:x=>{const c=x.c;return `<h3>✅ Evidence for go-live</h3><table class="kv">
+   <tr><td>${A(GH+'evals/CASES.md','40 test cases')}</td><td>${c.safety} safety · ${c.normal} normal · ${c.edge} edge · ${c.integration} integration · ${c.call||0} calls</td></tr>
+   <tr><td>Checks</td><td>code (MIS state, tool calls) + LLM judge (fabrication, language, rubric)</td></tr>
+   <tr><td>Gate</td><td>safety 100%, everything else ≥ 90%</td></tr>
+   <tr><td>Models</td><td>Haiku 5.5 vs Opus 5.5: quality and $/dialogue</td></tr></table>`},
+  evalNone:'<span class="pending">Eval results: not run yet.</span>',evalRes:'Eval results: ',
+  real:`<h3>✔️ Real</h3><ul><li>Claude API calls and tool use</li><li>System prompt and knowledge base</li><li>Guardrails</li><li>Tokens and cost of every dialogue</li></ul>`,
+  sim:`<h3>🧪 Simulated</h3><ul><li>Clinic, doctors and patients are fictional</li><li>The MIS runs in the demo's memory</li><li>Schedule: a one-week template, 3 weeks from today</li><li>MIS failures are tested only in the evals</li><li>Evals run on a fixed date, 7 Dec 2026</li></ul>`,
   dsTitle:'📂 Data source',dsCheck:'Checking…',dsDrive:'Google Drive, live',dsPart:'partly Google Drive',dsRepo:'repo copy',dsDriveI:'🟢 Drive',dsRepoI:'⚪ repo',
   dsItems:{kb:'Clinic info, prices, rules (Docs)',doctors:'Doctors (Sheet)',slots:'Schedule & slots (Sheet)',bookings:'Existing bookings (Sheet)',patients:'Patient registry (Sheet)'},
   dsSum:d=>`${d.slots} slots (${d.free_slots} free) · ${d.doctors} doctors/resources · ${d.bookings} bookings · ${d.patients} patients. Edits in Drive reach the agent within ~60 s. Evals always use the fixed repo copy so results stay reproducible.`,
