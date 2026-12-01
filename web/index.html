@@ -507,7 +507,6 @@ let totals={calls:0,in:0,out:0,cost:0};
 async function send(text){
   if(!text.trim())return;
   add('me',text); $('t').value=''; const wait=add('typing',U('thinking')); BUSY=true; const anim=flowIn(); $('chips').innerHTML='';
-  $('model').disabled=true;
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       text,model:$('model').value,scenario:'normal',messages:S.messages,mis_log:S.mis_log,now:S.now,code:$('code').value,lang:$('lang').value})});
@@ -558,9 +557,9 @@ $('callgo').onclick=async()=>{
   finally{$('callgo').disabled=false;BUSY=false}
 };
 $('f').onsubmit=e=>{e.preventDefault();send($('t').value)};
-$('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};$('model').disabled=false;resetFlow();reset();lastReply='';go('intent')};
+$('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};resetFlow();reset();lastReply='';go('intent')};
 $('lang').onchange=()=>{applyUI();if(!S.messages.length)reset();renderQuick()};
-$('model').onchange=()=>{if(!S.messages.length)reset()};
+$('model').onchange=()=>{$('reset').onclick()};  // a new model starts a new conversation
 try{const sv=localStorage.getItem('lang');if(sv==='uk'||sv==='en')$('lang').value=sv}catch(e){}
 applyUI();
 fetch('/api/config').then(r=>r.json()).then(c=>{
