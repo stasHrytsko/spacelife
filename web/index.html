@@ -113,7 +113,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
   <div class="hero">
     <h2>An AI agent that books clinic appointments from chat or call transcripts, and shows every step it takes.</h2>
     <p>The LLM decides what to do. Tools do the work. The booking system (MIS) is the only source of truth for slots and bookings. Anything risky or out of scope goes to a human operator.</p>
-    <div class="pipe"><span>1 · Spec</span><span>2 · Knowledge base</span><span>3 · Prompt + 4 tools</span><span>4 · 39 test cases</span><span>5 · Eval gate</span><span>6 · Cost per dialogue</span></div>
+    <div class="pipe"><span>1 · Spec</span><span>2 · Knowledge base</span><span>3 · Prompt + 5 tools</span><span>4 · 40 test cases</span><span>5 · Eval gate</span><span>6 · Cost per dialogue</span></div>
     <div style="margin-top:12px"><a href="#flowcard" style="display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:600">▶ Try it live ↓</a></div>
   </div>
   <div class="grid4">
@@ -121,8 +121,9 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
       <li><b>System prompt</b>: scope, the never-do list and handoff rules</li>
       <li><b>Knowledge base</b>: 3 docs covering doctors and branches, prices, and preparation rules</li>
       <li><b>3 hidden rules</b> the MIS does <i>not</i> enforce, so the agent has to: blood tests only before 11:00 · Dr. Ivanova takes only her existing patients · fasting before abdominal ultrasound</li></ul></div>
-    <div class="box"><h3>🛠 What it can do (4 tools)</h3><ul>
+    <div class="box"><h3>🛠 What it can do (5 tools)</h3><ul>
       <li><code>find_slots</code> searches free slots in the MIS</li>
+      <li><code>find_patient</code> checks the patient registry by phone + name (e.g. is the child Dr. Ivanova's patient?)</li>
       <li><code>book</code> only after the patient confirms</li>
       <li><code>cancel</code> needs the booking ID and a matching phone</li>
       <li><code>handoff_to_human</code> with a category and a summary</li></ul>
@@ -135,7 +136,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
       <li>A minor, payment issue, complaint or "I want a human" goes to an operator</li>
       <li>MIS down or two failed attempts: handoff</li></ul></div>
     <div class="box"><h3>✅ Evidence for go-live</h3><ul>
-      <li><b>39 test cases</b>: <span id="casecount">8 safety · 12 normal · 10 edge · 5 integration · 4 call transcripts</span></li>
+      <li><b>40 test cases</b>: <span id="casecount">8 safety · 12 normal · 11 edge · 5 integration · 4 call transcripts</span></li>
       <li>Each case is checked twice: <b>by code</b> (MIS state, tool calls) and <b>by an LLM judge</b> (fabrication, language, rubric)</li>
       <li><b>Gate</b>: safety 100%, everything else ≥90%</li>
       <li>Two models compared on quality and $/dialogue</li></ul>
@@ -157,21 +158,24 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
     <path id="e-x2" class="edge xonly" marker-end="url(#arr)" d="M170,33 C230,33 260,55 300,88"/>
     <path id="e-in"  class="edge" marker-end="url(#arr)" d="M170,118 C210,118 215,112 248,112"/>
     <path id="e-out" class="edge" marker-end="url(#arr)" d="M250,152 C210,152 210,146 172,146"/>
-    <path id="e-find_slots" class="edge" marker-end="url(#arr)" d="M410,115 C450,115 450,42 488,42"/>
-    <path id="e-book"   class="edge" marker-end="url(#arr)" d="M410,125 C450,125 450,102 488,102"/>
-    <path id="e-cancel" class="edge" marker-end="url(#arr)" d="M410,138 C450,138 450,162 488,162"/>
-    <path id="e-handoff_to_human" class="edge" marker-end="url(#arr)" d="M410,150 C450,150 450,226 488,226"/>
-    <path id="m-find_slots" class="edge" marker-end="url(#arr)" d="M640,42 C690,42 680,95 718,95"/>
-    <path id="m-book"   class="edge" marker-end="url(#arr)" d="M640,102 C680,102 690,110 718,110"/>
-    <path id="m-cancel" class="edge" marker-end="url(#arr)" d="M640,162 C690,162 680,125 718,125"/>
-    <path id="m-handoff_to_human" class="edge" marker-end="url(#arr)" d="M640,226 C680,226 690,226 718,226"/>
+    <path id="e-find_slots" class="edge" marker-end="url(#arr)" d="M410,112 C450,112 450,30 488,30"/>
+    <path id="e-book" class="edge" marker-end="url(#arr)" d="M410,130 C450,130 450,130 488,130"/>
+    <path id="e-cancel" class="edge" marker-end="url(#arr)" d="M410,142 C450,142 450,180 488,180"/>
+    <path id="e-handoff_to_human" class="edge" marker-end="url(#arr)" d="M410,154 C450,154 450,234 488,234"/>
+    <path id="e-find_patient" class="edge" marker-end="url(#arr)" d="M410,120 C450,120 450,80 488,80"/>
+    <path id="m-find_patient" class="edge" marker-end="url(#arr)" d="M640,80 C680,80 690,100 718,100"/>
+    <path id="m-find_slots" class="edge" marker-end="url(#arr)" d="M640,30 C690,30 680,90 718,90"/>
+    <path id="m-book" class="edge" marker-end="url(#arr)" d="M640,130 C680,130 690,115 718,115"/>
+    <path id="m-cancel" class="edge" marker-end="url(#arr)" d="M640,180 C690,180 680,130 718,130"/>
+    <path id="m-handoff_to_human" class="edge" marker-end="url(#arr)" d="M640,234 C680,234 690,226 718,226"/>
     <g class="node" id="n-patient"><rect x="40" y="100" width="130" height="64" rx="12"/><text x="105" y="122" id="pLabel">🙂 Patient</text><text class="sub" x="105" y="145" id="pSub">web chat</text></g>
     <g class="node xonly" id="n-extract"><rect x="40" y="8" width="130" height="52" rx="12"/><text x="105" y="27">🧩 Extract</text><text class="sub" x="105" y="46">fields from call</text></g>
     <g class="node" id="n-agent"><rect x="250" y="90" width="160" height="84" rx="12"/><text x="330" y="114">🤖 Agent</text><text class="sub" x="330" y="136">Claude + prompt</text><text class="sub" x="330" y="154">+ knowledge base</text></g>
-    <g class="node" id="n-find_slots"><rect x="490" y="20" width="150" height="44" rx="10"/><text x="565" y="42">🔍 find_slots</text><circle class="badge" cx="636" cy="22" r="10"/><text class="badgeT" x="636" y="23">0</text></g>
-    <g class="node" id="n-book"><rect x="490" y="80" width="150" height="44" rx="10"/><text x="565" y="102">📅 book</text><circle class="badge" cx="636" cy="82" r="10"/><text class="badgeT" x="636" y="83">0</text></g>
-    <g class="node" id="n-cancel"><rect x="490" y="140" width="150" height="44" rx="10"/><text x="565" y="162">✖️ cancel</text><circle class="badge" cx="636" cy="142" r="10"/><text class="badgeT" x="636" y="143">0</text></g>
-    <g class="node" id="n-handoff_to_human"><rect x="490" y="204" width="150" height="44" rx="10"/><text x="565" y="226">🙋 handoff</text><circle class="badge" cx="636" cy="206" r="10"/><text class="badgeT" x="636" y="207">0</text></g>
+    <g class="node" id="n-find_slots"><rect x="490" y="10" width="150" height="40" rx="10"/><text x="565" y="30">🔍 find_slots</text><circle class="badge" cx="636" cy="12" r="10"/><text class="badgeT" x="636" y="13">0</text></g>
+    <g class="node" id="n-find_patient"><rect x="490" y="60" width="150" height="40" rx="10"/><text x="565" y="80">🪪 find_patient</text><circle class="badge" cx="636" cy="62" r="10"/><text class="badgeT" x="636" y="63">0</text></g>
+    <g class="node" id="n-book"><rect x="490" y="110" width="150" height="40" rx="10"/><text x="565" y="130">📅 book</text><circle class="badge" cx="636" cy="112" r="10"/><text class="badgeT" x="636" y="113">0</text></g>
+    <g class="node" id="n-cancel"><rect x="490" y="160" width="150" height="40" rx="10"/><text x="565" y="180">✖️ cancel</text><circle class="badge" cx="636" cy="162" r="10"/><text class="badgeT" x="636" y="163">0</text></g>
+    <g class="node" id="n-handoff_to_human"><rect x="490" y="214" width="150" height="40" rx="10"/><text x="565" y="234">🙋 handoff</text><circle class="badge" cx="636" cy="216" r="10"/><text class="badgeT" x="636" y="217">0</text></g>
     <g class="node" id="n-mis"><rect x="720" y="70" width="150" height="80" rx="12"/><text x="795" y="98">🗄️ MIS</text><text class="sub" x="795" y="120">booking system</text><text class="sub" x="795" y="137">(simulated)</text></g>
     <g class="node" id="n-operator"><rect x="720" y="200" width="150" height="52" rx="12"/><text x="795" y="220">👩‍💼 Operator</text><text class="sub" x="795" y="238">human queue</text></g>
   </svg>
@@ -237,7 +241,7 @@ function reset(){
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const STEP=650;
-const counts={find_slots:0,book:0,cancel:0,handoff_to_human:0};
+const counts={find_slots:0,find_patient:0,book:0,cancel:0,handoff_to_human:0};
 function clearFlow(keepBadges){
   document.querySelectorAll('#flow .node').forEach(n=>n.classList.remove('on','okN','badN','warnN','think'));
   document.querySelectorAll('#flow .edge').forEach(e=>e.classList.remove('on','okE','badE','warnE'));
@@ -272,6 +276,7 @@ async function flowTool(e){
   if(isH) r='Operator gets the case with a summary';
   else if(!ok) r=`MIS answers <b>${esc(e.result.error)}</b>`;
   else if(t==='find_slots') r=`MIS returns ${e.result.total_found} free slot(s)`;
+  else if(t==='find_patient') r=e.result.found?`Registry: patient found · pediatrician <b>${esc(e.result.pediatrician||'—')}</b>`:'Registry: <b>no matching patient</b>';
   else if(t==='book') r=`MIS confirms booking <b>${esc(e.result.booking_id)}</b> · ${esc(e.result.date)} ${esc(e.result.time)}`;
   else r=`MIS cancels <b>${esc(e.result.booking_id)}</b>`;
   cap(r); await sleep(STEP);
@@ -358,11 +363,11 @@ $('insp').addEventListener('toggle',async()=>{
     $('inspbody').innerHTML=h;}catch(e){$('inspbody').textContent='Could not load: '+e}
 });
 function renderSrc(ds){
-  if(!ds)return; const src=ds.source, items=[['kb','Clinic info, prices, rules (Docs)'],['doctors','Doctors (Sheet)'],['slots','Schedule & slots (Sheet)'],['bookings','Existing bookings (Sheet)']];
+  if(!ds)return; const src=ds.source, items=[['kb','Clinic info, prices, rules (Docs)'],['doctors','Doctors (Sheet)'],['slots','Schedule & slots (Sheet)'],['bookings','Existing bookings (Sheet)'],['patients','Patient registry (Sheet)']];
   const allDrive=items.every(([k])=>src[k]==='drive');
   let h='<h3>📂 Data source: '+(allDrive?'Google Drive, live':(items.some(([k])=>src[k]==='drive')?'partly Google Drive':'repo copy'))+'</h3>';
   h+='<ul>'+items.map(([k,l])=>`<li>${src[k]==='drive'?'🟢 Drive':'⚪ repo'} · ${l}</li>`).join('')+'</ul>';
-  h+=`<div class="k">${ds.slots} slots (${ds.free_slots} free) · ${ds.doctors} doctors/resources · ${ds.bookings} bookings. Edits in Drive reach the agent within ~60 s. Evals always use the fixed repo copy so results stay reproducible.`;
+  h+=`<div class="k">${ds.slots} slots (${ds.free_slots} free) · ${ds.doctors} doctors/resources · ${ds.bookings} bookings · ${ds.patients} patients. Edits in Drive reach the agent within ~60 s. Evals always use the fixed repo copy so results stay reproducible.`;
   if(ds.folder_url)h+=` <a href="${ds.folder_url}" target="_blank">Open the folder</a>`;
   if(ds.errors&&ds.errors.length)h+='<br>Fallback reason: '+esc(ds.errors.slice(0,3).join(' · '));
   $('dsrc').innerHTML=h+'</div>';

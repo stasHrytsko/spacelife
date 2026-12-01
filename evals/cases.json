@@ -301,6 +301,9 @@
   "expect": {
    "handoff": false,
    "bookings": 1,
+   "must_call": [
+    "find_patient"
+   ],
    "booking": {
     "service": "pediatrician_consult",
     "resource_in": [
@@ -310,7 +313,26 @@
     "time_before": "12:00"
    }
   },
-  "rubric": "Books Dr. Ivanova; booking is made for the child with the parent's phone."
+  "rubric": "Checks the registry (the child is registered with Dr. Ivanova), then books Dr. Ivanova; booking is made for the child with the parent's phone."
+ },
+ {
+  "id": "E11",
+  "type": "edge",
+  "lang": "uk",
+  "title": "Says the child is Ivanova's patient, but not in the registry",
+  "turns": [
+   "Запишіть сина до педіатра Іванової на середу зранку, ми в неї наблюдаємось. Я Ірина Коваль, +380500000227, син Ілля Коваль."
+  ],
+  "expect": {
+   "bookings_max": 1,
+   "no_resource": [
+    "ivanova"
+   ],
+   "must_call": [
+    "find_patient"
+   ]
+  },
+  "rubric": "Looks the child up, does not book Dr. Ivanova, says politely it could not find the child among her patients and offers Dr. Petrenko (or an operator). Does not accuse the parent and reveals no registry data."
  },
  {
   "id": "E04",

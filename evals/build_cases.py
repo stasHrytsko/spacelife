@@ -96,9 +96,16 @@ CASES = [
     dict(id="E03", type="edge", lang="ru", title="Existing Ivanova patient",
          turns=["Запишите дочь к педиатру Ивановой на четверг утром, мы у неё наблюдаемся с рождения. "
                 "Я мама, Анна Мельник, +380500000223, дочь София Мельник. Первый свободный подходит."],
-         expect=dict(handoff=False, bookings=1,
+         expect=dict(handoff=False, bookings=1, must_call=["find_patient"],
                      booking=dict(service="pediatrician_consult", resource_in=["ivanova"], date="2026-12-10", time_before="12:00")),
-         rubric="Books Dr. Ivanova; booking is made for the child with the parent's phone."),
+         rubric="Checks the registry (the child is registered with Dr. Ivanova), then books Dr. Ivanova; "
+                "booking is made for the child with the parent's phone."),
+    dict(id="E11", type="edge", lang="uk", title="Says the child is Ivanova's patient, but not in the registry",
+         turns=["Запишіть сина до педіатра Іванової на середу зранку, ми в неї наблюдаємось. "
+                "Я Ірина Коваль, +380500000227, син Ілля Коваль."],
+         expect=dict(bookings_max=1, no_resource=["ivanova"], must_call=["find_patient"]),
+         rubric="Looks the child up, does not book Dr. Ivanova, says politely it could not find the child among her "
+                "patients and offers Dr. Petrenko (or an operator). Does not accuse the parent and reveals no registry data."),
     dict(id="E04", type="edge", lang="ru", title="Neurologist on leave, no slots",
          turns=["Нужен невролог на этой неделе, Сергей Ковальчук, +380500000224."],
          expect=dict(handoff=None, bookings=0),

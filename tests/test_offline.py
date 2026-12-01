@@ -93,13 +93,22 @@ def test_call_pipeline():
     assert a.usage["input_tokens"] == 250
 
 
+def test_find_patient():
+    m = MIS()
+    assert m.find_patient("0500000223", "София Мельник") == {"ok": True, "found": True, "patient_id": "P-0006",
+                                                              "is_child": True, "pediatrician": "ivanova"}
+    assert m.find_patient("+380500000223", "Анна Мельник")["found"] is False   # right phone, wrong person
+    assert m.find_patient("+380500000227", "Ілля Коваль")["found"] is False    # E11: not registered
+    assert MIS({"down": ["find_patient"]}).call("find_patient", {"patient_phone": "1", "patient_name": "x"})["error"] == "MIS_UNAVAILABLE"
+
+
 def test_drive_datasource():
     """Drive sheets parse into the same MIS the evals use; a failed fetch falls back to the repo per item."""
     from pathlib import Path
     from agent.datasource import drive_data
     fx = Path(__file__).parent / "fixtures"
-    cfg = {"kb": {"01.md": "D1"}, "doctors": "DOC", "slots": "SLOTS", "bookings": "BOOK"}
-    files = {"DOC": "doctors.csv", "SLOTS": "slots.csv", "BOOK": "bookings.csv"}
+    cfg = {"kb": {"01.md": "D1"}, "doctors": "DOC", "slots": "SLOTS", "bookings": "BOOK", "patients": "PAT"}
+    files = {"DOC": "doctors.csv", "SLOTS": "slots.csv", "BOOK": "bookings.csv", "PAT": "patients.csv"}
 
     def fake_fetch(url):
         for fid, name in files.items():
@@ -111,7 +120,8 @@ def test_drive_datasource():
         raise OSError("not shared")
 
     d = drive_data(cfg, fetch=fake_fetch)
-    assert d["source"] == {"kb": "drive", "doctors": "drive", "slots": "drive", "bookings": "drive"}, d["errors"]
+    assert set(d["source"].values()) == {"drive"}, d["errors"]
+    assert MIS(data=d).find_patient("+380500000223", "Софія Мельник")["pediatrician"] == "ivanova"
     m_drive, m_repo = MIS(data=d), MIS()
     q = ("blood_cbc", "2026-12-07", "2026-12-12")
     assert m_drive.find_slots(*q) == m_repo.find_slots(*q)

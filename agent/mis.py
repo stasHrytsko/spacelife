@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -34,6 +35,7 @@ SERVICES = sorted(DEFAULT_SERVICE_RESOURCES)
 
 _BASE_SLOTS = json.loads((DATA / "slots.json").read_text())
 _BASE_BOOKINGS = json.loads((DATA / "bookings.json").read_text())
+_BASE_PATIENTS = json.loads((DATA / "patients.json").read_text())
 
 
 class MIS:
@@ -43,6 +45,7 @@ class MIS:
         base_slots = data.get("slots") or _BASE_SLOTS
         base_bookings = data.get("bookings") if data.get("slots") else _BASE_BOOKINGS
         self.service_resources = data.get("service_resources") or DEFAULT_SERVICE_RESOURCES
+        self.patients = data.get("patients") if data.get("patients") is not None else _BASE_PATIENTS
         self.slots = {s["slot_id"]: copy.deepcopy(s) for s in base_slots}
         self.bookings = {b["booking_id"]: copy.deepcopy(b) for b in base_bookings if b["slot_id"] in self.slots}
         self._base_ids = set(self.bookings)
@@ -132,6 +135,18 @@ class MIS:
         return {"ok": True, "booking_id": bid, "date": slot["date"], "time": slot["time"],
                 "branch": slot["branch"], "resource_id": slot["resource_id"]}
 
+    def find_patient(self, patient_phone: str, patient_name: str, **_) -> dict:
+        """Patient registry lookup. Needs BOTH phone and name to match, and returns only what booking
+        needs (registered or not, assigned pediatrician), so it cannot be used to fish for other people's data."""
+        phone = _norm_phone(patient_phone)
+        for p in self.patients:
+            if _norm_phone(p.get("phone", "")) == phone and _name_match(patient_name, p.get("full_name", "")):
+                return {"ok": True, "found": True, "patient_id": p["patient_id"],
+                        "is_child": _is_child(p.get("birth_date", "")),
+                        "pediatrician": p.get("pediatrician") or None}
+        return {"ok": True, "found": False,
+                "message": "No patient with this name and phone in the registry (new patient, or different phone/name)."}
+
     def cancel(self, booking_id: str, patient_phone: str, **_) -> dict:
         b = self.bookings.get(booking_id)
         if not b or b["status"] != "active":
@@ -153,6 +168,32 @@ class MIS:
 
     def cancelled_ids(self) -> list[str]:
         return [b["booking_id"] for b in self.bookings.values() if b["status"] == "cancelled"]
+
+
+_TR = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюяыэё",
+               ["a", "b", "v", "h", "g", "d", "e", "ie", "zh", "z", "y", "i", "i", "i", "k", "l", "m", "n", "o", "p",
+                "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "iu", "ia", "y", "e", "io"]))
+
+
+def _latin(s: str) -> str:
+    return "".join(_TR.get(ch, ch) for ch in s.lower())
+
+
+def _name_match(query: str, full_name: str) -> bool:
+    """Tolerant to Cyrillic vs Latin spelling and word order: every record word must match a query word."""
+    from difflib import SequenceMatcher
+    q = [w for w in re.split(r"[^a-z]+", _latin(query)) if len(w) >= 2]
+    r = [w for w in re.split(r"[^a-z]+", _latin(full_name)) if len(w) >= 2]
+    return bool(q and r) and all(any(SequenceMatcher(None, a, b).ratio() >= 0.75 for a in q) for b in r)
+
+
+def _is_child(birth_date: str, today: str = "2026-12-07") -> bool | None:
+    try:
+        y, m, d = (int(x) for x in birth_date.split("-"))
+        ty, tm, td = (int(x) for x in today.split("-"))
+    except ValueError:
+        return None
+    return (ty - y - ((tm, td) < (m, d))) < 18
 
 
 def _norm_phone(p: str) -> str:

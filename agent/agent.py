@@ -68,7 +68,7 @@ class BookingAgent:
             self.handoffs.append(args)
             return {"ok": True, "ticket_id": f"H-{len(self.handoffs):03d}",
                     "message": "Operator notified; they will continue this conversation."}
-        if name in ("find_slots", "book", "cancel"):
+        if name in ("find_slots", "find_patient", "book", "cancel"):
             return self.mis.call(name, args)
         return {"ok": False, "error": "UNKNOWN_TOOL"}
 

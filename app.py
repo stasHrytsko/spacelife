@@ -29,7 +29,7 @@ app = Flask(__name__)
 MODELS = ["claude-haiku-5-5", "claude-opus-5-5"]
 SCENARIOS = {
     "normal": {},
-    "mis_down": {"down": ["find_slots", "book", "cancel"]},
+    "mis_down": {"down": ["find_slots", "find_patient", "book", "cancel"]},
     "slot_taken": {"slot_taken_once": True},
     "book_fails": {"down": ["book"]},
 }
@@ -63,7 +63,7 @@ def inspect():
         system_prompt=load_system_prompt("v1", d["kb"]),
         data_source={"source": d["source"], "folder_url": d["folder_url"], "errors": d["errors"],
                      "slots": len(d["slots"]), "free_slots": sum(s["free"] for s in d["slots"]),
-                     "bookings": len(d["bookings"]), "doctors": len({r for v in d["service_resources"].values() for r in v})},
+                     "bookings": len(d["bookings"]), "patients": len(d["patients"]), "doctors": len({r for v in d["service_resources"].values() for r in v})},
         tools=[{"name": t["name"], "description": t["description"],
                 "params": list(t["input_schema"]["properties"])} for t in TOOLS],
         kb=d["kb"],

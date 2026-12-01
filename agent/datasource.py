@@ -9,6 +9,7 @@ the files are shared as "Anyone with the link: Viewer" and fetched via their pub
     doctors  -> which doctor provides which service (MIS routing)
     slots    -> the MIS schedule (status free/booked)
     bookings -> existing bookings (cancel / reschedule / duplicate checks)
+    patients -> patient registry (find_patient: e.g. is this child Dr. Ivanova's patient?)
 
 Anything that fails to load or parse falls back to the repo copy, per item, and the status says so.
 Evals always use the repo (DATA_SOURCE=repo) so expected results stay deterministic.
@@ -44,8 +45,9 @@ def repo_data() -> dict:
         "kb": _repo_kb(),
         "slots": json.loads((ROOT / "data" / "slots.json").read_text()),
         "bookings": json.loads((ROOT / "data" / "bookings.json").read_text()),
+        "patients": json.loads((ROOT / "data" / "patients.json").read_text()),
         "service_resources": DEFAULT_SERVICE_RESOURCES,
-        "source": {k: "repo" for k in ("kb", "doctors", "slots", "bookings")},
+        "source": {k: "repo" for k in ("kb", "doctors", "slots", "bookings", "patients")},
         "folder_url": None,
         "errors": [],
     }
@@ -123,6 +125,16 @@ def parse_bookings(text: str, slot_ids: set[str]) -> list[dict]:
     return out
 
 
+def parse_patients(text: str) -> list[dict]:
+    out = [{"patient_id": r.get("patient_id", ""), "full_name": r.get("full_name", ""),
+            "birth_date": _norm_date(r["birth_date"]) if r.get("birth_date") else "",
+            "phone": r.get("phone", ""), "pediatrician": r.get("pediatrician", "").lower(), "notes": r.get("notes", "")}
+           for r in _rows(text) if r.get("full_name") and r.get("phone")]
+    if not out:
+        raise ValueError("no patients")
+    return out
+
+
 # ---------- fetching ----------
 
 def _fetch(url: str) -> str:
@@ -172,6 +184,12 @@ def drive_data(cfg: dict, fetch=_fetch) -> dict:
         data["source"]["bookings"] = "drive"
     except Exception as e:  # noqa: BLE001
         errors.append(f"bookings: {e}")
+    if cfg.get("patients"):
+        try:
+            data["patients"] = parse_patients(fetch(_sheet_url(cfg["patients"])))
+            data["source"]["patients"] = "drive"
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"patients: {e}")
     if data["source"]["bookings"] == "repo":  # repo bookings must point at slots that exist
         ids = {s["slot_id"] for s in data["slots"]}
         data["bookings"] = [b for b in data["bookings"] if b["slot_id"] in ids]

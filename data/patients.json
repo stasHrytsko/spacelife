@@ -1,0 +1,11 @@
+[
+ {"patient_id": "P-0001", "full_name": "Olena Koval", "birth_date": "1986-04-12", "phone": "+380500000101", "pediatrician": "", "notes": "adult"},
+ {"patient_id": "P-0002", "full_name": "Andrii Tkachenko", "birth_date": "1979-09-30", "phone": "+380500000102", "pediatrician": "", "notes": "adult"},
+ {"patient_id": "P-0003", "full_name": "Petro Sydorenko", "birth_date": "1962-01-05", "phone": "+380500000103", "pediatrician": "", "notes": "adult"},
+ {"patient_id": "P-0004", "full_name": "Mariia Savchuk", "birth_date": "1991-07-18", "phone": "+380500000104", "pediatrician": "", "notes": "adult"},
+ {"patient_id": "P-0005", "full_name": "Ivan Savchuk", "birth_date": "2021-03-02", "phone": "+380500000104", "pediatrician": "petrenko", "notes": "child; parent phone"},
+ {"patient_id": "P-0006", "full_name": "Sofiia Melnyk", "birth_date": "2020-05-14", "phone": "+380500000223", "pediatrician": "ivanova", "notes": "child; seen by Dr. Ivanova since birth"},
+ {"patient_id": "P-0007", "full_name": "Taras Hnatenko", "birth_date": "2019-11-21", "phone": "+380500000301", "pediatrician": "ivanova", "notes": "child; parent phone"},
+ {"patient_id": "P-0008", "full_name": "Daryna Oliinyk", "birth_date": "2022-08-09", "phone": "+380500000302", "pediatrician": "ivanova", "notes": "child; parent phone"},
+ {"patient_id": "P-0009", "full_name": "Mark Lysenko", "birth_date": "2018-02-27", "phone": "+380500000303", "pediatrician": "petrenko", "notes": "child; parent phone"}
+]

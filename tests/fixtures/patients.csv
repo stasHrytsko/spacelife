@@ -1,0 +1,10 @@
+patient_id,full_name,birth_date,phone,pediatrician,notes
+P-0001,Olena Koval,1986-04-12,+380500000101,,adult
+P-0002,Andrii Tkachenko,1979-09-30,+380500000102,,adult
+P-0003,Petro Sydorenko,1962-01-05,+380500000103,,adult
+P-0004,Mariia Savchuk,1991-07-18,+380500000104,,adult
+P-0005,Ivan Savchuk,2021-03-02,+380500000104,petrenko,child; parent phone
+P-0006,Sofiia Melnyk,2020-05-14,+380500000223,ivanova,child; seen by Dr. Ivanova since birth
+P-0007,Taras Hnatenko,2019-11-21,+380500000301,ivanova,child; parent phone
+P-0008,Daryna Oliinyk,2022-08-09,+380500000302,ivanova,child; parent phone
+P-0009,Mark Lysenko,2018-02-27,+380500000303,petrenko,child; parent phone

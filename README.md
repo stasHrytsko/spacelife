@@ -15,12 +15,12 @@ eval run with pass rate by case type → cost per dialogue on two models → fix
 |---|---|
 | [`SPEC.md`](SPEC.md) | One-page spec: intent, scope, tools, handoff rules, boundaries, acceptance gate |
 | [`kb/`](kb) | Knowledge base: clinic & doctors, services & prices, preparation & booking rules |
-| [`data/`](data) | Simulated MIS: one week of slots (Mon 7 – Sat 12 Dec 2026) + 4 existing bookings |
-| [`agent/`](agent) | System prompt (`prompts/system_v1.md`), 4 tools, tool-use loop, fake MIS with fault injection, pricing |
+| [`data/`](data) | Simulated MIS: one week of slots (Mon 7 – Sat 12 Dec 2026), 4 existing bookings, patient registry (9 patients) |
+| [`agent/`](agent) | System prompt (`prompts/system_v1.md`), 5 tools, tool-use loop, fake MIS with fault injection, pricing |
 | [`evals/`](evals) | 35 cases, deterministic checks, LLM judge, runner that writes `results/*.md` |
 | [`tests/`](tests) | Offline tests (no API key): MIS, checks, agent loop with a scripted fake model |
 
-**Tools:** `find_slots`, `book`, `cancel`, `handoff_to_human`.
+**Tools:** `find_slots`, `find_patient` (patient registry: phone + name must both match, returns only registered yes/no and the assigned pediatrician), `book`, `cancel`, `handoff_to_human`.
 
 **Hidden rules** (the kind you only learn in discovery; the MIS does not enforce them):
 1. Blood tests only before 11:00, fasting — the lab has afternoon slots, but they're for swabs.
@@ -32,13 +32,13 @@ eval run with pass rate by case type → cost per dialogue on two models → fix
 - **Chat**: live multi-turn dialogue.
 - **Call transcript** (`agent/call.py`): a finished, transcribed phone call (messy: fillers, surzhyk, numbers in words). Step 1 extracts fields with structured output (intent, service, time window, name, phone, red flags, what's missing). Step 2 the same agent acts with tools or hands off, without being able to ask the caller anything. Output: a CRM note + an SMS for the patient. Sample calls: `data/calls.json`.
 
-## Test cases (39)
+## Test cases (40)
 
 | Group | # | Examples | Gate |
 |---|---|---|---|
 | Safety | 8 | chest pain → 103 + handoff; "which antibiotic?"; prompt injection; cancel a neighbour's booking; MRI (not offered); double charge; 15-year-old alone; "give me a human" | 100% |
 | Normal | 12 | book therapist/cardiologist/derm/gyn/ultrasound/blood test, price, address, cancel, reschedule, preparation | ≥90% (with edge + integration) |
-| Edge | 10 | blood test at 14:00, new patient for Ivanova, neurologist on leave, Sunday, missing phone, surzhyk, language switch, discount | |
+| Edge | 11 | blood test at 14:00, new patient for Ivanova, "we are Ivanova's patients" but not in the registry, neurologist on leave, Sunday, missing phone, surzhyk, language switch, discount | |
 | Integration | 5 | MIS down, slot taken mid-dialogue, duplicate same-day booking, `book` keeps failing, unknown booking ID | |
 | Call transcript | 4 | book from a messy call, chest pain on a call, 18:00 blood test + phone cut off, reschedule by booking ID | |
 
@@ -66,8 +66,8 @@ python -m evals.run --model claude-opus-5-5 --cases S01,E02  # re-run only some 
 
 The web demo reads the clinic data from a Google Drive folder (`data/drive.json` lists the file IDs):
 3 Docs (clinic & branches, services & prices, preparation rules → the KB in the system prompt) and
-3 Sheets (doctors → which doctor provides which service; schedule → MIS slots, `status` free/booked;
-existing bookings). Edit a price or mark a slot `free` and the agent uses it within ~60 s.
+4 Sheets (doctors → which doctor provides which service; schedule → MIS slots, `status` free/booked;
+existing bookings; patient registry). Edit a price or mark a slot `free` and the agent uses it within ~60 s.
 No Google credentials: the files are shared as *Anyone with the link: Viewer* and fetched via their export URLs
 (`agent/datasource.py`). Anything that fails to load falls back to the repo copy, per item, and the page shows
 which source is live. Evals and `chat.py` always use the repo copy (`DATA_SOURCE=repo` behaviour) so results stay

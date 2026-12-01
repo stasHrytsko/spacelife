@@ -1,4 +1,4 @@
-"""Tool schemas exposed to the model. Four tools: find_slots, book, cancel, handoff_to_human."""
+"""Tool schemas exposed to the model. Five tools: find_slots, find_patient, book, cancel, handoff_to_human."""
 from .mis import SERVICES
 
 BRANCHES = ["center", "left_bank"]
@@ -29,6 +29,24 @@ TOOLS = [
                 "time_to": {"type": "string", "description": "optional, HH:MM, inclusive"},
             },
             "required": ["service", "date_from", "date_to"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "find_patient",
+        "description": (
+            "Look up a patient in the clinic registry by phone AND full name (for a child: the child's name and "
+            "the parent's phone). Returns only found yes/no, patient_id, is_child and the assigned pediatrician. "
+            "Use it before booking Dr. Ivanova, who accepts only her registered patients."
+        ),
+        "strict": True,
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "patient_phone": {"type": "string"},
+                "patient_name": {"type": "string", "description": "Full name, any spelling (Latin or Cyrillic)"},
+            },
+            "required": ["patient_phone", "patient_name"],
             "additionalProperties": False,
         },
     },

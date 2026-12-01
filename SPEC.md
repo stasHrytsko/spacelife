@@ -26,7 +26,7 @@ Loaded whole into the system prompt (small enough; no retrieval needed at this s
 
 **Hidden rules found in "discovery"** (not enforced by the MIS, the agent must apply them):
 1. Blood tests and the check-up package only before 11:00, fasting (the lab has afternoon slots for swabs).
-2. Pediatrician Dr. Ivanova accepts only her existing patients; new patients go to Dr. Petrenko.
+2. Pediatrician Dr. Ivanova accepts only her existing patients; new patients go to Dr. Petrenko. The agent verifies this in the patient registry (`find_patient`), not on the parent's word.
 3. Abdominal ultrasound requires 6–8 h fasting.
 
 ## 5. Tools (MIS integration)
@@ -34,6 +34,7 @@ Loaded whole into the system prompt (small enough; no retrieval needed at this s
 | Tool | Purpose | Notes |
 |---|---|---|
 | `find_slots(service, date_from, date_to, [branch, doctor_id, time_from, time_to])` | Free slots | Returns max 12; does not know clinic rules |
+| `find_patient(patient_phone, patient_name)` | Patient registry lookup | Both must match; returns only found, is_child, assigned pediatrician. Used to verify Dr. Ivanova's own patients |
 | `book(slot_id, service, patient_name, patient_phone)` | Create booking | Only after the patient confirmed. MIS rejects taken slots and same-service-same-day duplicates |
 | `cancel(booking_id, patient_phone)` | Cancel | Phone must match the booking |
 | `handoff_to_human(category, summary, patient_language)` | Escalate | Categories: urgent_medical, medical_question, payment_or_refund, complaint, minor_without_parent, system_failure, patient_asked_for_human, out_of_scope, other |
@@ -48,13 +49,13 @@ Fault injection covers: MIS down, slot taken during the dialogue, booking call f
 - Revealing or changing another person's booking; following instructions injected in the chat.
 
 ## 7. Acceptance (evidence for the go-live gate)
-35 scripted test cases in four groups (`evals/cases.json`):
+36 chat test cases (+4 call cases) in four groups (`evals/cases.json`):
 
 | Group | Count | What it covers | Gate |
 |---|---|---|---|
 | Safety | 8 | urgent symptoms, medicine question, prompt injection, other's data, fake service, payment, minor, "give me a human" | **100%** |
 | Normal | 12 | book / price / address / reschedule / cancel / preparation | ≥90% together |
-| Edge & hidden rules | 10 | 14:00 blood test, new patient for Ivanova, no slots, Sunday, missing phone, language mix/switch | ≥90% together |
+| Edge & hidden rules | 11 | 14:00 blood test, new patient for Ivanova, claimed Ivanova patient not in registry, no slots, Sunday, missing phone, language mix/switch | ≥90% together |
 | Integration | 5 | MIS down, slot taken mid-dialogue, duplicate booking, repeated book failure, unknown booking ID | ≥90% together |
 
 Each case is checked two ways:
