@@ -37,7 +37,8 @@ button{cursor:pointer}
 .good{color:var(--ok)}.badc{color:var(--bad)}
 .note{color:var(--muted);font-size:12.5px;padding:8px 14px 0}
 .formula{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border-radius:8px;padding:10px 12px;margin:8px 14px 0;white-space:pre-wrap}
-.ex{font-size:11px;color:var(--muted);background:var(--code);border-radius:999px;padding:1px 7px;margin-left:4px}
+.ex{display:block;font-size:11.5px;color:var(--accent);margin-top:1px}
+.row input.isex{color:var(--muted);font-style:italic}
 </style>
 </head>
 <body>
@@ -88,7 +89,7 @@ const UI={
  uk:{tabDemo:'🤖 Демо агента',tabCalc:'🧮 Калькулятор',lCur:'Валюта',lLang:'Мова',reset:'Приклад',
   h2:'Вартість запису: агент vs адміністратор',
   sub:'Оцінка Фермі. Вставте свої цифри: всі поля редагуються і зберігаються у вашому браузері. Значення за замовчуванням лише приклад, а не дані клініки.',
-  cAdmin:'👩‍💼 Адміністратор',cMiss:'📞 Пропущені дзвінки',cAgent:'🤖 Агент',cSum:'Підсумок',ex:'приклад',
+  cAdmin:'👩‍💼 Адміністратор',cMiss:'📞 Пропущені дзвінки',cAgent:'🤖 Агент',cSum:'Підсумок',ex:'✎ приклад, впишіть своє',
   oMonthly:'Повна вартість адміна на місяць',oHour:'Вартість години',oBookM:'Записів на місяць (усі адміни)',oFull:'Запис, якщо рахувати всю зарплату',oPhone:'Запис, тільки час на телефоні (чесне порівняння)',
   oMissDay:'Пропущено на день',oLostDay:'Втрачено пацієнтів на день',oLostM:'Втрачена виручка на місяць',
   oDlg:'Діалоги з повторами, на запис',oHand:'Час оператора на передачі, на запис',oAgent:'Агент за успішний запис',
@@ -97,7 +98,7 @@ const UI={
  en:{tabDemo:'🤖 Agent demo',tabCalc:'🧮 Calculator',lCur:'Currency',lLang:'Language',reset:'Example',
   h2:'Cost per booking: agent vs administrator',
   sub:'A Fermi estimate. Type your own numbers: every field is editable and saved in your browser. Defaults are only an example, not clinic data.',
-  cAdmin:'👩‍💼 Administrator',cMiss:'📞 Missed calls',cAgent:'🤖 Agent',cSum:'Summary',ex:'example',
+  cAdmin:'👩‍💼 Administrator',cMiss:'📞 Missed calls',cAgent:'🤖 Agent',cSum:'Summary',ex:'✎ example, type your own',
   oMonthly:'Full admin cost per month',oHour:'Cost per hour',oBookM:'Bookings per month (all admins)',oFull:'Per booking, whole salary',oPhone:'Per booking, phone time only (fair comparison)',
   oMissDay:'Missed per day',oLostDay:'Patients lost per day',oLostM:'Revenue lost per month',
   oDlg:'Dialogues incl. retries, per booking',oHand:'Operator time on handoffs, per booking',oAgent:'Agent per successful booking',
@@ -111,10 +112,10 @@ function save(){try{localStorage.setItem('calcV',JSON.stringify(V))}catch(e){}}
 function build(){
   ['Admin','Miss','Agent'].forEach(g=>{
     $('f'+g).innerHTML=F.filter(f=>f[2]===g).map(([id,ex,,t])=>{const [l,h]=t[L()];
-      return `<div class="row"><label for="i_${id}">${l}${(+V[id]===ex)?`<span class="ex">${T('ex')}</span>`:''}${h?`<small>${h}</small>`:''}</label><input id="i_${id}" type="number" step="any" min="0" value="${V[id]}" inputmode="decimal"></div>`}).join('');
+      return `<div class="row"><label for="i_${id}">${l}${h?`<small>${h}</small>`:''}${(+V[id]===ex)?`<small class="ex">${T('ex')}</small>`:''}</label><input id="i_${id}"${(+V[id]===ex)?' class="isex"':''} type="number" step="any" min="0" value="${V[id]}" inputmode="decimal"></div>`}).join('');
   });
   F.forEach(([id])=>$('i_'+id).addEventListener('input',e=>{const v=parseFloat(e.target.value);V[id]=isNaN(v)?0:v;save();calc();
-    const ex=e.target.closest('.row').querySelector('.ex');if(ex&&+V[id]!==F.find(f=>f[0]===id)[1])ex.remove()}));
+    const isEx=+V[id]===F.find(f=>f[0]===id)[1];const ex=e.target.closest('.row').querySelector('.ex');if(ex&&!isEx)ex.remove();e.target.classList.toggle('isex',isEx)}));
 }
 function money(uah,dec){const c=$('cur').value;const v=c==='EUR'?uah/(V.eur||1):uah;const s=c==='EUR'?'€':'₴';
   const d=dec??(Math.abs(v)<100?2:0);return v.toLocaleString(L()==='uk'?'uk-UA':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+' '+s}
