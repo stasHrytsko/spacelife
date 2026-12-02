@@ -119,10 +119,9 @@ def index():
 
 
 def _mis_live() -> bool:
-    try:
-        return bool(get_data().get("live"))
-    except Exception:  # noqa: BLE001
-        return False
+    """Fast answer for page load: is the live Sheets MIS configured? Chat replies report the real state."""
+    from agent import sheets_mis
+    return os.getenv("DATA_SOURCE", "drive") != "repo" and sheets_mis.configured()
 
 
 @app.get("/api/config")
