@@ -102,6 +102,31 @@ def test_find_patient():
     assert MIS({"down": ["find_patient"]}).call("find_patient", {"patient_phone": "1", "patient_name": "x"})["error"] == "MIS_UNAVAILABLE"
 
 
+def test_find_bookings():
+    m = MIS()
+    r = m.find_bookings("0500000101", "Олена Коваль")
+    assert r["found"] == 1 and r["bookings"][0] == {"booking_id": "B-1001", "service": "therapist_consult",
+                                                     "date": "2026-12-08", "time": "09:00", "branch": "center",
+                                                     "resource_id": "kovalenko"}
+    assert m.find_bookings("+380500000101", "Andrii Tkachenko")["found"] == 0   # right phone, someone else's name
+    assert m.find_bookings("+380500000999", "Olena Koval")["found"] == 0        # right name, wrong phone
+    m.cancel("B-1001", "+380500000101")
+    assert m.find_bookings("+380500000101", "Olena Koval")["found"] == 0        # cancelled ones are not shown
+    b = m.book("bondar-1211-0900", "therapist_consult", "Олена Шевченко", "380500000201")
+    assert [x["booking_id"] for x in m.find_bookings("+380500000201", "Olena Shevchenko")["bookings"]] == [b["booking_id"]]
+    assert MIS({"down": ["find_bookings"]}).call("find_bookings", {"patient_phone": "1", "patient_name": "x"})["error"] == "MIS_UNAVAILABLE"
+
+
+def test_sheets_replay_sees_own_bookings():
+    """A booking made earlier in this chat is visible to find_bookings even if the sheet snapshot predates it."""
+    from agent.sheets_mis import SheetsMIS
+    log = [{"tool": "book", "args": {"slot_id": "bondar-1211-0900", "service": "therapist_consult",
+                                      "patient_name": "Олена Шевченко", "patient_phone": "+380500000201"},
+            "result": {"ok": True, "booking_id": "B-2050", "date": "2026-12-11", "time": "09:00"}}]
+    m = SheetsMIS.replay(None, log, call=lambda *a, **k: {"ok": True})
+    assert m.find_bookings("0500000201", "Olena Shevchenko")["bookings"][0]["booking_id"] == "B-2050"
+
+
 def test_drive_datasource():
     """Drive sheets parse into the same MIS the evals use; a failed fetch falls back to the repo per item."""
     from pathlib import Path

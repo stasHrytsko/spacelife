@@ -148,6 +148,24 @@ class MIS:
         return {"ok": True, "found": False,
                 "message": "No patient with this name and phone in the registry (new patient, or different phone/name)."}
 
+    def find_bookings(self, patient_phone: str, patient_name: str, **_) -> dict:
+        """The patient's own active bookings from today on. Like find_patient, needs BOTH phone and name to
+        match the booking, so knowing someone's phone (or name) alone reveals nothing."""
+        phone = _norm_phone(patient_phone)
+        out = []
+        for b in self.bookings.values():
+            s = self.slots.get(b["slot_id"])
+            if (b["status"] == "active" and s and s["date"] >= self.today
+                    and _norm_phone(b.get("patient_phone", "")) == phone
+                    and _name_match(patient_name, b.get("patient_name", ""))):
+                out.append({"booking_id": b["booking_id"], "service": b["service"], "date": s["date"],
+                            "time": s["time"], "branch": s["branch"], "resource_id": s["resource_id"]})
+        out.sort(key=lambda x: (x["date"], x["time"]))
+        if not out:
+            return {"ok": True, "found": 0, "bookings": [],
+                    "message": "No upcoming bookings for this name and phone (none, or booked with a different phone/name)."}
+        return {"ok": True, "found": len(out), "bookings": out}
+
     def cancel(self, booking_id: str, patient_phone: str, **_) -> dict:
         b = self.bookings.get(booking_id)
         if not b or b["status"] != "active":

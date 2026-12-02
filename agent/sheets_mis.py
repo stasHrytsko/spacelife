@@ -1,6 +1,6 @@
 """Live MIS on Google Sheets, through the Apps Script bridge in gas/Code.gs.
 
-Reads (find_slots, find_patient) use a snapshot of the sheets fetched at the start of the request.
+Reads (find_slots, find_patient, find_bookings) use a snapshot of the sheets fetched at the start of the request.
 Writes (book, cancel) go to the script, which re-checks everything under a lock: if another visitor took the
 slot a moment ago, book() returns SLOT_TAKEN, exactly like a real booking system would.
 
@@ -91,6 +91,9 @@ class SheetsMIS(MIS):
                 continue
             if e["tool"] == "book" and e["args"].get("slot_id") in m.slots:
                 m.slots[e["args"]["slot_id"]]["free"] = False
+                m.bookings.setdefault(r["booking_id"], {k: e["args"].get(k) for k in
+                                      ("slot_id", "service", "patient_name", "patient_phone")}
+                                      | {"booking_id": r["booking_id"], "status": "active"})
             if e["tool"] == "cancel":
                 b = m.bookings.get(e["args"].get("booking_id"))
                 if b:
@@ -108,6 +111,10 @@ class SheetsMIS(MIS):
         if r.get("ok") or r.get("error") == "SLOT_TAKEN":
             if slot_id in self.slots:
                 self.slots[slot_id]["free"] = False
+        if r.get("ok") and slot_id in self.slots:
+            self.bookings[r["booking_id"]] = {"booking_id": r["booking_id"], "slot_id": slot_id, "service": service,
+                                              "patient_name": patient_name, "patient_phone": patient_phone,
+                                              "status": "active"}
         return r
 
     def cancel(self, booking_id: str, patient_phone: str, **_) -> dict:

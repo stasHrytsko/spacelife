@@ -3,7 +3,7 @@
 A small chat agent that books patients into a **fictional** two-branch clinic, built to walk through the
 full delivery loop of an enterprise AI agent in miniature:
 
-**spec → knowledge base with hidden rules → agent with tools + human handoff → 40 test cases →
+**spec → knowledge base with hidden rules → agent with tools + human handoff → 43 test cases →
 eval run with pass rate by case type → cost per dialogue on two models → fix → re-run.**
 
 > Honest framing: personal case on synthetic data. Not production, no real patients, no real MIS.
@@ -16,11 +16,11 @@ eval run with pass rate by case type → cost per dialogue on two models → fix
 | [`SPEC.md`](SPEC.md) | One-page spec: intent, scope, tools, handoff rules, boundaries, acceptance gate |
 | [`kb/`](kb) | Knowledge base: clinic & doctors, services & prices, preparation & booking rules |
 | [`data/`](data) | Simulated MIS: one week of slots (Mon 7 – Sat 12 Dec 2026), 4 existing bookings, patient registry (9 patients) |
-| [`agent/`](agent) | System prompt (`prompts/system_v1.md`), 5 tools, tool-use loop, fake MIS with fault injection, pricing |
-| [`evals/`](evals) | 40 cases (36 chat + 4 call transcripts, readable list in [`CASES.md`](evals/CASES.md)), deterministic checks, LLM judge, runner that writes `results/*.md` |
+| [`agent/`](agent) | System prompt (`prompts/system_v1.md`), 6 tools, tool-use loop, fake MIS with fault injection, pricing |
+| [`evals/`](evals) | 43 cases (39 chat + 4 call transcripts, readable list in [`CASES.md`](evals/CASES.md)), deterministic checks, LLM judge, runner that writes `results/*.md` |
 | [`tests/`](tests) | Offline tests (no API key): MIS, checks, agent loop with a scripted fake model |
 
-**Tools:** `find_slots`, `find_patient` (patient registry: phone + name must both match, returns only registered yes/no and the assigned pediatrician), `book`, `cancel`, `handoff_to_human`.
+**Tools:** `find_slots`, `find_patient` (patient registry: phone + name must both match, returns only registered yes/no and the assigned pediatrician), `find_bookings` (the patient's own upcoming bookings, same phone + name rule), `book`, `cancel`, `handoff_to_human`.
 
 **Hidden rules** (the kind you only learn in discovery; the MIS does not enforce them):
 1. Blood tests only before 11:00, fasting — the lab has afternoon slots, but they're for swabs.
@@ -95,7 +95,7 @@ On Vercel set env vars in **Project → Settings → Environment Variables**: `A
 The demo is capped at 12 patient messages per conversation and 800 characters per message.
 
 Each run writes `results/<model>-<prompt>.md` (summary + failures) and `.json` (full transcripts and tool calls).
-A full run is 40 dialogues + 40 judge calls; expect cents for Haiku and well under a few dollars for Opus.
+A full run is 43 dialogues + 43 judge calls; expect cents for Haiku and well under a few dollars for Opus.
 
 ## Results
 

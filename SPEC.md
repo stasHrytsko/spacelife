@@ -35,6 +35,7 @@ Loaded whole into the system prompt (small enough; no retrieval needed at this s
 |---|---|---|
 | `find_slots(service, date_from, date_to, [branch, doctor_id, time_from, time_to])` | Free slots | Returns max 12; does not know clinic rules |
 | `find_patient(patient_phone, patient_name)` | Patient registry lookup | Both must match; returns only found, is_child, assigned pediatrician. Used to verify Dr. Ivanova's own patients |
+| `find_bookings(patient_phone, patient_name)` | Patient's own upcoming bookings | Both must match the booking; returns booking ID, service, date, time, branch, doctor. For "when am I booked" and cancel/reschedule without a booking ID |
 | `book(slot_id, service, patient_name, patient_phone)` | Create booking | Only after the patient confirmed. MIS rejects taken slots and same-service-same-day duplicates |
 | `cancel(booking_id, patient_phone)` | Cancel | Phone must match the booking |
 | `handoff_to_human(category, summary, patient_language)` | Escalate | Categories: urgent_medical, medical_question, payment_or_refund, complaint, minor_without_parent, system_failure, patient_asked_for_human, out_of_scope, other |

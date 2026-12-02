@@ -32,7 +32,7 @@ app = Flask(__name__)
 MODELS = ["claude-haiku-5-5", "claude-opus-5-5"]
 SCENARIOS = {
     "normal": {},
-    "mis_down": {"down": ["find_slots", "find_patient", "book", "cancel"]},
+    "mis_down": {"down": ["find_slots", "find_patient", "find_bookings", "book", "cancel"]},
     "slot_taken": {"slot_taken_once": True},
     "book_fails": {"down": ["book"]},
 }
