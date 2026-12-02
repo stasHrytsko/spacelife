@@ -31,6 +31,7 @@ button{cursor:pointer}
 .res code{grid-column:1/-1;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:pre-wrap}
 .res.key b{color:var(--accent)}
 .warn{color:var(--bad)}
+.real{margin:4px 14px 6px;padding:10px 12px;border-radius:8px;background:var(--code);font-size:13.5px}.real button{margin-top:6px}
 .note{color:var(--muted);font-size:12.5px;padding:10px 14px 0}
 </style>
 </head>
@@ -46,6 +47,7 @@ button{cursor:pointer}
   <section class="card"><h3 data-i="cIn"></h3><div id="fields"></div></section>
   <section class="card"><h3 data-i="cOut"></h3><div id="out"></div><div class="note" data-i="note"></div></section>
   <section class="card"><h3 data-i="cLost"></h3><div id="fields2"></div><div id="out2"></div><div class="note" data-i="note2"></div></section>
+  <section class="card"><h3 data-i="cAgent"></h3><div id="real" class="real"></div><div id="fields3"></div><div id="out3"></div><div class="note" data-i="note3"></div></section>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -63,35 +65,42 @@ const F2=[
  ['lostPct',10,{uk:['Скільки дзвінків втрачається назавжди, %','Ніхто не взяв слухавку, і людина не передзвонила'],en:['Calls lost for good, %','Nobody picked up and the caller never called back']}],
  ['price',900,{uk:['Середня ціна одного візиту, ₴',''],en:['Average price of one visit, ₴','']}],
 ];
+const F3=[
+ ['dlgUsd',0.01,{uk:['Вартість одного діалогу агента, $','Приклад. Реальне середнє з демо показано вище'],en:['Cost of one agent dialogue, $','Example. The real average from the demo is shown above']}],
+ ['rate',41.5,{uk:['Курс долара, ₴ за $','Приклад, введіть актуальний курс'],en:['USD rate, ₴ per $','Example, enter the current rate']}],
+ ['succ',80,{uk:['Скільки діалогів закінчуються записом, %','Приклад, поки немає результатів eval'],en:['Dialogues that end in a booking, %','Example until eval results exist']}],
+ ['hoPct',20,{uk:['Скільки діалогів агент передає адміністратору, %','Приклад, поки немає результатів eval'],en:['Dialogues the agent hands to an administrator, %','Example until eval results exist']}],
+ ['hoMin',5,{uk:['Хвилин адміністратора на одну передачу',''],en:['Administrator minutes per handoff','']}],
+];
 const UI={
  uk:{tabDemo:'Демо',tabCalc:'Калькулятор',lLang:'Мова',reset:'Скинути до прикладу',
   h2:'Скільки коштує один запис через адміністратора',sub:'Базовий приклад: 1 клініка (5 лікарів × 12 прийомів), 1 адміністратор. Усі цифри можна змінити.',
   cIn:'Вхідні дані',cOut:'Результат',
   rHour:'Година адміністратора',rBday:'Нових записів на день',rPhone:'Часу на телефоні за день',
   rLoad:'Завантаження адміністраторів телефоном',rBook:'Записів на місяць',rFull:'Один запис, уся зарплата',rPh:'Один запис, лише час на телефоні',
-  over:'. Більше 100%: адміністраторів не вистачає',cLost:'Пропущені дзвінки',rLostD:'Втрачених пацієнтів на день',rRevD:'Втрачена виручка на день',rRevM:'Втрачена виручка на місяць',note2:'Частка дзвінків, що закінчуються записом, і робочі дні беруться з блоку вище. Пропущений дзвінок про перенос чи ціну не рахується як втрачений пацієнт, тому множимо на частку записів.',h:'год',min:'хв',
+  over:'. Більше 100%: адміністраторів не вистачає',cLost:'Пропущені дзвінки',cAgent:'Агент',rDlgUah:'Діалог агента у гривнях',rHo:'Час адміністратора на передачі, на один діалог',rAgent:'Один запис через агента',rAdm:'Один запис через адміністратора, лише телефон',rRatio:'Агент дешевший у',x:' раза',fromRes:'з першого блоку',realN:(n,c)=>`Середня вартість з ${n} реальних діалогів на Haiku в цьому браузері: $${c}`,realUse:'Використати це значення',real0:'Реальних діалогів ще немає. Вони з\'являться, коли агент запрацює (потрібен ключ API у Vercel) і ви проведете кілька діалогів на вкладці Демо. Поки рахуємо на прикладі.',note3:'Година адміністратора береться з першого блоку. Вартість запису через агента = (діалог + час адміністратора на передачі) ÷ частку успішних діалогів.',rLostD:'Втрачених пацієнтів на день',rRevD:'Втрачена виручка на день',rRevM:'Втрачена виручка на місяць',note2:'Частка дзвінків, що закінчуються записом, і робочі дні беруться з блоку вище. Пропущений дзвінок про перенос чи ціну не рахується як втрачений пацієнт, тому множимо на частку записів.',h:'год',min:'хв',
   note:'Без податків, пропущених дзвінків і агента: це лише базова вартість роботи адміністратора.'},
  en:{tabDemo:'Demo',tabCalc:'Calculator',lLang:'Language',reset:'Reset to example',
   h2:'What one booking through an administrator costs',sub:'Base example: 1 clinic (5 doctors × 12 appointments), 1 administrator. Every number is editable.',
   cIn:'Inputs',cOut:'Result',
   rHour:'Administrator hour',rBday:'New bookings per day',rPhone:'Phone time per day',
   rLoad:'Administrator phone load',rBook:'Bookings per month',rFull:'One booking, full salary',rPh:'One booking, phone time only',
-  over:'. Over 100%: not enough administrators',cLost:'Missed calls',rLostD:'Lost patients per day',rRevD:'Lost revenue per day',rRevM:'Lost revenue per month',note2:'The booking share and working days come from the block above. A missed call about a reschedule or a price is not a lost patient, so we multiply by the booking share.',h:'h',min:'min',
+  over:'. Over 100%: not enough administrators',cLost:'Missed calls',cAgent:'Agent',rDlgUah:'Agent dialogue in hryvnias',rHo:'Administrator time on handoffs, per dialogue',rAgent:'One booking through the agent',rAdm:'One booking through an administrator, phone only',rRatio:'The agent is cheaper by',x:'×',fromRes:'from the first block',realN:(n,c)=>`Average cost of ${n} real Haiku dialogues in this browser: $${c}`,realUse:'Use this value',real0:'No real dialogues yet. They appear once the agent is live (API key in Vercel) and you run a few dialogues on the Demo tab. Until then the example is used.',note3:'The administrator hour comes from the first block. Cost per booking through the agent = (dialogue + administrator time on handoffs) ÷ share of successful dialogues.',rLostD:'Lost patients per day',rRevD:'Lost revenue per day',rRevM:'Lost revenue per month',note2:'The booking share and working days come from the block above. A missed call about a reschedule or a price is not a lost patient, so we multiply by the booking share.',h:'h',min:'min',
   note:'No taxes, missed calls or agent: this is only the base cost of an administrator\'s work.'}
 };
 const V={};
 const L=()=>$('lang').value, T=k=>UI[L()][k];
 const n=(x,d=0)=>isFinite(x)?x.toLocaleString(L()==='uk'?'uk-UA':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-function load(){F.concat(F2).forEach(([id,d])=>V[id]=d);try{Object.assign(V,JSON.parse(localStorage.getItem('calcV4')||'{}'))}catch(e){}}
-function save(){try{localStorage.setItem('calcV4',JSON.stringify(V))}catch(e){}}
+function load(){F.concat(F2,F3).forEach(([id,d])=>V[id]=d);try{Object.assign(V,JSON.parse(localStorage.getItem('calcV5')||'{}'))}catch(e){}}
+function save(){try{localStorage.setItem('calcV5',JSON.stringify(V))}catch(e){}}
 function rows(A){return A.map(([id,,t])=>{const [lab,hint]=t[L()];
   return `<div class="row"><label for="i_${id}">${lab}${hint?`<small>${hint}</small>`:''}</label><input id="i_${id}" type="number" min="0" step="any" inputmode="decimal" value="${V[id]}"></div>`}).join('')}
 function build(){
- $('fields').innerHTML=rows(F);$('fields2').innerHTML=rows(F2);
- F.concat(F2).forEach(([id])=>$('i_'+id).oninput=e=>{V[id]=parseFloat(e.target.value)||0;save();calc()});
+ $('fields').innerHTML=rows(F);$('fields2').innerHTML=rows(F2);$('fields3').innerHTML=rows(F3);
+ F.concat(F2,F3).forEach(([id])=>$('i_'+id).oninput=e=>{V[id]=parseFloat(e.target.value)||0;save();calc()});
 }
 function calc(){
- const {salary,days,hours,admins,calls,pct,mpc,lostPct,price}=V;
+ const {salary,days,hours,admins,calls,pct,mpc,lostPct,price,dlgUsd,rate,succ,hoPct,hoMin}=V;
  const hour=salary/(days*hours);
  const bday=calls*pct/100;
  const phoneMin=calls*mpc, phoneH=phoneMin/60;
@@ -117,11 +126,26 @@ function calc(){
   [T('rRevD'),n(revD)+' ₴',`${n(lostD,1)} × ${n(price)} ₴`],
   [T('rRevM'),n(revM)+' ₴',`${n(revD)} ₴ × ${n(days)}`,1],
  ]);
+ const dlgUah=dlgUsd*rate, ho=hoPct/100*hoMin*hour/60, agent=(dlgUah+ho)/(succ/100);
+ $('out3').innerHTML=html([
+  [T('rDlgUah'),n(dlgUah,2)+' ₴',`$${dlgUsd} × ${n(rate,2)}`],
+  [T('rHo'),n(ho,2)+' ₴',`${n(hoPct)}% × ${n(hoMin)} ${T('min')} × ${n(hour)} ₴ ÷ 60`],
+  [T('rAgent'),n(agent,2)+' ₴',`(${n(dlgUah,2)} + ${n(ho,2)}) ÷ ${n(succ)}%`,1],
+  [T('rAdm'),n(ph,1)+' ₴',T('fromRes')],
+  [T('rRatio'),n(ph/agent,1)+T('x'),`${n(ph,1)} ÷ ${n(agent,2)}`],
+ ]);
 }
-function applyUI(){document.documentElement.lang=L();document.title='SpaceLife — '+T('tabCalc');document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));build();calc()}
+function dialogs(){try{return (JSON.parse(localStorage.getItem('dlgLog')||'[]')).filter(d=>/haiku/.test(d.model)&&d.cost>0)}catch(e){return []}}
+function renderReal(){const D=dialogs();
+ if(!D.length){$('real').textContent=T('real0');return}
+ const avg=D.reduce((a,d)=>a+d.cost,0)/D.length, c=avg.toPrecision(2);
+ $('real').innerHTML=`<div>${UI[L()].realN(D.length,c)}</div><button type="button" id="useReal">${T('realUse')}</button>`;
+ $('useReal').onclick=()=>{V.dlgUsd=+c;save();build();calc()};
+}
+function applyUI(){document.documentElement.lang=L();document.title='SpaceLife — '+T('tabCalc');document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));build();calc();renderReal()}
 try{const s=localStorage.getItem('lang');if(s==='uk'||s==='en')$('lang').value=s}catch(e){}
 $('lang').onchange=()=>{try{localStorage.setItem('lang',L())}catch(e){}applyUI()};
-$('resetv').onclick=()=>{try{localStorage.removeItem('calcV4')}catch(e){}load();applyUI()};
+$('resetv').onclick=()=>{try{localStorage.removeItem('calcV5')}catch(e){}load();applyUI()};
 load();applyUI();
 </script>
 </body>

@@ -586,6 +586,10 @@ fetch('/api/inspect').then(r=>r.json()).then(j=>{
   INSP=j; CASES=j.cases; DS=j.data_source; applyUI();
 }).catch(()=>{});
 let totals={calls:0,in:0,out:0,cost:0};
+// Real cost of each dialogue, kept in this browser; the calculator tab reads it (same origin).
+let DLG=null;
+function logDialog(id,model,ch,cost){try{const k='dlgLog',a=JSON.parse(localStorage.getItem(k)||'[]');let d=a.find(x=>x.id===id);
+  if(!d){d={id,model,ch,cost:0,turns:0,t:Date.now()};a.push(d)} d.cost+=cost||0;d.turns+=1;localStorage.setItem(k,JSON.stringify(a.slice(-500)))}catch(e){}}
 let TOK=null;
 function addTok(t){
   if(!t)return;
@@ -611,6 +615,7 @@ function renderTok(){
 }
 async function send(text){
   if(!text.trim())return;
+  if(!S.messages.length)DLG='d'+Date.now()+Math.random().toString(36).slice(2,6);
   ENDED=false; add('me',text); $('t').value=''; const wait=add('typing',U('thinking')); BUSY=true; const anim=flowIn(); $('chips').innerHTML='';
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
@@ -626,6 +631,7 @@ async function send(text){
     add('bot',j.reply||U('empty')); lastReply=j.reply||''; W.step='chat';
     endCard(outcome(j.events,false)); renderQuick(); $('log').scrollTop=1e9;
     addTok(j.tokens);
+    logDialog(DLG,$('model').value,'chat',j.cost_usd);
     const u=j.usage; totals.calls+=1;
     totals.in+=u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens; totals.out+=u.output_tokens; totals.cost+=j.cost_usd;
     $('tok').textContent=`${totals.in.toLocaleString()} / ${totals.out.toLocaleString()}`;
@@ -659,6 +665,7 @@ $('callgo').onclick=async()=>{
     add('bot',j.reply||U('empty'));
     endCard(outcome(j.events,true));
     addTok(j.tokens);
+    logDialog('c'+Date.now(),$('model').value,'call',j.cost_usd);
     const u=j.usage; totals.in+=u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens; totals.out+=u.output_tokens; totals.cost+=j.cost_usd;
     $('tok').textContent=`${totals.in.toLocaleString()} / ${totals.out.toLocaleString()}`; $('cost').textContent='$'+totals.cost.toFixed(4);
     $('books').textContent=j.new_bookings.length?j.new_bookings.map(b=>`${b.booking_id} ${b.date} ${b.time} ${b.resource_id}`).join(', '):U('none');
