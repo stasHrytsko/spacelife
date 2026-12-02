@@ -45,6 +45,7 @@ button{cursor:pointer}
   <div class="intro"><h2 data-i="h2"></h2><p data-i="sub"></p></div>
   <section class="card"><h3 data-i="cIn"></h3><div id="fields"></div></section>
   <section class="card"><h3 data-i="cOut"></h3><div id="out"></div><div class="note" data-i="note"></div></section>
+  <section class="card"><h3 data-i="cLost"></h3><div id="fields2"></div><div id="out2"></div><div class="note" data-i="note2"></div></section>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -58,34 +59,39 @@ const F=[
  ['pct',67,{uk:['Яка частка дзвінків закінчується записом, %','Решта: переноси, підтвердження, питання'],en:['Share of calls that end in a booking, %','The rest: reschedules, confirmations, questions']}],
  ['mpc',5,{uk:['Хвилин на один дзвінок',''],en:['Minutes per call','']}],
 ];
+const F2=[
+ ['lostPct',10,{uk:['Скільки дзвінків втрачається назавжди, %','Ніхто не взяв слухавку, і людина не передзвонила'],en:['Calls lost for good, %','Nobody picked up and the caller never called back']}],
+ ['price',900,{uk:['Середня ціна одного візиту, ₴',''],en:['Average price of one visit, ₴','']}],
+];
 const UI={
  uk:{tabDemo:'Демо',tabCalc:'Калькулятор',lLang:'Мова',reset:'Скинути до прикладу',
   h2:'Скільки коштує один запис через адміністратора',sub:'Базовий приклад: 1 клініка (5 лікарів × 12 прийомів), 1 адміністратор. Усі цифри можна змінити.',
   cIn:'Вхідні дані',cOut:'Результат',
   rHour:'Година адміністратора',rBday:'Нових записів на день',rPhone:'Часу на телефоні за день',
   rLoad:'Завантаження адміністраторів телефоном',rBook:'Записів на місяць',rFull:'Один запис, уся зарплата',rPh:'Один запис, лише час на телефоні',
-  over:'. Більше 100%: адміністраторів не вистачає',h:'год',min:'хв',
+  over:'. Більше 100%: адміністраторів не вистачає',cLost:'Пропущені дзвінки',rLostD:'Втрачених пацієнтів на день',rRevD:'Втрачена виручка на день',rRevM:'Втрачена виручка на місяць',note2:'Частка дзвінків, що закінчуються записом, і робочі дні беруться з блоку вище. Пропущений дзвінок про перенос чи ціну не рахується як втрачений пацієнт, тому множимо на частку записів.',h:'год',min:'хв',
   note:'Без податків, пропущених дзвінків і агента: це лише базова вартість роботи адміністратора.'},
  en:{tabDemo:'Demo',tabCalc:'Calculator',lLang:'Language',reset:'Reset to example',
   h2:'What one booking through an administrator costs',sub:'Base example: 1 clinic (5 doctors × 12 appointments), 1 administrator. Every number is editable.',
   cIn:'Inputs',cOut:'Result',
   rHour:'Administrator hour',rBday:'New bookings per day',rPhone:'Phone time per day',
   rLoad:'Administrator phone load',rBook:'Bookings per month',rFull:'One booking, full salary',rPh:'One booking, phone time only',
-  over:'. Over 100%: not enough administrators',h:'h',min:'min',
+  over:'. Over 100%: not enough administrators',cLost:'Missed calls',rLostD:'Lost patients per day',rRevD:'Lost revenue per day',rRevM:'Lost revenue per month',note2:'The booking share and working days come from the block above. A missed call about a reschedule or a price is not a lost patient, so we multiply by the booking share.',h:'h',min:'min',
   note:'No taxes, missed calls or agent: this is only the base cost of an administrator\'s work.'}
 };
 const V={};
 const L=()=>$('lang').value, T=k=>UI[L()][k];
 const n=(x,d=0)=>isFinite(x)?x.toLocaleString(L()==='uk'?'uk-UA':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-function load(){F.forEach(([id,d])=>V[id]=d);try{Object.assign(V,JSON.parse(localStorage.getItem('calcV3')||'{}'))}catch(e){}}
-function save(){try{localStorage.setItem('calcV3',JSON.stringify(V))}catch(e){}}
+function load(){F.concat(F2).forEach(([id,d])=>V[id]=d);try{Object.assign(V,JSON.parse(localStorage.getItem('calcV4')||'{}'))}catch(e){}}
+function save(){try{localStorage.setItem('calcV4',JSON.stringify(V))}catch(e){}}
+function rows(A){return A.map(([id,,t])=>{const [lab,hint]=t[L()];
+  return `<div class="row"><label for="i_${id}">${lab}${hint?`<small>${hint}</small>`:''}</label><input id="i_${id}" type="number" min="0" step="any" inputmode="decimal" value="${V[id]}"></div>`}).join('')}
 function build(){
- $('fields').innerHTML=F.map(([id,,t])=>{const [lab,hint]=t[L()];
-  return `<div class="row"><label for="i_${id}">${lab}${hint?`<small>${hint}</small>`:''}</label><input id="i_${id}" type="number" min="0" step="any" inputmode="decimal" value="${V[id]}"></div>`}).join('');
- F.forEach(([id])=>$('i_'+id).oninput=e=>{V[id]=parseFloat(e.target.value)||0;save();calc()});
+ $('fields').innerHTML=rows(F);$('fields2').innerHTML=rows(F2);
+ F.concat(F2).forEach(([id])=>$('i_'+id).oninput=e=>{V[id]=parseFloat(e.target.value)||0;save();calc()});
 }
 function calc(){
- const {salary,days,hours,admins,calls,pct,mpc}=V;
+ const {salary,days,hours,admins,calls,pct,mpc,lostPct,price}=V;
  const hour=salary/(days*hours);
  const bday=calls*pct/100;
  const phoneMin=calls*mpc, phoneH=phoneMin/60;
@@ -103,12 +109,19 @@ function calc(){
   [T('rFull'),n(full,1)+' ₴',`${n(salary)} × ${n(admins)} ÷ ${n(books)}`,1],
   [T('rPh'),n(ph,1)+' ₴',`${n(phoneH,1)} ${h} × ${n(hour)} ₴ × ${n(days)} ÷ ${n(books)}`,1],
  ];
- $('out').innerHTML=R.map(([a,b,f,k])=>`<div class="res${k?' key':''}"><span>${a}</span><b>${b}</b><code>${f}</code></div>`).join('');
+ const html=X=>X.map(([a,b,f,k])=>`<div class="res${k?' key':''}"><span>${a}</span><b>${b}</b><code>${f}</code></div>`).join('');
+ $('out').innerHTML=html(R);
+ const lostD=calls*lostPct/100*pct/100, revD=lostD*price, revM=revD*days;
+ $('out2').innerHTML=html([
+  [T('rLostD'),n(lostD,1),`${n(calls)} × ${n(lostPct)}% × ${n(pct)}%`],
+  [T('rRevD'),n(revD)+' ₴',`${n(lostD,1)} × ${n(price)} ₴`],
+  [T('rRevM'),n(revM)+' ₴',`${n(revD)} ₴ × ${n(days)}`,1],
+ ]);
 }
 function applyUI(){document.documentElement.lang=L();document.title='SpaceLife — '+T('tabCalc');document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));build();calc()}
 try{const s=localStorage.getItem('lang');if(s==='uk'||s==='en')$('lang').value=s}catch(e){}
 $('lang').onchange=()=>{try{localStorage.setItem('lang',L())}catch(e){}applyUI()};
-$('resetv').onclick=()=>{try{localStorage.removeItem('calcV3')}catch(e){}load();applyUI()};
+$('resetv').onclick=()=>{try{localStorage.removeItem('calcV4')}catch(e){}load();applyUI()};
 load();applyUI();
 </script>
 </body>
