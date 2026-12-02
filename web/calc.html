@@ -78,14 +78,14 @@ const UI={
   cIn:'Вхідні дані',cOut:'Результат',
   rHour:'Година адміністратора',rBday:'Нових записів на день',rPhone:'Часу на телефоні за день',
   rLoad:'Завантаження адміністраторів телефоном',rBook:'Записів на місяць',rFull:'Один запис, уся зарплата',rPh:'Один запис, лише час на телефоні',
-  over:'. Більше 100%: адміністраторів не вистачає',cLost:'Пропущені дзвінки',cAgent:'Агент',rDlgUah:'Діалог агента у гривнях',rHo:'Час адміністратора на передачі, на один діалог',rAgent:'Один запис через агента',rAdm:'Один запис через адміністратора, лише телефон',rRatio:'Агент дешевший у',x:' раза',fromRes:'з першого блоку',realN:(n,c)=>`Середня вартість з ${n} реальних діалогів на Haiku в цьому браузері: $${c}`,realUse:'Використати це значення',real0:'Реальних діалогів ще немає. Вони з\'являться, коли агент запрацює (потрібен ключ API у Vercel) і ви проведете кілька діалогів на вкладці Демо. Поки рахуємо на прикладі.',note3:'Година адміністратора береться з першого блоку. Вартість запису через агента = (діалог + час адміністратора на передачі) ÷ частку успішних діалогів.',rLostD:'Втрачених пацієнтів на день',rRevD:'Втрачена виручка на день',rRevM:'Втрачена виручка на місяць',note2:'Частка дзвінків, що закінчуються записом, і робочі дні беруться з блоку вище. Пропущений дзвінок про перенос чи ціну не рахується як втрачений пацієнт, тому множимо на частку записів.',h:'год',min:'хв',
+  over:'. Більше 100%: адміністраторів не вистачає',cLost:'Пропущені дзвінки',cAgent:'Агент',rDlgUah:'Діалог агента у гривнях',rHo:'Час адміністратора на передачі, на один діалог',rAgent:'Один запис через агента',rAdm:'Один запис через адміністратора, лише телефон',rRatio:'Агент дешевший у',x:' раза',fromRes:'з першого блоку',realN:(n,c,s)=>`Середня вартість з ${n} реальних діалогів на Haiku${s?' (лист logs)':' (цей браузер)'}: $${c}`,realUse:'Використати це значення',real0:'Реальних діалогів ще немає. Вони з\'являться, коли агент запрацює (потрібен ключ API у Vercel) і ви проведете кілька діалогів на вкладці Демо. Поки рахуємо на прикладі.',note3:'Година адміністратора береться з першого блоку. Вартість запису через агента = (діалог + час адміністратора на передачі) ÷ частку успішних діалогів.',rLostD:'Втрачених пацієнтів на день',rRevD:'Втрачена виручка на день',rRevM:'Втрачена виручка на місяць',note2:'Частка дзвінків, що закінчуються записом, і робочі дні беруться з блоку вище. Пропущений дзвінок про перенос чи ціну не рахується як втрачений пацієнт, тому множимо на частку записів.',h:'год',min:'хв',
   note:'Без податків, пропущених дзвінків і агента: це лише базова вартість роботи адміністратора.'},
  en:{tabDemo:'Demo',tabCalc:'Calculator',lLang:'Language',reset:'Reset to example',
   h2:'What one booking through an administrator costs',sub:'Base example: 1 clinic (5 doctors × 12 appointments), 1 administrator. Every number is editable.',
   cIn:'Inputs',cOut:'Result',
   rHour:'Administrator hour',rBday:'New bookings per day',rPhone:'Phone time per day',
   rLoad:'Administrator phone load',rBook:'Bookings per month',rFull:'One booking, full salary',rPh:'One booking, phone time only',
-  over:'. Over 100%: not enough administrators',cLost:'Missed calls',cAgent:'Agent',rDlgUah:'Agent dialogue in hryvnias',rHo:'Administrator time on handoffs, per dialogue',rAgent:'One booking through the agent',rAdm:'One booking through an administrator, phone only',rRatio:'The agent is cheaper by',x:'×',fromRes:'from the first block',realN:(n,c)=>`Average cost of ${n} real Haiku dialogues in this browser: $${c}`,realUse:'Use this value',real0:'No real dialogues yet. They appear once the agent is live (API key in Vercel) and you run a few dialogues on the Demo tab. Until then the example is used.',note3:'The administrator hour comes from the first block. Cost per booking through the agent = (dialogue + administrator time on handoffs) ÷ share of successful dialogues.',rLostD:'Lost patients per day',rRevD:'Lost revenue per day',rRevM:'Lost revenue per month',note2:'The booking share and working days come from the block above. A missed call about a reschedule or a price is not a lost patient, so we multiply by the booking share.',h:'h',min:'min',
+  over:'. Over 100%: not enough administrators',cLost:'Missed calls',cAgent:'Agent',rDlgUah:'Agent dialogue in hryvnias',rHo:'Administrator time on handoffs, per dialogue',rAgent:'One booking through the agent',rAdm:'One booking through an administrator, phone only',rRatio:'The agent is cheaper by',x:'×',fromRes:'from the first block',realN:(n,c,s)=>`Average cost of ${n} real Haiku dialogues${s?' (logs sheet)':' (this browser)'}: $${c}`,realUse:'Use this value',real0:'No real dialogues yet. They appear once the agent is live (API key in Vercel) and you run a few dialogues on the Demo tab. Until then the example is used.',note3:'The administrator hour comes from the first block. Cost per booking through the agent = (dialogue + administrator time on handoffs) ÷ share of successful dialogues.',rLostD:'Lost patients per day',rRevD:'Lost revenue per day',rRevM:'Lost revenue per month',note2:'The booking share and working days come from the block above. A missed call about a reschedule or a price is not a lost patient, so we multiply by the booking share.',h:'h',min:'min',
   note:'No taxes, missed calls or agent: this is only the base cost of an administrator\'s work.'}
 };
 const V={};
@@ -135,11 +135,12 @@ function calc(){
   [T('rRatio'),n(ph/agent,1)+T('x'),`${n(ph,1)} ÷ ${n(agent,2)}`],
  ]);
 }
-function dialogs(){try{return (JSON.parse(localStorage.getItem('dlgLog')||'[]')).filter(d=>/haiku/.test(d.model)&&d.cost>0)}catch(e){return []}}
+let SERVER=null; // dialogues from the shared "logs" sheet
+function dialogs(){let a=SERVER;if(!a||!a.length){try{a=JSON.parse(localStorage.getItem('dlgLog')||'[]')}catch(e){a=[]}}return a.filter(d=>/haiku/.test(d.model)&&d.cost>0)}
 function renderReal(){const D=dialogs();
  if(!D.length){$('real').textContent=T('real0');return}
  const avg=D.reduce((a,d)=>a+d.cost,0)/D.length, c=avg.toPrecision(2);
- $('real').innerHTML=`<div>${UI[L()].realN(D.length,c)}</div><button type="button" id="useReal">${T('realUse')}</button>`;
+ $('real').innerHTML=`<div>${UI[L()].realN(D.length,c,!!(SERVER&&SERVER.length))}</div><button type="button" id="useReal">${T('realUse')}</button>`;
  $('useReal').onclick=()=>{V.dlgUsd=+c;save();build();calc()};
 }
 function applyUI(){document.documentElement.lang=L();document.title='SpaceLife — '+T('tabCalc');document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));build();calc();renderReal()}
@@ -147,6 +148,7 @@ try{const s=localStorage.getItem('lang');if(s==='uk'||s==='en')$('lang').value=s
 $('lang').onchange=()=>{try{localStorage.setItem('lang',L())}catch(e){}applyUI()};
 $('resetv').onclick=()=>{try{localStorage.removeItem('calcV5')}catch(e){}load();applyUI()};
 load();applyUI();
+fetch('/api/dialog-stats').then(r=>r.json()).then(j=>{if(j.ok){SERVER=j.dialogues;renderReal()}}).catch(()=>{});
 </script>
 </body>
 </html>

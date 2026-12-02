@@ -59,6 +59,10 @@ the demo falls back to the in-memory MIS. Evals never touch the sheets.
 Setup: script.google.com → New project → paste `gas/Code.gs` → run `setup()` (authorize; it logs the token) →
 Deploy → Web app (Execute as: Me, Who has access: Anyone) → put the URL and token into Vercel env → Redeploy.
 
+The bridge also writes the **logs** sheet: one row per demo turn (dialogue id, chat/call, model, input/output/cache
+tokens, cost in $, outcome booked/handoff/other). The calculator (`/calc`) averages the real Haiku dialogues from it.
+After changing `gas/Code.gs`: Deploy → Manage deployments → edit → Version: New version → Deploy (the URL stays the same).
+
 ## Run it
 
 ```bash

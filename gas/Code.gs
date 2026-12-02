@@ -7,6 +7,8 @@
  *   data   -> slots (today .. +21 days), active bookings, patients, doctor routing, knowledge-base docs
  *   book   -> slot must be free; appends a row to "Bookings", marks the slot "booked" (struck through in the sheet)
  *   cancel -> booking ID + the same phone; marks the booking "cancelled", frees the slot
+ *   log    -> appends one row per demo turn (tokens, cost in $, outcome) to the "logs" sheet
+ *   logstats -> per-dialogue totals from "logs" (the calculator averages them)
  *
  * Setup (once): paste this file, run setup(), deploy as Web app (Execute as: Me, Who has access: Anyone),
  * then put the Web app URL and the token printed by setup() into Vercel env: MIS_WEBAPP_URL, MIS_WEBAPP_TOKEN.
@@ -18,6 +20,7 @@ const CFG = {
   bookings: '1dpvwwmfbhD0PtHfcPM10WuuBWTXbhA2Sdfoef2NGzoA',
   patients: '1LqZC-3ylKi52pSoVypKLZYncEq8_A64b8HKZ2KWELcQ',
   doctors: '1HN1xeYlx-vd6FbtU-QFidwACu4JnNTGyr_TnGaqBEGE',
+  logs: '141tG4do4bh87yQWEKBSkHUb4aAiB19X0q6atLqUME2Q',
   kb: {
     '01_clinic_and_branches.md': '1EN-4wZx1onYFf_Vy5VGZ8Qcogw1Nufi9bsBQ-TmZG5g',
     '02_services_and_prices.md': '1hvz4u2Qe-dnHz3ObP7S0VY_nE_vPvXuxHIhfhXesRt8',
@@ -42,6 +45,8 @@ function doPost(e) {
     if (req.action === 'data') return out_(getData_());
     if (req.action === 'book') return out_(book_(req.args || {}));
     if (req.action === 'cancel') return out_(cancel_(req.args || {}));
+    if (req.action === 'log') return out_(log_(req.args || {}));
+    if (req.action === 'logstats') return out_(logStats_());
     return out_({ ok: false, error: 'UNKNOWN_ACTION' });
   } catch (err) {
     return out_({ ok: false, error: 'MIS_ERROR', message: String(err) });
@@ -291,6 +296,36 @@ function extendSchedule() {
     SpreadsheetApp.flush();
     Logger.log('extendSchedule: ' + rows.length + ' slots (' + added + ' added, ' + removed + ' old removed)');
   } finally { lock.releaseLock(); }
+}
+
+// ---------------- dialogue cost log ----------------
+
+const LOG_COLS = ['at', 'dialogue_id', 'channel', 'model', 'turn', 'input_tokens', 'output_tokens',
+  'cache_read_tokens', 'cache_write_tokens', 'cost_usd', 'outcome'];
+
+function log_(a) {
+  const sh = sheet_(CFG.logs);
+  if (sh.getLastRow() === 0) sh.appendRow(LOG_COLS);
+  const n = v => Number(v) || 0;
+  sh.appendRow([stamp_(), String(a.dialogue_id || '').slice(0, 40), String(a.channel || ''), String(a.model || ''),
+    n(a.turn), n(a.input_tokens), n(a.output_tokens), n(a.cache_read_tokens), n(a.cache_write_tokens),
+    n(a.cost_usd), String(a.outcome || '')]);
+  return { ok: true };
+}
+
+function logStats_() {
+  const rows = table_(sheet_(CFG.logs));
+  const by = {};
+  rows.forEach(r => {
+    const id = r.dialogue_id; if (!id) return;
+    const d = by[id] || (by[id] = { model: r.model, channel: r.channel, turns: 0, cost: 0, tin: 0, tout: 0, booked: false, handoff: false });
+    d.turns += 1; d.cost += Number(r.cost_usd) || 0;
+    d.tin += (Number(r.input_tokens) || 0) + (Number(r.cache_read_tokens) || 0) + (Number(r.cache_write_tokens) || 0);
+    d.tout += Number(r.output_tokens) || 0;
+    if (r.outcome === 'booked') d.booked = true;
+    if (r.outcome === 'handoff') d.handoff = true;
+  });
+  return { ok: true, dialogues: Object.keys(by).map(k => Object.assign({ id: k }, by[k])) };
 }
 
 /** Run once by hand: creates the access token and the daily trigger, extends the schedule. */

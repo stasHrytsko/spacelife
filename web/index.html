@@ -619,7 +619,7 @@ async function send(text){
   ENDED=false; add('me',text); $('t').value=''; const wait=add('typing',U('thinking')); BUSY=true; const anim=flowIn(); $('chips').innerHTML='';
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      text,model:$('model').value,scenario:'normal',messages:S.messages,mis_log:S.mis_log,now:S.now,code:$('code').value,lang:$('lang').value})});
+      dialogue_id:DLG,text,model:$('model').value,scenario:'normal',messages:S.messages,mis_log:S.mis_log,now:S.now,code:$('code').value,lang:$('lang').value})});
     const j=await r.json(); await anim; wait.remove();
     if(!r.ok){renderQuick();clearFlow();lit(['n-agent'],'badN');cap(U('err')+esc(j.error||r.status));add('err',j.error||('HTTP '+r.status));return}
     S.messages=j.messages;S.mis_log=j.mis_log;S.now=j.now||S.now;

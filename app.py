@@ -118,6 +118,41 @@ def index():
     return send_file(ROOT / "web" / "index.html")
 
 
+def _log_turn(body, channel, model, agent, cost):
+    """One row per demo turn in the "logs" sheet (via the Apps Script bridge). Never breaks the reply."""
+    from agent import sheets_mis
+    if not sheets_mis.configured():
+        return
+    u = agent.usage
+    names = {e.get("name") for e in agent.transcript if e.get("role") == "tool"}
+    outcome = "booked" if agent.mis.new_bookings() else "handoff" if "handoff_to_human" in names else "other"
+    try:
+        sheets_mis.call_script("log", {
+            "dialogue_id": str(body.get("dialogue_id") or f"call-{datetime.now().timestamp():.0f}")[:40],
+            "channel": channel, "model": model,
+            "turn": sum(1 for m in (body.get("messages") or []) if m.get("role") == "user" and isinstance(m.get("content"), str)) + 1,
+            "input_tokens": u["input_tokens"], "output_tokens": u["output_tokens"],
+            "cache_read_tokens": u["cache_read_input_tokens"], "cache_write_tokens": u["cache_creation_input_tokens"],
+            "cost_usd": round(cost, 6), "outcome": outcome}, timeout=8)
+    except Exception:  # noqa: BLE001 - logging is best effort
+        pass
+
+
+@app.get("/api/dialog-stats")
+def dialog_stats():
+    """Per-dialogue real cost from the "logs" sheet, for the calculator. Empty when the bridge is not set up."""
+    from agent import sheets_mis
+    if not sheets_mis.configured():
+        return jsonify(ok=False, reason="bridge", dialogues=[])
+    try:
+        j = sheets_mis.call_script("logstats", timeout=12)
+    except Exception as e:  # noqa: BLE001
+        return jsonify(ok=False, reason=type(e).__name__, dialogues=[])
+    if not j.get("ok"):
+        return jsonify(ok=False, reason=j.get("error", "error"), dialogues=[])
+    return jsonify(ok=True, dialogues=j.get("dialogues", []))
+
+
 @app.get("/calc")
 def calc_page():
     """Cost per booking calculator: agent vs administrator (all numbers typed by the user, computed in the browser)."""
@@ -213,6 +248,8 @@ def chat():
     except anthropic.APIError as e:
         return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
 
+    cost = cost_usd(model, agent.usage)
+    _log_turn(body, "chat", model, agent, cost)
     return jsonify(
         reply=reply,
         events=agent.transcript,  # this turn only: patient msg, tool calls with MIS results, reply
@@ -220,7 +257,7 @@ def chat():
         mis_log=agent.mis.log,
         usage=agent.usage,
         tokens=_tokens(agent),
-        cost_usd=cost_usd(model, agent.usage),
+        cost_usd=cost,
         data_source=d["source"],
         mis_live=bool(d.get("live")),
         new_bookings=agent.mis.new_bookings(),
@@ -258,6 +295,7 @@ def call():
     except anthropic.APIError as e:
         return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
     reply = next((t["text"] for t in reversed(agent.transcript) if t["role"] == "assistant"), "")
+    _log_turn(body, "call", model, agent, cost_usd(model, agent.usage))
     return jsonify(reply=reply, events=agent.transcript, usage=agent.usage, mis_live=bool(d.get("live")), tokens=_tokens(agent),
                    cost_usd=cost_usd(model, agent.usage), new_bookings=agent.mis.new_bookings(),
                    cancelled=agent.mis.cancelled_ids())
