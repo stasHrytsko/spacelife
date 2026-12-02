@@ -66,6 +66,15 @@ button{cursor:pointer}
 .note{color:var(--muted);font-size:12.5px;margin-top:10px}
 .real{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:13.5px}
 .real button{margin-top:8px;border-color:var(--accent);color:var(--accent)}
+.tiles+.tiles{margin-top:12px}
+.tile.r b{font-size:26px}
+.tile.y{background:#fff7e6}.tile.y b{color:#b45309}
+@media (prefers-color-scheme:dark){.tile.y{background:#2a2414}.tile.y b{color:#f5b453}}
+.verdict{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--code);font-size:14px}
+.verdict b{font-variant-numeric:tabular-nums}
+.real select,.real input{padding:4px 8px;font-size:13px}
+.real .est{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--in-line)}
+.real .est input{width:64px}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -83,12 +92,12 @@ button{cursor:pointer}
   <div class="intro"><h2 data-i="h2"></h2><p data-i="sub"></p>
     <div class="legend"><span><i class="li"></i><span data-i="lgIn"></span></span><span><i class="lo"></i><span data-i="lgOut"></span></span></div></div>
 
-  <section class="sum"><h3 data-i="cSum"></h3><div class="tiles" id="tiles"></div>
-    <div class="total" id="total"></div><div class="caveat" data-i="sumNote"></div></section>
+  <section class="sum"><h3 data-i="cSum"></h3><div class="tiles" id="tiles1"></div><div class="tiles" id="tiles2"></div>
+    <div class="verdict" id="verdict"></div><div class="caveat" data-i="sumNote"></div></section>
 
   <section class="step"><div class="hd"><div class="num">1</div><div><h3 data-i="s1"></h3><p data-i="s1q"></p></div></div>
     <div class="body"><div class="ins"><div class="col" data-i="colIn"></div><div id="f1"></div></div>
-      <div class="outs"><div class="col" data-i="colOut"></div><div id="o1"></div></div></div></section>
+      <div class="outs"><div class="col" data-i="colOut"></div><div id="o1"></div><div class="note" data-i="note1"></div></div></div></section>
 
   <section class="step"><div class="hd"><div class="num">2</div><div><h3 data-i="s2"></h3><p data-i="s2q"></p></div></div>
     <div class="body"><div class="ins"><div class="col" data-i="colIn"></div><div id="f2"></div></div>
@@ -100,78 +109,112 @@ button{cursor:pointer}
 </div>
 <script>
 const $=id=>document.getElementById(id);
+/* Cost model ported from GetBestAI (src/costModel.js): people are counted whole (1.1 loads = 2 salaries),
+   one person gives at most 7 productive hours a day and 22 days a month, the agent still needs people for
+   handoffs and checks, retries are a buffer on the model bill, one-time setup gives a payback period,
+   and we scan for the break-even call volume and the highest handoff share that still pays. */
+const HOURS_PER_PERSON_DAY=7, MAX_DAYS_PER_PERSON=22;
+const PAYBACK_GOOD=6, PAYBACK_MAX=12;
+// Model prices, USD per 1M tokens (agent/pricing.py)
+const MODELS={'claude-haiku-5-5':['Haiku 5.5',0.10,0.50],'claude-sonnet-5-5':['Sonnet 5.5',2.00,10.00],'claude-opus-5-5':['Opus 5.5',4.00,20.00]};
+// This agent's static part of every request: role prompt + knowledge base + tool schemas (≈ text length ÷ 3)
+const STATIC_TOK=4600, MSG_TOK=64, REPLY_RATIO=1.5; // one patient line in Ukrainian ≈ 40 English tokens × 1.6
+
 // [id, example, unit, isAssumption, {uk:[label, hint], en:[label, hint]}]
 const F1=[
- ['salary',30000,'₴',0,{uk:['Зарплата адміністратора на місяць',''],en:['Administrator salary per month','']}],
- ['admins',1,'',0,{uk:['Скільки адміністраторів веде запис',''],en:['Administrators taking bookings','']}],
- ['days',21,'',0,{uk:['Робочих днів на місяць',''],en:['Working days per month','']}],
- ['hours',8,'год',0,{uk:['Годин у робочому дні',''],en:['Hours per working day','']}],
- ['calls',90,'',1,{uk:['Усього дзвінків на день','Запис, перенос, підтвердження, питання про ціни'],en:['Total calls per day','Booking, reschedule, confirmation, price questions']}],
- ['pct',67,'%',1,{uk:['Частка дзвінків, що закінчуються записом','Решта: переноси, підтвердження, питання'],en:['Share of calls that end in a booking','The rest: reschedules, confirmations, questions']}],
+ ['salary',30000,'₴',0,{uk:['Зарплата адміністратора на місяць','З податками'],en:['Administrator salary per month','Taxes included']}],
+ ['calls',90,'',1,{uk:['Дзвінків на день','Запис, перенос, підтвердження, питання про ціни'],en:['Calls per day','Booking, reschedule, confirmation, price questions']}],
  ['mpc',5,'хв',1,{uk:['Хвилин на один дзвінок',''],en:['Minutes per call','']}],
+ ['pct',67,'%',1,{uk:['Частка дзвінків, що закінчуються записом','Решта: переноси, підтвердження, питання'],en:['Share of calls that end in a booking','The rest: reschedules, confirmations, questions']}],
+ ['days',22,'',0,{uk:['Робочих днів клініки на місяць','Одна людина: до 22 днів і 7 продуктивних годин на день'],en:['Clinic working days per month','One person: up to 22 days and 7 productive hours a day']}],
 ];
 const F2=[
  ['lostPct',10,'%',1,{uk:['Дзвінків втрачається назавжди','Ніхто не взяв слухавку, і людина не передзвонила'],en:['Calls lost for good','Nobody picked up and the caller never called back']}],
  ['price',900,'₴',1,{uk:['Середня ціна одного візиту',''],en:['Average price of one visit','']}],
+ ['margin',40,'%',1,{uk:['Маржа з візиту','Що лишається клініці після лікаря й матеріалів'],en:['Margin per visit','What the clinic keeps after the doctor and materials']}],
 ];
 const F3=[
- ['dlgUsd',0.01,'$',1,{uk:['Вартість одного діалогу агента','Реальне середнє з демо показано вище'],en:['Cost of one agent dialogue','The real average from the demo is shown above']}],
+ ['dlgUsd',0.01,'$',1,{uk:['Вартість одного діалогу агента','Оцінка за моделлю або реальне середнє: вище'],en:['Cost of one agent dialogue','Model estimate or real average: above']}],
  ['rate',41.5,'₴',1,{uk:['Курс долара','Введіть актуальний курс'],en:['USD rate','Enter the current rate']}],
- ['succ',80,'%',1,{uk:['Діалогів, що закінчуються записом','Поки немає результатів тестів'],en:['Dialogues that end in a booking','Until eval results exist']}],
+ ['retry',20,'%',1,{uk:['Запас на повтори','Повторні запити, збої, довші розмови'],en:['Retry buffer','Repeated requests, failures, longer talks']}],
  ['hoPct',20,'%',1,{uk:['Діалогів, які агент передає адміністратору','Поки немає результатів тестів'],en:['Dialogues handed to an administrator','Until eval results exist']}],
  ['hoMin',5,'хв',1,{uk:['Хвилин адміністратора на одну передачу',''],en:['Administrator minutes per handoff','']}],
- ['cutH',0,'год',0,{uk:['На скільки годин на день скоротите роботу адміністратора','0, якщо адміністратор лишається на повний день: тоді грошима економії немає'],en:['Administrator hours per day you will cut','0 if the administrator stays full time: then there is no cash saving']}],
+ ['revPct',5,'%',1,{uk:['Діалогів, які адміністратор перевіряє','Вибіркова перевірка записів агента'],en:['Dialogues an administrator checks','Spot checks of the agent\'s bookings']}],
+ ['revMin',2,'хв',1,{uk:['Хвилин на одну перевірку',''],en:['Minutes per check','']}],
+ ['recov',80,'%',1,{uk:['Скільки втрачених пацієнтів агент повертає','Тих, хто раніше не додзвонився, а тепер записався'],en:['Lost patients the agent wins back','Those who never got through and now book']}],
+ ['fixed',3000,'₴',1,{uk:['Постійні витрати на агента на місяць','Хостинг, моніторинг, підтримка'],en:['Fixed agent costs per month','Hosting, monitoring, support']}],
+ ['setup',100000,'₴',1,{uk:['Впровадження, разово','Налаштування, тести, інтеграція з МІС'],en:['Setup, one time','Configuration, testing, MIS integration']}],
 ];
 const ALL=F1.concat(F2,F3);
 const UI={
  uk:{tabDemo:'Демо',tabCalc:'Калькулятор',lLang:'Мова',reset:'Скинути до прикладу',
-  h2:'Скільки клініка витрачає на запис пацієнтів і скільки втрачає на пропущених дзвінках',
-  sub:'Три кроки: що коштує запис через адміністратора, скільки грошей іде разом із пропущеними дзвінками, і що змінює агент. Замініть числа на свої, результат перераховується одразу.',
+  h2:'Чи варто клініці віддати запис пацієнтів агенту',
+  sub:'Три кроки: скільки людей і грошей іде на телефон сьогодні, скільки пацієнтів губиться на пропущених дзвінках, і що буде з агентом, якому все одно потрібні люди на передачі й перевірки. Замініть числа на свої, результат перераховується одразу.',
   lgIn:'Жовті поля: ваші числа',lgOut:'Сірі блоки: розрахунок',
   cSum:'Підсумок на місяць',ex:'приклад',
-  tEarn:'Додатково заробите',tSave:'Зекономите',tCost:'Витрати на агента',tot:'Разом на місяць',saveNone:'0, поки не скорочуєте години адміністратора (крок 3)',
-  sumNote:'Оцінка на прикладах, а не результат. Заробите: агент відповідає на кожен дзвінок і повертає частину пацієнтів, які зараз губляться. Зекономите: лише якщо реально скоротите години адміністратора. Витрати: агент веде всі дзвінки.',
-  s1:'Адміністратор',s1q:'Скільки коштує один запис, коли його робить людина на телефоні?',
+  tToday:'Сьогодні',tAi:'З агентом',tDiff:'Різниця у витратах',tRec:'Повернені пацієнти',tPay:'Окупність',tYear:'Чистий ефект за перший рік',
+  ppl:k=>`${k} ${k===1?'людина':k>=2&&k<=4?'людини':'людей'} на зарплаті`,
+  payNo:'не окупається',payGood:'добре: до 6 міс',payOk:'прийнятно: 6–12 міс',payBad:'задовго: понад рік',mo:'міс',
+  vBe:b=>b?`Агент вигідний від <b>${b}</b> дзвінків на день`:'Агент не стає вигідним навіть при 10× більшій кількості дзвінків',
+  vHo:h=>h==null?'.':h>=100?', навіть якщо всі діалоги передає людям.':`, поки передає людям не більше <b>${h}%</b> діалогів.`,
+  vSl:(hh,v)=>` У людей, що лишаються, звільниться <b>${hh} год</b> на місяць (≈ ${v} ₴) на іншу роботу.`,
+  sumNote:'Оцінка на прикладах, а не результат. Людей рахуємо цілими: 1,1 ставки = дві зарплати. Повернені пацієнти рахуються за маржею, а не за виручкою. Окупність: впровадження ÷ (різниця у витратах + маржа з повернених пацієнтів).',
+  s1:'Сьогодні: адміністратори',s1q:'Скільки людей і грошей потрібно, щоб відповідати на всі дзвінки?',
   s2:'Пропущені дзвінки',s2q:'Скільки пацієнтів і грошей клініка втрачає, бо ніхто не взяв слухавку?',
-  s3:'Агент',s3q:'Скільки коштує один запис, коли його робить агент?',
+  s3:'З агентом',s3q:'Агент відповідає на кожен дзвінок, а люди беруть передачі й перевірки. Що це коштує?',
   colIn:'Ваші дані',colOut:'Розрахунок',
-  rHour:'Година адміністратора',rPhone:'Часу на телефоні за день',rLoad:'Завантаження телефоном',rBday:'Нових записів на день',rBook:'Записів на місяць',
-  rFull:'Один запис, уся зарплата',rPh:'Один запис, лише час на телефоні',
-  over:'. Більше 100%: адміністраторів не вистачає',h:'год',min:'хв',
-  rLostD:'Втрачених пацієнтів на день',rRevD:'Втрачена виручка на день',rRevM:'Втрачена виручка на місяць',
+  rUnits:'Дзвінків на місяць',rPH:'Продуктивних годин однієї людини на місяць',rHour:'Година адміністратора',rPhone:'Годин на телефоні на місяць',
+  rFte:'Повних ставок',rHeads:'Людей на зарплаті',rPay:'Зарплати на місяць',rBook:'Записів на місяць',rPerBook:'Один запис сьогодні',
+  note1:'Повні ставки округлюємо вгору: 1,07 ставки означає двох людей на зарплаті.',
+  rLostD:'Втрачених пацієнтів на день',rRevM:'Втрачена виручка на місяць',rMarM:'Втрачена маржа на місяць',
   note2:'Пропущений дзвінок про перенос чи ціну не означає втраченого пацієнта, тому множимо на частку записів з кроку 1.',
-  rDlgUah:'Діалог агента у гривнях',rHo:'Час адміністратора на передачі, на діалог',rAgent:'Один запис через агента',rRatio:'Агент дешевший у',x:' раза',
-  note3:'Запис через агента = (діалог + час адміністратора на передачі) ÷ частка успішних діалогів.',
+  rDlg:'Діалог з запасом на повтори',rModel:'Модель на місяць',rTouch:'Хвилин людини на один діалог',rFteAi:'Повних ставок з агентом',rHeadsAi:'Людей на зарплаті з агентом',
+  rPayAi:'Зарплати з агентом',rFixed:'Постійні витрати',rTotAi:'Разом з агентом на місяць',rRecov:'Повернених пацієнтів на місяць',rPerBookAi:'Один запис з агентом',
+  note3:'Агент коштує: модель + люди на передачах і перевірках (цілими) + постійні витрати.',
+  h:'год',min:'хв',
+  estT:'Оцінка за моделлю',estTurns:'реплік пацієнта',estUse:'Підставити',
+  estN:'Грубо: кожна репліка заново шле промпт, базу знань і всю розмову; без кешу й без викликів інструментів.',
   realN:(n,c,s)=>`Середня вартість з ${n} реальних діалогів на Haiku${s?' (лист logs)':' (цей браузер)'}: $${c}`,realUse:'Підставити це значення',
-  real0:'Реальних діалогів ще немає. Вони з\'являться, коли агент запрацює на вкладці Демо. Поки рахуємо на прикладі.'},
+  real0:'Реальних діалогів ще немає. Вони з\'являться, коли агент запрацює на вкладці Демо.'},
  en:{tabDemo:'Demo',tabCalc:'Calculator',lLang:'Language',reset:'Reset to example',
-  h2:'What a clinic spends on booking patients and what it loses on missed calls',
-  sub:'Three steps: the cost of a booking through an administrator, the money that leaves with missed calls, and what the agent changes. Replace the numbers with yours; results update instantly.',
+  h2:'Should a clinic hand patient booking to an agent',
+  sub:'Three steps: how many people and how much money the phone takes today, how many patients are lost on missed calls, and what changes with an agent that still needs people for handoffs and checks. Replace the numbers with yours; results update instantly.',
   lgIn:'Yellow fields: your numbers',lgOut:'Grey blocks: calculation',
   cSum:'Monthly summary',ex:'example',
-  tEarn:'Extra revenue',tSave:'Savings',tCost:'Agent costs',tot:'Total per month',saveNone:'0 until you cut administrator hours (step 3)',
-  sumNote:'An estimate on example numbers, not a result. Extra revenue: the agent answers every call and wins back part of the patients now lost. Savings: only if you actually cut administrator hours. Costs: the agent handles all calls.',
-  s1:'Administrator',s1q:'What does one booking cost when a person on the phone makes it?',
+  tToday:'Today',tAi:'With the agent',tDiff:'Cost difference',tRec:'Patients won back',tPay:'Payback',tYear:'Net effect in the first year',
+  ppl:k=>`${k} ${k===1?'person':'people'} on salary`,
+  payNo:'does not pay off',payGood:'good: up to 6 months',payOk:'acceptable: 6–12 months',payBad:'too long: over a year',mo:'mo',
+  vBe:b=>b?`The agent pays off from <b>${b}</b> calls a day`:'The agent does not pay off even at 10× the calls',
+  vHo:h=>h==null?'.':h>=100?', even if it hands every dialogue to people.':`, as long as it hands no more than <b>${h}%</b> of dialogues to people.`,
+  vSl:(hh,v)=>` The people who stay get <b>${hh} h</b> a month (≈ ₴${v}) back for other work.`,
+  sumNote:'An estimate on example numbers, not a result. People are counted whole: 1.1 loads = two salaries. Won-back patients count at margin, not revenue. Payback: setup ÷ (cost difference + margin from won-back patients).',
+  s1:'Today: administrators',s1q:'How many people and how much money does it take to answer every call?',
   s2:'Missed calls',s2q:'How many patients and how much money does the clinic lose because nobody picked up?',
-  s3:'Agent',s3q:'What does one booking cost when the agent makes it?',
+  s3:'With the agent',s3q:'The agent answers every call; people take handoffs and checks. What does that cost?',
   colIn:'Your numbers',colOut:'Calculation',
-  rHour:'Administrator hour',rPhone:'Phone time per day',rLoad:'Phone load',rBday:'New bookings per day',rBook:'Bookings per month',
-  rFull:'One booking, full salary',rPh:'One booking, phone time only',
-  over:'. Over 100%: not enough administrators',h:'h',min:'min',
-  rLostD:'Lost patients per day',rRevD:'Lost revenue per day',rRevM:'Lost revenue per month',
+  rUnits:'Calls per month',rPH:'Productive hours of one person per month',rHour:'Administrator hour',rPhone:'Phone hours per month',
+  rFte:'Full-time loads',rHeads:'People on salary',rPay:'Salaries per month',rBook:'Bookings per month',rPerBook:'One booking today',
+  note1:'Full-time loads round up: 1.07 loads means two people on salary.',
+  rLostD:'Lost patients per day',rRevM:'Lost revenue per month',rMarM:'Lost margin per month',
   note2:'A missed call about a reschedule or a price is not a lost patient, so we multiply by the booking share from step 1.',
-  rDlgUah:'Agent dialogue in hryvnias',rHo:'Administrator time on handoffs, per dialogue',rAgent:'One booking through the agent',rRatio:'The agent is cheaper by',x:'×',
-  note3:'Booking through the agent = (dialogue + administrator time on handoffs) ÷ share of successful dialogues.',
+  rDlg:'Dialogue with retry buffer',rModel:'Model per month',rTouch:'Person minutes per dialogue',rFteAi:'Full-time loads with the agent',rHeadsAi:'People on salary with the agent',
+  rPayAi:'Salaries with the agent',rFixed:'Fixed costs',rTotAi:'Total with the agent per month',rRecov:'Patients won back per month',rPerBookAi:'One booking with the agent',
+  note3:'The agent costs: model + people on handoffs and checks (whole) + fixed costs.',
+  h:'h',min:'min',
+  estT:'Model estimate',estTurns:'patient messages',estUse:'Use',
+  estN:'Rough: every message re-sends the prompt, the knowledge base and the whole conversation; no cache, no tool calls.',
   realN:(n,c,s)=>`Average cost of ${n} real Haiku dialogues${s?' (logs sheet)':' (this browser)'}: $${c}`,realUse:'Use this value',
-  real0:'No real dialogues yet. They appear once the agent runs on the Demo tab. Until then the example is used.'}
+  real0:'No real dialogues yet. They appear once the agent runs on the Demo tab.'}
 };
-const UNIT_EN={'год':'h','хв':'min'};
+const UNIT_EN={'хв':'min'};
 const V={};
+let EST={model:'claude-haiku-5-5',turns:6};
 const L=()=>$('lang').value, T=k=>UI[L()][k];
 const n=(x,d=0)=>isFinite(x)?x.toLocaleString(L()==='uk'?'uk-UA':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-const KEY='calcV7';
-function load(){ALL.forEach(([id,d])=>V[id]=d);try{Object.assign(V,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}}
+const KEY='calcV8';
+function load(){ALL.forEach(([id,d])=>V[id]=d);try{Object.assign(V,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+ try{Object.assign(EST,JSON.parse(localStorage.getItem(KEY+'est')||'{}'))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(V));localStorage.setItem(KEY+'est',JSON.stringify(EST))}catch(e){}}
 function rows(A){return A.map(([id,d,unit,ass,t])=>{const [lab,hint]=t[L()];const u=L()==='en'?(UNIT_EN[unit]||unit):unit;
   const isEx=ass&&V[id]===d;
   return `<div class="row"><label for="i_${id}">${lab}${hint?`<small>${hint}</small>`:''}${isEx?`<small class="ex">${T('ex')}</small>`:''}</label>`
@@ -181,58 +224,104 @@ function build(){
  ALL.forEach(([id])=>{const el=$('i_'+id);el.oninput=e=>{V[id]=parseFloat(e.target.value)||0;save();calc()};el.onchange=()=>build()});
 }
 const html=X=>X.map(([a,b,f,k])=>`<div class="res${k?' key':''}"><span>${a}</span><b>${b}</b><code>${f}</code></div>`).join('');
+const heads=x=>x<=0?0:Math.ceil(x-1e-9);
+
+/* Money for one setup; calls and handoff share can be overridden to probe break-even points */
+function money(v,calls=v.calls,hoPct=v.hoPct){
+ const days=Math.max(0,v.days), personDays=Math.min(days,MAX_DAYS_PER_PERSON), personHours=HOURS_PER_PERSON_DAY*personDays;
+ const hour=personHours>0?v.salary/personHours:0, units=Math.max(0,calls)*days;
+ const fte=mins=>personHours>0?units*mins/60/personHours:0;
+ const touch=hoPct/100*v.hoMin+v.revPct/100*v.revMin;
+ const fteToday=fte(v.mpc), fteAi=fte(touch), hToday=heads(fteToday), hAi=heads(fteAi);
+ const payToday=hToday*v.salary, payAi=hAi*v.salary;
+ const dlgUah=v.dlgUsd*v.rate*(1+v.retry/100), model=units*dlgUah, fixed=Math.max(0,v.fixed);
+ const totAi=model+payAi+fixed;
+ const lostM=units*v.lostPct/100*v.pct/100, recov=lostM*v.recov/100, recMargin=recov*v.price*v.margin/100;
+ const savings=payToday-totAi;
+ return {days,personHours,hour,units,touch,fteToday,fteAi,hToday,hAi,payToday,payAi,dlgUah,model,fixed,totAi,lostM,recov,recMargin,savings,benefit:savings+recMargin};
+}
 function calc(){
- const {salary,days,hours,admins,calls,pct,mpc,lostPct,price,dlgUsd,rate,succ,hoPct,hoMin}=V;
- const h=T('h'),m=T('min');
- // step 1
- const hour=salary/(days*hours), phoneMin=calls*mpc, phoneH=phoneMin/60, load=phoneH/(hours*admins)*100;
- const bday=calls*pct/100, books=bday*days, full=salary*admins/books, ph=phoneH*hour*days/books;
+ const v=V, M=money(v), h=T('h'), m=T('min');
+ // step 1: today
+ const bookToday=M.units*v.pct/100*(1-v.lostPct/100);
  $('o1').innerHTML=html([
-  [T('rHour'),n(hour)+' ₴',`${n(salary)} ÷ (${n(days)} × ${n(hours)})`],
-  [T('rPhone'),`${n(phoneMin)} ${m} = ${n(phoneH,1)} ${h}`,`${n(calls)} × ${n(mpc)} ${m}`],
-  [T('rLoad'),`<span class="${load>100?'warn':''}">${n(load)}%</span>`,`${n(phoneH,1)} ${h} ÷ (${n(hours)} ${h} × ${n(admins)})`+(load>100?T('over'):'')],
-  [T('rBday'),n(bday,1),`${n(calls)} × ${n(pct)}%`],
-  [T('rBook'),n(books),`${n(bday,1)} × ${n(days)}`],
-  [T('rFull'),n(full,1)+' ₴',`${n(salary)} × ${n(admins)} ÷ ${n(books)}`],
-  [T('rPh'),n(ph,1)+' ₴',`${n(phoneH,1)} ${h} × ${n(hour)} ₴ × ${n(days)} ÷ ${n(books)}`,1],
+  [T('rUnits'),n(M.units),`${n(v.calls)} × ${n(M.days)}`],
+  [T('rPH'),`${n(M.personHours)} ${h}`,`7 ${h} × min(${n(M.days)}, 22)`],
+  [T('rHour'),n(M.hour)+' ₴',`${n(v.salary)} ÷ ${n(M.personHours)} ${h}`],
+  [T('rPhone'),`${n(M.units*v.mpc/60)} ${h}`,`${n(M.units)} × ${n(v.mpc)} ${m} ÷ 60`],
+  [T('rFte'),n(M.fteToday,2),`${n(M.units*v.mpc/60)} ÷ ${n(M.personHours)}`],
+  [T('rHeads'),n(M.hToday),`⌈${n(M.fteToday,2)}⌉`],
+  [T('rPay'),n(M.payToday)+' ₴',`${n(M.hToday)} × ${n(v.salary)}`,1],
+  [T('rBook'),n(bookToday),`${n(M.units)} × ${n(v.pct)}% × (100% − ${n(v.lostPct)}%)`],
+  [T('rPerBook'),n(M.payToday/bookToday,1)+' ₴',`${n(M.payToday)} ÷ ${n(bookToday)}`],
  ]);
- // step 2
- const lostD=calls*lostPct/100*pct/100, revD=lostD*price, revM=revD*days;
+ // step 2: missed calls
+ const lostD=v.calls*v.lostPct/100*v.pct/100;
  $('o2').innerHTML=html([
-  [T('rLostD'),n(lostD,1),`${n(calls)} × ${n(lostPct)}% × ${n(pct)}%`],
-  [T('rRevD'),n(revD)+' ₴',`${n(lostD,1)} × ${n(price)} ₴`],
-  [T('rRevM'),n(revM)+' ₴',`${n(revD)} ₴ × ${n(days)}`,1],
+  [T('rLostD'),n(lostD,1),`${n(v.calls)} × ${n(v.lostPct)}% × ${n(v.pct)}%`],
+  [T('rRevM'),n(M.lostM*v.price)+' ₴',`${n(lostD,1)} × ${n(v.price)} ₴ × ${n(M.days)}`],
+  [T('rMarM'),n(M.lostM*v.price*v.margin/100)+' ₴',`${n(M.lostM*v.price)} × ${n(v.margin)}%`,1],
  ]);
- // step 3
- const dlgUah=dlgUsd*rate, ho=hoPct/100*hoMin*hour/60, agent=(dlgUah+ho)/(succ/100);
+ // step 3: with the agent
+ const bookAi=bookToday+M.recov;
  $('o3').innerHTML=html([
-  [T('rDlgUah'),n(dlgUah,2)+' ₴',`$${dlgUsd} × ${n(rate,2)}`],
-  [T('rHo'),n(ho,2)+' ₴',`${n(hoPct)}% × ${n(hoMin)} ${m} × ${n(hour)} ₴ ÷ 60`],
-  [T('rAgent'),n(agent,2)+' ₴',`(${n(dlgUah,2)} + ${n(ho,2)}) ÷ ${n(succ)}%`,1],
-  [T('rRatio'),n(ph/agent,1)+T('x'),`${n(ph,1)} ÷ ${n(agent,2)}`],
+  [T('rDlg'),n(M.dlgUah,2)+' ₴',`$${v.dlgUsd} × ${n(v.rate,2)} × (100% + ${n(v.retry)}%)`],
+  [T('rModel'),n(M.model)+' ₴',`${n(M.units)} × ${n(M.dlgUah,2)} ₴`],
+  [T('rTouch'),`${n(M.touch,2)} ${m}`,`${n(v.hoPct)}% × ${n(v.hoMin)} + ${n(v.revPct)}% × ${n(v.revMin)}`],
+  [T('rFteAi'),n(M.fteAi,2),`${n(M.units)} × ${n(M.touch,2)} ${m} ÷ 60 ÷ ${n(M.personHours)}`],
+  [T('rHeadsAi'),n(M.hAi),`⌈${n(M.fteAi,2)}⌉`],
+  [T('rPayAi'),n(M.payAi)+' ₴',`${n(M.hAi)} × ${n(v.salary)}`],
+  [T('rFixed'),n(M.fixed)+' ₴',''],
+  [T('rTotAi'),n(M.totAi)+' ₴',`${n(M.model)} + ${n(M.payAi)} + ${n(M.fixed)}`,1],
+  [T('rRecov'),n(M.recov,1),`${n(M.lostM,1)} × ${n(v.recov)}%`],
+  [T('rPerBookAi'),n(M.totAi/bookAi,1)+' ₴',`${n(M.totAi)} ÷ (${n(bookToday)} + ${n(M.recov)})`],
  ]);
  // summary
- const {cutH}=V;
- const earn=revM*succ/100, sv=cutH*hour*days, cost=calls*days*dlgUah;
- $('tiles').innerHTML=[
-  ['g big',T('tEarn'),'+'+n(earn)+' ₴',`${T('rRevM').toLowerCase()} ${n(revM)} ₴ × ${n(succ)}%`],
-  ['g',T('tSave'),(sv?'+':'')+n(sv)+' ₴',sv?`${n(cutH)} ${h} × ${n(hour)} ₴ × ${n(days)}`:T('saveNone')],
-  ['r',T('tCost'),'−'+n(cost)+' ₴',`${n(calls)} × ${n(days)} × ${n(dlgUah,2)} ₴`],
- ].map(([c,a,b,f])=>`<div class="tile ${c}"><span>${a}</span><b>${b}</b><code>${f}</code></div>`).join('');
- $('total').innerHTML=`<span>${T('tot')}</span><b>${n(earn+sv-cost)} ₴</b><code style="font:12px ui-monospace,monospace;color:var(--muted)">${n(earn)} + ${n(sv)} − ${n(cost)}</code>`;
+ const setup=Math.max(0,v.setup), pay=M.benefit>0?setup/M.benefit:null, year=M.benefit*12-setup;
+ const payCls=pay==null?'r':pay<=PAYBACK_GOOD?'g':pay<=PAYBACK_MAX?'y':'r';
+ const payTxt=pay==null?T('payNo'):pay<=PAYBACK_GOOD?T('payGood'):pay<=PAYBACK_MAX?T('payOk'):T('payBad');
+ const tile=([c,a,b,f])=>`<div class="tile ${c}"><span>${a}</span><b>${b}</b><code>${f}</code></div>`;
+ $('tiles1').innerHTML=[
+  ['',T('tToday'),n(M.payToday)+' ₴',T('ppl')(M.hToday)],
+  ['b',T('tAi'),n(M.totAi)+' ₴',T('ppl')(M.hAi)+`\n+ ${n(M.model)} ₴ ${L()==='uk'?'модель':'model'} + ${n(M.fixed)} ₴`],
+  [M.savings>=0?'g':'r',T('tDiff'),(M.savings>=0?'+':'−')+n(Math.abs(M.savings))+' ₴',`${n(M.payToday)} − ${n(M.totAi)}`],
+ ].map(tile).join('');
+ $('tiles2').innerHTML=[
+  ['g',T('tRec'),'+'+n(M.recMargin)+' ₴',`${n(M.recov,1)} × ${n(v.price)} ₴ × ${n(v.margin)}%`],
+  [payCls,T('tPay'),pay==null?'—':`${n(pay,1)} ${T('mo')}`,payTxt+(pay==null?'':`\n${n(setup)} ÷ ${n(M.benefit)}`)],
+  [year>=0?'g':'r',T('tYear'),(year>=0?'+':'−')+n(Math.abs(year))+' ₴',`${n(M.benefit)} × 12 − ${n(setup)}`],
+ ].map(tile).join('');
+ // break-even calls per day (whole people make this a step function, so scan) and handoff limit
+ let be=null;const cap=Math.min(50000,Math.max(2000,Math.ceil(v.calls*10)));
+ for(let d=1;d<=cap;d++){if(money(v,d).benefit>0){be=d;break}}
+ let ho=null;for(let x=100;x>=0;x--){if(money(v,v.calls,x).benefit>0){ho=x;break}}
+ const slack=Math.max(0,M.hAi*M.personHours-M.units*M.touch/60);
+ $('verdict').innerHTML=T('vBe')(be)+(be?T('vHo')(ho):'.')+(slack>0?T('vSl')(n(slack),n(slack*M.hour)):'');
 }
 let SERVER=null; // dialogues from the shared "logs" sheet
 function dialogs(){let a=SERVER;if(!a||!a.length){try{a=JSON.parse(localStorage.getItem('dlgLog')||'[]')}catch(e){a=[]}}return a.filter(d=>/haiku/.test(d.model)&&d.cost>0)}
-function renderReal(){const D=dialogs();
- if(!D.length){$('real').textContent=T('real0');return}
- const avg=D.reduce((a,d)=>a+d.cost,0)/D.length, c=avg.toPrecision(2);
- $('real').innerHTML=`<div>${UI[L()].realN(D.length,c,!!(SERVER&&SERVER.length))}</div><button type="button" id="useReal">${T('realUse')}</button>`;
- $('useReal').onclick=()=>{V.dlgUsd=+c;save();build();calc()};
+function estimate(){const [,pin,pout]=MODELS[EST.model], N=Math.max(1,Math.round(EST.turns||1)), r=MSG_TOK*REPLY_RATIO;
+ const input=N*STATIC_TOK+N*MSG_TOK+(MSG_TOK+r)*N*(N-1)/2, output=N*r;
+ return (input*pin+output*pout)/1e6}
+function renderReal(){const D=dialogs();let s='';
+ if(!D.length)s=`<div>${T('real0')}</div>`;
+ else{const avg=D.reduce((a,d)=>a+d.cost,0)/D.length,c=avg.toPrecision(2);
+  s=`<div>${UI[L()].realN(D.length,c,!!(SERVER&&SERVER.length))}</div><button type="button" id="useReal" data-v="${c}">${T('realUse')}</button>`}
+ const e=estimate().toPrecision(2);
+ s+=`<div class="est"><b>${T('estT')}:</b><select id="estM">${Object.entries(MODELS).map(([k,[nm]])=>`<option value="${k}"${k===EST.model?' selected':''}>${nm}</option>`).join('')}</select>`
+  +`<input id="estN" type="number" min="1" step="1" value="${EST.turns}"> ${T('estTurns')} → <b>$${e}</b> <button type="button" id="useEst">${T('estUse')}</button>`
+  +`<small style="flex-basis:100%;color:var(--muted)">${T('estN')}</small></div>`;
+ $('real').innerHTML=s;
+ const use=x=>{V.dlgUsd=+x;save();build();calc()};
+ if($('useReal'))$('useReal').onclick=e=>use(e.target.dataset.v);
+ $('useEst').onclick=()=>use(estimate().toPrecision(2));
+ $('estM').onchange=e=>{EST.model=e.target.value;save();renderReal()};
+ $('estN').onchange=e=>{EST.turns=Math.max(1,parseInt(e.target.value)||1);save();renderReal()};
 }
 function applyUI(){document.documentElement.lang=L();document.title='SpaceLife — '+T('tabCalc');document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));build();calc();renderReal()}
 try{const s=localStorage.getItem('lang');if(s==='uk'||s==='en')$('lang').value=s}catch(e){}
 $('lang').onchange=()=>{try{localStorage.setItem('lang',L())}catch(e){}applyUI()};
-$('resetv').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}load();applyUI()};
+$('resetv').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'est')}catch(e){}EST={model:'claude-haiku-5-5',turns:6};load();applyUI()};
 load();applyUI();
 fetch('/api/dialog-stats').then(r=>r.json()).then(j=>{if(j.ok){SERVER=j.dialogues;renderReal()}}).catch(()=>{});
 </script>
