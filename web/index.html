@@ -233,7 +233,7 @@ const UI={
   hello:'Вітаю! Я асистент запису клініки SpaceLife. Можу записати до лікаря, розповісти про ціни й підготовку або скасувати запис. Оберіть дію нижче чи напишіть своїми словами.',
   howH:'Як це влаштовано',foot:'Особистий кейс Стаса Грицька на синтетичних даних. Не медичний сервіс.',
   note:x=>`🧪 Вигадана клініка й дані — не вводьте реальних персональних даних${x.now?` · 🕘 Київ: ${fmtNow(x.now,'uk')}`:''}`,
-  heroH:'ШІ-агент, який записує пацієнтів до клініки з чату або транскрипту дзвінка й показує кожен свій крок.',
+  heroH:'ШІ-агент запису пацієнтів',
   boxKnows:x=>`<h3>🧠 Що він знає</h3><table class="kv">
    <tr><td>${A(GH+'agent/prompts/system_v1.md','Системний промпт')}</td><td>роль, межі, «ніколи не робити», правила передачі оператору</td></tr>
    <tr><td>${A(x.kb1,'01 Клініка й лікарі')}</td><td>2 філії, години роботи, 11 лікарів і ресурсів, графіки</td></tr>
@@ -308,7 +308,7 @@ const UI={
   hello:"Hi! I'm the SpaceLife booking assistant. I can book you in with a doctor, tell you about prices and preparation, or cancel a booking. Pick an option below or just type.",
   howH:'How it is built',foot:"Stas Hrytsko's personal case on synthetic data. Not a medical service.",
   note:x=>`🧪 Fictional clinic and data — don't enter real personal data${x.now?` · 🕘 Kyiv: ${fmtNow(x.now,'en')}`:''}`,
-  heroH:'An AI agent that books clinic appointments from chat or a call transcript, and shows every step it takes.',
+  heroH:'AI patient booking agent',
   boxKnows:x=>`<h3>🧠 What it knows</h3><table class="kv">
    <tr><td>${A(GH+'agent/prompts/system_v1.md','System prompt')}</td><td>role, scope, never-do list, handoff rules</td></tr>
    <tr><td>${A(x.kb1,'01 Clinic & doctors')}</td><td>2 branches, opening hours, 11 doctors and resources, schedules</td></tr>
