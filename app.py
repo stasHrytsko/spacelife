@@ -99,13 +99,14 @@ MAX_CHARS = 800
 
 ERRORS = {  # page language: uk (default) or en
     "code": {"uk": "Невірний або відсутній код доступу.", "en": "Wrong or missing access code."},
-    "key": {"uk": "ANTHROPIC_API_KEY не задано у змінних середовища Vercel.",
-            "en": "ANTHROPIC_API_KEY is not set in Vercel environment variables."},
+    "key": {"uk": "Живий агент зараз вимкнений. Схему роботи, тест-кейси й калькулятор можна подивитися вже зараз.",
+            "en": "The live agent is switched off right now. The flow, test cases and calculator are all available."},
     "empty": {"uk": "Порожнє повідомлення.", "en": "Empty message."},
     "empty_call": {"uk": "Порожній транскрипт.", "en": "Empty transcript."},
     "limit": {"uk": f"Ліміт демо: {MAX_PATIENT_MESSAGES} повідомлень на розмову. Натисніть «Скинути».",
               "en": f"Demo limit: {MAX_PATIENT_MESSAGES} messages per conversation. Press Reset."},
-    "api": {"uk": "Помилка API моделі", "en": "Model API error"},
+    "api": {"uk": "Агент тимчасово недоступний. Спробуйте ще раз за хвилину.",
+            "en": "The agent is temporarily unavailable. Please try again in a minute."},
 }
 
 
@@ -246,7 +247,7 @@ def chat():
                 raise
             agent, reply = run(_strip_thinking(messages))
     except anthropic.APIError as e:
-        return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
+        return jsonify(error=_err('api', body), detail=f"{type(e).__name__}: {getattr(e, 'message', e)}"), 502
 
     cost = cost_usd(model, agent.usage)
     _log_turn(body, "chat", model, agent, cost)
@@ -293,7 +294,7 @@ def call():
         agent = process_call(anthropic.Anthropic(max_retries=3), model, text, mis=make_mis(scenario, [], d),
                              kb_docs=d["kb"], now=now)
     except anthropic.APIError as e:
-        return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
+        return jsonify(error=_err('api', body), detail=f"{type(e).__name__}: {getattr(e, 'message', e)}"), 502
     reply = next((t["text"] for t in reversed(agent.transcript) if t["role"] == "assistant"), "")
     _log_turn(body, "call", model, agent, cost_usd(model, agent.usage))
     return jsonify(reply=reply, events=agent.transcript, usage=agent.usage, mis_live=bool(d.get("live")), tokens=_tokens(agent),
