@@ -32,6 +32,7 @@ button{cursor:pointer}
 .tile span{display:block;font-size:13px;color:var(--muted)}
 .tile b{display:block;font-size:26px;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums}
 .tile.g b{color:var(--ok)}.tile.b b{color:var(--accent)}
+.tile.big b{font-size:34px}.tile.r b{color:var(--bad);font-size:22px}
 .tile code{display:block;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:pre-wrap}
 .total b{margin-left:auto}
 .total{margin-top:12px;padding:10px 14px;border-radius:10px;border:1px dashed var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
@@ -115,6 +116,7 @@ const F3=[
  ['succ',80,'%',1,{uk:['Діалогів, що закінчуються записом','Поки немає результатів eval'],en:['Dialogues that end in a booking','Until eval results exist']}],
  ['hoPct',20,'%',1,{uk:['Діалогів, які агент передає адміністратору','Поки немає результатів eval'],en:['Dialogues handed to an administrator','Until eval results exist']}],
  ['hoMin',5,'хв',1,{uk:['Хвилин адміністратора на одну передачу',''],en:['Administrator minutes per handoff','']}],
+ ['cutH',0,'год',0,{uk:['На скільки годин на день скоротите роботу адміністратора','0, якщо адміністратор лишається на повний день: тоді грошима економії немає'],en:['Administrator hours per day you will cut','0 if the administrator stays full time: then there is no cash saving']}],
 ];
 const ALL=F1.concat(F2,F3);
 const UI={
@@ -123,9 +125,8 @@ const UI={
   sub:'Три кроки: що коштує запис через адміністратора, скільки грошей іде разом із пропущеними дзвінками, і що змінює агент. Замініть числа на свої, результат перераховується одразу.',
   lgIn:'Жовті поля: ваші числа',lgOut:'Сірі блоки: розрахунок',
   cSum:'Підсумок на місяць',ex:'приклад',
-  t1:'Один запис',t1v:(a,b)=>`${a} → ${b}`,t1s:'адміністратор → агент',
-  t2:'Звільнений час адміністратора',t3:'Повернута виручка',tot:'Разом на місяць',
-  sumNote:'Це оцінка на прикладах, а не результат. Звільнений час стає економією, лише якщо адміністратор робить іншу корисну роботу або потрібно менше людей. Повернута виручка рахується так, ніби агент відповідає на кожен дзвінок, а записує лише частку з кроку 3.',
+  tEarn:'Додатково заробите',tSave:'Зекономите',tCost:'Витрати на агента',tot:'Разом на місяць',saveNone:'0, поки не скорочуєте години адміністратора (крок 3)',
+  sumNote:'Оцінка на прикладах, а не результат. Заробите: агент відповідає на кожен дзвінок і повертає частину пацієнтів, які зараз губляться. Зекономите: лише якщо реально скоротите години адміністратора. Витрати: агент веде всі дзвінки.',
   s1:'Адміністратор',s1q:'Скільки коштує один запис, коли його робить людина на телефоні?',
   s2:'Пропущені дзвінки',s2q:'Скільки пацієнтів і грошей клініка втрачає, бо ніхто не взяв слухавку?',
   s3:'Агент',s3q:'Скільки коштує один запис, коли його робить агент?',
@@ -144,9 +145,8 @@ const UI={
   sub:'Three steps: the cost of a booking through an administrator, the money that leaves with missed calls, and what the agent changes. Replace the numbers with yours; results update instantly.',
   lgIn:'Yellow fields: your numbers',lgOut:'Grey blocks: calculation',
   cSum:'Monthly summary',ex:'example',
-  t1:'One booking',t1v:(a,b)=>`${a} → ${b}`,t1s:'administrator → agent',
-  t2:'Administrator time freed',t3:'Recovered revenue',tot:'Total per month',
-  sumNote:'An estimate on example numbers, not a result. Freed time becomes savings only if the administrator does other useful work or fewer people are needed. Recovered revenue assumes the agent answers every call and books only the share from step 3.',
+  tEarn:'Extra revenue',tSave:'Savings',tCost:'Agent costs',tot:'Total per month',saveNone:'0 until you cut administrator hours (step 3)',
+  sumNote:'An estimate on example numbers, not a result. Extra revenue: the agent answers every call and wins back part of the patients now lost. Savings: only if you actually cut administrator hours. Costs: the agent handles all calls.',
   s1:'Administrator',s1q:'What does one booking cost when a person on the phone makes it?',
   s2:'Missed calls',s2q:'How many patients and how much money does the clinic lose because nobody picked up?',
   s3:'Agent',s3q:'What does one booking cost when the agent makes it?',
@@ -165,7 +165,7 @@ const UNIT_EN={'год':'h','хв':'min'};
 const V={};
 const L=()=>$('lang').value, T=k=>UI[L()][k];
 const n=(x,d=0)=>isFinite(x)?x.toLocaleString(L()==='uk'?'uk-UA':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-const KEY='calcV6';
+const KEY='calcV7';
 function load(){ALL.forEach(([id,d])=>V[id]=d);try{Object.assign(V,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}}
 function rows(A){return A.map(([id,d,unit,ass,t])=>{const [lab,hint]=t[L()];const u=L()==='en'?(UNIT_EN[unit]||unit):unit;
@@ -208,13 +208,14 @@ function calc(){
   [T('rRatio'),n(ph/agent,1)+T('x'),`${n(ph,1)} ÷ ${n(agent,2)}`],
  ]);
  // summary
- const save$=(ph-agent)*books, rec=revM*succ/100;
+ const {cutH}=V;
+ const earn=revM*succ/100, sv=cutH*hour*days, cost=calls*days*dlgUah;
  $('tiles').innerHTML=[
-  ['b',T('t1'),T('t1v')(n(ph,1)+' ₴',n(agent,2)+' ₴'),T('t1s')],
-  ['g',T('t2'),n(save$)+' ₴',`(${n(ph,1)} − ${n(agent,2)}) ₴ × ${n(books)}`],
-  ['g',T('t3'),n(rec)+' ₴',`${n(revM)} ₴ × ${n(succ)}%`],
+  ['g big',T('tEarn'),'+'+n(earn)+' ₴',`${T('rRevM').toLowerCase()} ${n(revM)} ₴ × ${n(succ)}%`],
+  ['g',T('tSave'),(sv?'+':'')+n(sv)+' ₴',sv?`${n(cutH)} ${h} × ${n(hour)} ₴ × ${n(days)}`:T('saveNone')],
+  ['r',T('tCost'),'−'+n(cost)+' ₴',`${n(calls)} × ${n(days)} × ${n(dlgUah,2)} ₴`],
  ].map(([c,a,b,f])=>`<div class="tile ${c}"><span>${a}</span><b>${b}</b><code>${f}</code></div>`).join('');
- $('total').innerHTML=`<span>${T('tot')}</span><b>${n(save$+rec)} ₴</b><code style="font:12px ui-monospace,monospace;color:var(--muted)">${n(save$)} + ${n(rec)}</code>`;
+ $('total').innerHTML=`<span>${T('tot')}</span><b>${n(earn+sv-cost)} ₴</b><code style="font:12px ui-monospace,monospace;color:var(--muted)">${n(earn)} + ${n(sv)} − ${n(cost)}</code>`;
 }
 let SERVER=null; // dialogues from the shared "logs" sheet
 function dialogs(){let a=SERVER;if(!a||!a.length){try{a=JSON.parse(localStorage.getItem('dlgLog')||'[]')}catch(e){a=[]}}return a.filter(d=>/haiku/.test(d.model)&&d.cost>0)}
