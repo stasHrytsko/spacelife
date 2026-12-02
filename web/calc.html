@@ -76,6 +76,8 @@ const F=[
  ['lostPct',50,'Miss',{uk:['Скільки з пропущених більше не передзвонюють, %','Ці пацієнти йдуть в іншу клініку'],en:['Of missed callers, how many never call back, %','These patients go to another clinic']}],
  ['visitPrice',900,'Miss',{uk:['Середня сума одного візиту, ₴','Скільки клініка втрачає з кожним таким пацієнтом'],en:['Average spend per visit, ₴','What the clinic loses with each such patient']}],
  ['recover',80,'Miss',{uk:['Скільки з цих втрат поверне агент, %','Агент відповідає одразу і цілодобово, але не всі напишуть у чат'],en:['How much of that loss the agent wins back, %','The agent answers instantly 24/7, but not everyone will use the chat']}],
+ ['visits',60,'Miss',{uk:['Скільки візитів клініка вже приймає за день','Усі лікарі разом, фактично'],en:['Visits the clinic already handles per day','All doctors together, actual']}],
+ ['capacity',80,'Miss',{uk:['Скільки візитів клініка може прийняти максимум за день','Повернути можна не більше пацієнтів, ніж є вільних місць'],en:['Maximum visits the clinic can take per day','You cannot win back more patients than there are free slots']}],
  ['dlgUsd',0.02,'Agent',{uk:['Скільки коштує один діалог агента, $','Береться з прогону тестів або з панелі «під капотом» у демо'],en:['Cost of one agent dialogue, $','From the eval run or the "under the hood" panel in the demo']}],
  ['retries',0.2,'Agent',{uk:['Скільки зайвих діалогів на один запис','0.2 = кожен п\'ятий пацієнт пише двічі'],en:['Extra dialogues per booking','0.2 = every fifth patient writes twice']}],
  ['handoff',15,'Agent',{uk:['Скільки діалогів агент передає людині, %','Складні випадки: оплата, скарги, симптоми'],en:['Dialogues the agent hands to a human, %','Hard cases: payments, complaints, symptoms']}],
@@ -90,7 +92,7 @@ const UI={
   sub:'Оцінка Фермі. Вставте свої цифри: всі поля редагуються і зберігаються у вашому браузері. Значення за замовчуванням лише приклад, а не дані клініки.',
   cAdmin:'👩‍💼 Адміністратор',cMiss:'📞 Пропущені дзвінки',cAgent:'🤖 Агент',cSum:'Підсумок',ex:'✎ приклад, впишіть своє',
   oMonthly:'Повна вартість адміна на місяць',oHour:'Вартість години',oBookM:'Записів на місяць (усі адміни)',oFull:'Запис, якщо рахувати всю зарплату',oPhone:'Запис, тільки час на телефоні (чесне порівняння)',
-  oMissDay:'Пропущено на день',oLostDay:'Втрачено пацієнтів на день',oLostM:'Втрачена виручка на місяць',
+  oMissDay:'Пропущено на день',oLostDay:'Втрачено пацієнтів на день',oLostM:'Втрачена виручка на місяць',oFree:'Вільних місць на день',oRecDay:'Повернено пацієнтів на день',capNote:'обмежено вільними місцями',
   oDlg:'Діалоги з повторами, на запис',oHand:'Час оператора на передачі, на запис',oAgent:'Агент за успішний запис',
   tAgent:'Агент за запис',tAdmin:'Адмін за запис (телефон)',tSave:'Економія на місяць',tSaveI:'на тому ж обсязі записів',tRec:'Повернена виручка на місяць',tRecI:'пропущені дзвінки, які підхопить агент',tCheaper:'у {x} раз дешевше',tDearer:'у {x} раз дорожче',
   sumNote:'Порівнюємо агента з частиною зарплати, яка йде на телефон і запис. Решту роботи адміністратора агент не замінює.'},
@@ -99,7 +101,7 @@ const UI={
   sub:'A Fermi estimate. Type your own numbers: every field is editable and saved in your browser. Defaults are only an example, not clinic data.',
   cAdmin:'👩‍💼 Administrator',cMiss:'📞 Missed calls',cAgent:'🤖 Agent',cSum:'Summary',ex:'✎ example, type your own',
   oMonthly:'Full admin cost per month',oHour:'Cost per hour',oBookM:'Bookings per month (all admins)',oFull:'Per booking, whole salary',oPhone:'Per booking, phone time only (fair comparison)',
-  oMissDay:'Missed per day',oLostDay:'Patients lost per day',oLostM:'Revenue lost per month',
+  oMissDay:'Missed per day',oLostDay:'Patients lost per day',oLostM:'Revenue lost per month',oFree:'Free slots per day',oRecDay:'Patients won back per day',capNote:'capped by free slots',
   oDlg:'Dialogues incl. retries, per booking',oHand:'Operator time on handoffs, per booking',oAgent:'Agent per successful booking',
   tAgent:'Agent per booking',tAdmin:'Admin per booking (phone)',tSave:'Savings per month',tSaveI:'at the same booking volume',tRec:'Recovered revenue per month',tRecI:'missed calls the agent picks up',tCheaper:'{x}× cheaper',tDearer:'{x}× more expensive',
   sumNote:'The agent is compared with the share of salary spent on phone and booking. It does not replace the rest of the administrator\'s work.'}
@@ -123,28 +125,31 @@ const out=(k,v)=>`<div class="out"><span>${T(k)}</span><b>${v}</b></div>`;
 function calc(){
   const v=V, monthly=v.salary*(1+v.tax/100), hourly=monthly/((v.days*v.hours)||1);
   const bookM=v.admins*v.bpd*v.days, perFull=monthly/((v.bpd*v.days)||1), perPhone=perFull*v.phone/100;
-  const missDay=v.calls*v.missPct/100, lostDay=missDay*v.lostPct/100, lostM=lostDay*v.visitPrice*v.days, recM=lostM*v.recover/100;
+  const missDay=v.calls*v.missPct/100, lostDay=missDay*v.lostPct/100, lostM=lostDay*v.visitPrice*v.days;
+  const free=Math.max(0,v.capacity-v.visits), wantDay=lostDay*v.recover/100, recDay=Math.min(wantDay,free), capped=wantDay>free, recM=recDay*v.visitPrice*v.days;
   const dlg=v.dlgUsd*v.usd*(1+v.retries), hand=v.handoff/100*v.opMin/60*hourly, agent=(dlg+hand)/((v.success/100)||1);
   const save=(perPhone-agent)*bookM, ratio=agent>0?perPhone/agent:0;
   $('oAdmin').innerHTML=out('oMonthly',money(monthly))+out('oHour',money(hourly))+out('oBookM',num(bookM,0))+out('oFull',money(perFull))+out('oPhone',money(perPhone));
-  $('oMiss').innerHTML=out('oMissDay',num(missDay))+out('oLostDay',num(lostDay))+out('oLostM',money(lostM));
+  $('oMiss').innerHTML=out('oMissDay',num(missDay))+out('oLostDay',num(lostDay))+out('oLostM',money(lostM))+out('oFree',num(free))+out('oRecDay',num(recDay)+(capped?' ⚠︎':''));
   $('oAgent').innerHTML=out('oDlg',money(dlg))+out('oHand',money(hand))+out('oAgent',money(agent));
   const rt=ratio>=1?T('tCheaper').replace('{x}',num(ratio)):T('tDearer').replace('{x}',num(ratio?1/ratio:0));
   $('tiles').innerHTML=
     `<div class="tile"><span>${T('tAgent')} vs ${T('tAdmin').toLowerCase()}</span><b>${money(agent)}</b> <b style="font-size:16px;color:var(--muted)">vs ${money(perPhone)}</b><i class="${ratio>=1?'good':'badc'}">${rt}</i></div>`+
     `<div class="tile"><span>${T('tSave')}</span><b class="${save>=0?'good':'badc'}">${money(save)}</b><i>${T('tSaveI')} (${num(bookM,0)})</i></div>`+
-    `<div class="tile"><span>${T('tRec')}</span><b class="good">${money(recM)}</b><i>${T('tRecI')}</i></div>`;
+    `<div class="tile"><span>${T('tRec')}</span><b class="good">${money(recM)}</b><i>${T('tRecI')}${capped?' · ⚠︎ '+T('capNote'):''}</i></div>`;
   $('formula').textContent=L()==='uk'?
 `адмін/міс   = зарплата × (1 + податок)                      = ${money(monthly)}
 година      = адмін/міс ÷ (днів × годин)                    = ${money(hourly)}
 запис_адмін = адмін/міс ÷ (записів/день × днів) × частка_телефону = ${money(perPhone)}
 запис_агент = (діалог × курс × (1 + повтори) + передачі × хв/60 × година) ÷ успішність = ${money(agent)}
-втрати/міс  = дзвінки × пропущені% × не_передзвонять% × чек × днів = ${money(lostM)}`:
+втрати/міс  = дзвінки × пропущені% × не_передзвонять% × чек × днів = ${money(lostM)}
+повернено   = min(втрачені/день × поверне%, макс_візитів − візити) × чек × днів = ${money(recM)}${capped?'   ⚠︎ обмежено вільними місцями ('+num(free)+'/день)':''}`:
 `admin/month   = salary × (1 + tax)                              = ${money(monthly)}
 hour          = admin/month ÷ (days × hours)                    = ${money(hourly)}
 admin/booking = admin/month ÷ (bookings/day × days) × phone share = ${money(perPhone)}
 agent/booking = (dialogue × rate × (1 + retries) + handoff% × min/60 × hour) ÷ success = ${money(agent)}
-lost/month    = calls × missed% × never-back% × visit price × days = ${money(lostM)}`;
+lost/month    = calls × missed% × never-back% × visit price × days = ${money(lostM)}
+recovered     = min(lost/day × win-back%, capacity − visits) × visit price × days = ${money(recM)}${capped?'   ⚠︎ capped by free slots ('+num(free)+'/day)':''}`;
 }
 function applyUI(){document.documentElement.lang=L();document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
   document.title='SpaceLife — '+(L()==='uk'?'калькулятор':'calculator');build();calc()}
