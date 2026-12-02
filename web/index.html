@@ -58,6 +58,14 @@ form input{flex:1;min-width:0}
 .handoff{border-color:var(--warn)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
 .stats span{color:var(--muted)}
+#tokd{border-bottom:1px solid var(--line);padding:6px 14px 10px;font-size:12.5px}
+#tokd summary{cursor:pointer;color:var(--accent);font-weight:600;padding:2px 0}
+#tokd h4{margin:8px 0 4px;font-size:12.5px}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) 64px 40px;gap:2px 8px;align-items:center}
+.tk .bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);margin-bottom:3px}
+.tk .bar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.tk .n{text-align:right;font-variant-numeric:tabular-nums}.tk .p{text-align:right;color:var(--muted)}
+#tokd .k{color:var(--muted);margin-top:6px}
 .empty{color:var(--muted);font-size:13px}
 
 #flowcard{max-width:1200px;margin:16px auto 0;padding:0 16px}
@@ -152,6 +160,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
       <span data-i="stBooks"></span><div id="books">–</div>
       <span data-i="stHand"></span><div id="hand">0</div>
     </div>
+    <details id="tokd" hidden><summary data-i="tokSum"></summary><div id="tokbody"></div></details>
     <div id="events"></div>
   </section>
 </main>
@@ -255,7 +264,12 @@ const UI={
   chanH:'Канал пацієнта',chChat:'💬 Чат',chCall:'📞 Транскрипт дзвінка',
   callHint:'Дзвінок уже відбувся і його розшифровано. Оберіть записаний дзвінок або вставте свій і обробіть його. Агент не може нічого перепитати: він або діє, або передає оператору.',
   phCall:'Вставте транскрипт дзвінка…',callGo:'▶ Обробити дзвінок',phMsg:'Пишіть як пацієнт (українською або англійською)…',sendB:'Надіслати',
-  sideH:'Під капотом',stTok:'Токени вхід / вихід',stCost:'Вартість цього діалогу',stBooks:'Нові записи в МІС',stMis:'Система запису',
+  sideH:'Під капотом',stTok:'Токени вхід / вихід',tokSum:'🔍 Куди йдуть токени',
+  tkIn:'Вхід',tkOut:'Вихід',tkCalls:n=>`запитів до моделі: ${n}`,
+  tk:{role:'Системний промпт (роль, межі, правила)',kb:'База знань (3 документи)',tools:'Описи 5 інструментів',history:'≈ Попередні репліки розмови',turn:'≈ Поточний хід: повідомлення, виклики й відповіді МІС',extract:'Витяг полів із дзвінка',
+    reply:'≈ Відповіді пацієнту',tool_calls:'≈ Виклики інструментів',thinking:'≈ Міркування моделі'},
+  tkCache:(r,w,f)=>`Із кешу: ${r} (у 10 разів дешевше) · записано в кеш: ${w} · без кешу: ${f}`,
+  tkWhy:'Кожен виклик інструмента — окремий запит до моделі, і щоразу вона знову отримує промпт, базу знань і описи інструментів. Тому вхід росте з кожним кроком, а кеш робить ці повтори дешевшими. ≈ — оцінка за обсягом тексту, решта — точний підрахунок.',stCost:'Вартість цього діалогу',stBooks:'Нові записи в МІС',stMis:'Система запису',
   misLive:x=>`🟢 Google Sheets · ${A(x.slots,'розклад')} · ${A(x.bookings,'записи')}`,misMem:'⚪ демо-копія в пам\'яті',stHand:'Передачі оператору',
   evEmpty:"Почніть діалог у чаті: тут з'явиться кожен крок агента — що він запитав у системі запису (МІС), що вона відповіла і чи передав він розмову оператору.",structured:'структурований вивід',
   endBooked:'✅ Запис створено',endMoved:'🔁 Запис перенесено',endCancelled:'✖️ Запис скасовано',endHandoff:'🙋 Розмову передано оператору',endCall:'📞 Дзвінок оброблено',
@@ -324,7 +338,12 @@ const UI={
   chanH:'Patient channel',chChat:'💬 Chat',chCall:'📞 Call transcript',
   callHint:"The call already happened and was transcribed. Pick a recorded call or paste your own, then process it. The agent can't ask the caller anything: it either acts or hands off to an operator.",
   phCall:'Paste a call transcript…',callGo:'▶ Process call',phMsg:'Write as a patient (Ukrainian or English)…',sendB:'Send',
-  sideH:'Under the hood',stTok:'Tokens in / out',stCost:'Cost of this dialogue',stBooks:'New bookings in MIS',stMis:'Booking system',
+  sideH:'Under the hood',stTok:'Tokens in / out',tokSum:'🔍 Where the tokens go',
+  tkIn:'Input',tkOut:'Output',tkCalls:n=>`model requests: ${n}`,
+  tk:{role:'System prompt (role, scope, rules)',kb:'Knowledge base (3 docs)',tools:'Schemas of the 5 tools',history:'≈ Earlier turns of the chat',turn:'≈ This turn: message, tool calls and MIS results',extract:'Call field extraction',
+    reply:'≈ Replies to the patient',tool_calls:'≈ Tool calls',thinking:'≈ Model thinking'},
+  tkCache:(r,w,f)=>`From cache: ${r} (10× cheaper) · written to cache: ${w} · uncached: ${f}`,
+  tkWhy:'Every tool call is a separate model request, and each one re-sends the prompt, knowledge base and tool schemas. That is why input grows with every step; the cache makes those repeats cheaper. ≈ is an estimate by text length, the rest is counted exactly.',stCost:'Cost of this dialogue',stBooks:'New bookings in MIS',stMis:'Booking system',
   misLive:x=>`🟢 Google Sheets · ${A(x.slots,'schedule')} · ${A(x.bookings,'bookings')}`,misMem:'⚪ in-memory demo copy',stHand:'Handoffs to human',
   evEmpty:'Start a chat: every agent step shows up here: what it asked the booking system (MIS), what came back, and whether it handed off to an operator.',structured:'structured output',
   endBooked:'✅ Booking created',endMoved:'🔁 Booking rescheduled',endCancelled:'✖️ Booking cancelled',endHandoff:'🙋 Handed off to an operator',endCall:'📞 Call processed',
@@ -362,6 +381,7 @@ function applyUI(){
   document.querySelectorAll('[data-i]').forEach(el=>{let v=U(el.dataset.i);if(typeof v==='function')v=v(x);if(typeof v!=='string')return;if(el instanceof SVGElement)el.textContent=v;else el.innerHTML=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=U(el.dataset.ph));
   document.querySelectorAll('[data-t]').forEach(el=>el.title=U(el.dataset.t));
+  if(typeof renderTok==='function'&&TOK)renderTok();
   $('misst').innerHTML=CFG.mis_live?U('misLive')(x):(CFG.now?U('misMem'):'–');
   $('evalstatus').innerHTML=(INSP&&INSP.results.length)?U('evalRes')+INSP.results.map(f=>`<a href="https://github.com/stasHrytsko/spacelife/blob/main/results/${encodeURIComponent(f)}" target="_blank">${esc(f.replace('.md',''))}</a>`).join(' · '):U('evalNone');
   [...$('model').options].forEach(o=>o.textContent=U('mName')[o.value]||o.value);
@@ -554,6 +574,29 @@ fetch('/api/inspect').then(r=>r.json()).then(j=>{
   INSP=j; CASES=j.cases; DS=j.data_source; applyUI();
 }).catch(()=>{});
 let totals={calls:0,in:0,out:0,cost:0};
+let TOK=null;
+function addTok(t){
+  if(!t)return;
+  if(!TOK)TOK={calls:0,in:{},out:{},cache:{read:0,write:0,fresh:0}};
+  TOK.calls+=t.calls||0;
+  for(const [k,v] of Object.entries(t.in||{}))TOK.in[k]=(TOK.in[k]||0)+v;
+  for(const [k,v] of Object.entries(t.out||{}))TOK.out[k]=(TOK.out[k]||0)+v;
+  if(t.extract){TOK.in.extract=(TOK.in.extract||0)+t.extract.in;TOK.out.extract=(TOK.out.extract||0)+t.extract.out}
+  for(const k of ['read','write','fresh'])TOK.cache[k]+=(t.cache||{})[k]||0;
+  renderTok();
+}
+function renderTok(){
+  const d=$('tokd'); if(!TOK){d.hidden=true;return} d.hidden=false;
+  const L=U('tk'), f=n=>Math.round(n).toLocaleString();
+  const block=(title,obj,keys)=>{const sum=keys.reduce((a,k)=>a+(obj[k]||0),0)||1;
+    return `<h4>${title}: ${f(sum)}</h4><div class="tk">`+keys.filter(k=>obj[k]).map(k=>{const p=100*obj[k]/sum;
+      return `<div>${L[k]}</div><div class="n">${f(obj[k])}</div><div class="p">${p.toFixed(0)}%</div><div class="bar"><i style="width:${p.toFixed(1)}%"></i></div>`}).join('')+'</div>'};
+  $('tokbody').innerHTML=`<div class="k">${U('tkCalls')(TOK.calls)}</div>`
+    +block(U('tkIn'),TOK.in,['role','kb','tools','history','turn','extract'])
+    +`<div class="k">${U('tkCache')(f(TOK.cache.read),f(TOK.cache.write),f(TOK.cache.fresh))}</div>`
+    +block(U('tkOut'),TOK.out,['reply','tool_calls','thinking','extract'])
+    +`<div class="k">${U('tkWhy')}</div>`;
+}
 async function send(text){
   if(!text.trim())return;
   ENDED=false; add('me',text); $('t').value=''; const wait=add('typing',U('thinking')); BUSY=true; const anim=flowIn(); $('chips').innerHTML='';
@@ -570,6 +613,7 @@ async function send(text){
     await flowOut();
     add('bot',j.reply||U('empty')); lastReply=j.reply||''; W.step='chat';
     endCard(outcome(j.events,false)); renderQuick(); $('log').scrollTop=1e9;
+    addTok(j.tokens);
     const u=j.usage; totals.calls+=1;
     totals.in+=u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens; totals.out+=u.output_tokens; totals.cost+=j.cost_usd;
     $('tok').textContent=`${totals.in.toLocaleString()} / ${totals.out.toLocaleString()}`;
@@ -602,6 +646,7 @@ $('callgo').onclick=async()=>{
     clearFlow(); lit(['n-agent'],'on'); lit(['e-out'],'on'); lit(['n-patient'],'okN'); cap(U('cCallOut')); await sleep(STEP); clearFlow(); cap(U('cCallDone'));
     add('bot',j.reply||U('empty'));
     endCard(outcome(j.events,true));
+    addTok(j.tokens);
     const u=j.usage; totals.in+=u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens; totals.out+=u.output_tokens; totals.cost+=j.cost_usd;
     $('tok').textContent=`${totals.in.toLocaleString()} / ${totals.out.toLocaleString()}`; $('cost').textContent='$'+totals.cost.toFixed(4);
     $('books').textContent=j.new_bookings.length?j.new_bookings.map(b=>`${b.booking_id} ${b.date} ${b.time} ${b.resource_id}`).join(', '):U('none');
@@ -609,7 +654,7 @@ $('callgo').onclick=async()=>{
   finally{$('callgo').disabled=false;BUSY=false}
 };
 $('f').onsubmit=e=>{e.preventDefault();send($('t').value)};
-$('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};resetFlow();reset();lastReply='';go('intent')};
+$('reset').onclick=()=>{totals={calls:0,in:0,out:0,cost:0};TOK=null;renderTok();resetFlow();reset();lastReply='';go('intent')};
 $('lang').onchange=()=>{applyUI();if(!S.messages.length)reset();renderQuick()};
 $('model').onchange=()=>{$('reset').onclick()};  // a new model starts a new conversation
 try{const sv=localStorage.getItem('lang');if(sv==='uk'||sv==='en')$('lang').value=sv}catch(e){}

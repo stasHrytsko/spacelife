@@ -9,6 +9,7 @@ import anthropic
 
 from .clock import FIXED_NOW, now_text, today_text
 from .mis import MIS
+from .tokens import breakdown, chars, static_profile
 from .tools import TOOLS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,6 +37,7 @@ class BookingAgent:
         self.model = model
         self.prompt_version = prompt_version
         self.system = load_system_prompt(prompt_version, kb_docs, now) + (("\n\n" + extra_system) if extra_system else "")
+        self.role_text = self.system.replace(load_kb(kb_docs), "", 1)  # prompt without the knowledge base
         self.mis = mis or MIS()
         self.effort = effort or None
         self.client = client or anthropic.Anthropic(max_retries=4)
@@ -45,6 +47,7 @@ class BookingAgent:
         self.usage = {"input_tokens": 0, "output_tokens": 0,
                       "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}
         self.api_calls = 0
+        self.calls: list[dict] = []  # per API call: usage + what was sent/returned, for the token breakdown
 
     def _create(self):
         kwargs = dict(
@@ -64,6 +67,11 @@ class BookingAgent:
             self.usage[k] += getattr(u, k, 0) or 0
         self.api_calls += 1
 
+    def token_breakdown(self) -> dict:
+        """Where this turn's tokens went (see agent/tokens.py)."""
+        prof = static_profile(self.client, self.model, self.role_text, self.system, TOOLS)
+        return breakdown(prof, self.calls)
+
     def _run_tool(self, name: str, args: dict) -> dict:
         if name == "handoff_to_human":
             self.handoffs.append(args)
@@ -75,16 +83,27 @@ class BookingAgent:
 
     def send(self, user_text: str) -> str:
         """Send one patient message, run tools until the model answers, return the reply text."""
+        turn_start = len(self.messages)
         self.messages.append({"role": "user", "content": user_text})
         self.transcript.append({"role": "patient", "text": user_text})
         for _ in range(MAX_TOOL_ROUNDS):
             resp = self._create()
             self._add_usage(resp.usage)
+            blocks = [b.model_dump(mode="json", exclude_none=True) if hasattr(b, "model_dump") else b for b in resp.content]
+            g = lambda b, k, d="": b.get(k, d) if isinstance(b, dict) else getattr(b, k, d)  # noqa: E731
+            self.calls.append({
+                "usage": {k: getattr(resp.usage, k, 0) or 0 for k in self.usage},
+                "history_chars": chars(self.messages[:turn_start]),
+                "turn_chars": chars(self.messages[turn_start:]),
+                "out_text_chars": sum(len(g(b, "text") or "") for b in blocks if g(b, "type") == "text"),
+                "out_tool_chars": sum(len(g(b, "name")) + len(json.dumps(g(b, "input", {}) or {}, ensure_ascii=False, default=str))
+                                      for b in blocks if g(b, "type") == "tool_use"),
+                "out_tool_n": sum(1 for b in blocks if g(b, "type") == "tool_use"),
+                "out_thinking_n": sum(1 for b in blocks if g(b, "type") in ("thinking", "redacted_thinking")),
+            })
             # Append the full content (incl. thinking blocks, unchanged) so the conversation stays valid.
             # Stored as plain dicts so a stateless web backend can round-trip it as JSON.
-            self.messages.append({"role": "assistant",
-                                  "content": [b.model_dump(mode="json", exclude_none=True) if hasattr(b, "model_dump") else b
-                                              for b in resp.content]})
+            self.messages.append({"role": "assistant", "content": blocks})
 
             if resp.stop_reason == "refusal":
                 self.transcript.append({"role": "assistant", "text": "[model refusal]"})

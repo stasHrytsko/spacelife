@@ -118,6 +118,19 @@ def index():
     return send_file(ROOT / "web" / "index.html")
 
 
+def _tokens(agent) -> dict | None:
+    """Per-turn token breakdown; anything not from the agent's own calls (call extraction) goes to 'extract'."""
+    try:
+        t = agent.token_breakdown()
+    except Exception:  # noqa: BLE001 - nice-to-have, never break the chat for it
+        return None
+    u = agent.usage
+    total_in = u["input_tokens"] + u["cache_read_input_tokens"] + u["cache_creation_input_tokens"]
+    t["extract"] = {"in": max(0, total_in - sum(t["in"].values())),
+                    "out": max(0, u["output_tokens"] - sum(t["out"].values()))}
+    return t
+
+
 def _mis_live() -> bool:
     """Fast answer for page load: is the live Sheets MIS configured? Chat replies report the real state."""
     from agent import sheets_mis
@@ -200,6 +213,7 @@ def chat():
         messages=agent.messages,
         mis_log=agent.mis.log,
         usage=agent.usage,
+        tokens=_tokens(agent),
         cost_usd=cost_usd(model, agent.usage),
         data_source=d["source"],
         mis_live=bool(d.get("live")),
@@ -238,7 +252,7 @@ def call():
     except anthropic.APIError as e:
         return jsonify(error=f"{_err('api', body)}: {type(e).__name__}: {getattr(e, 'message', e)}"), 502
     reply = next((t["text"] for t in reversed(agent.transcript) if t["role"] == "assistant"), "")
-    return jsonify(reply=reply, events=agent.transcript, usage=agent.usage, mis_live=bool(d.get("live")),
+    return jsonify(reply=reply, events=agent.transcript, usage=agent.usage, mis_live=bool(d.get("live")), tokens=_tokens(agent),
                    cost_usd=cost_usd(model, agent.usage), new_bookings=agent.mis.new_bookings(),
                    cancelled=agent.mis.cancelled_ids())
 
