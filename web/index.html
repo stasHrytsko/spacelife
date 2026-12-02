@@ -40,6 +40,14 @@ form input{flex:1;min-width:0}
 .chips button{font-size:14px;padding:6px 12px;border-radius:999px;border-color:var(--accent);color:var(--accent)}
 .chips button.back{border-color:var(--line);color:var(--muted)}
 .chips .hint{width:100%;font-size:12px;color:var(--muted)}
+.endcard{align-self:stretch;border:1px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card));border-radius:12px;padding:10px 14px;font-size:14px}
+.endcard.wn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--card))}
+.endcard b.t{display:block;font-size:15px;margin-bottom:4px}
+.endcard .row{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--ink)}
+.endcard .row span{color:var(--muted)}
+.endcard .end{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.endcard a{color:var(--accent)}
+.chips button.new{background:var(--accent);color:#fff}
 #side{gap:0;height:min(68vh,620px)}
 @media (max-width:820px){#side{height:auto}#events{max-height:60vh}}
 #events{overflow-y:auto;flex:1;min-height:0;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
@@ -249,7 +257,13 @@ const UI={
   phCall:'Вставте транскрипт дзвінка…',callGo:'▶ Обробити дзвінок',phMsg:'Пишіть як пацієнт (українською або англійською)…',sendB:'Надіслати',
   sideH:'Під капотом',stTok:'Токени вхід / вихід',stCost:'Вартість цього діалогу',stBooks:'Нові записи в МІС',stMis:'Система запису',
   misLive:x=>`🟢 Google Sheets · ${A(x.slots,'розклад')} · ${A(x.bookings,'записи')}`,misMem:'⚪ демо-копія в пам\'яті',stHand:'Передачі оператору',
-  evEmpty:"Почніть діалог у чаті: тут з'явиться кожен крок агента — що він запитав у системі запису (МІС), що вона відповіла і чи передав він розмову оператору.",structured:'структурований вивід',kbOnly:'Відповідь з бази знань, без звернення до МІС.',
+  evEmpty:"Почніть діалог у чаті: тут з'явиться кожен крок агента — що він запитав у системі запису (МІС), що вона відповіла і чи передав він розмову оператору.",structured:'структурований вивід',
+  endBooked:'✅ Запис створено',endMoved:'🔁 Запис перенесено',endCancelled:'✖️ Запис скасовано',endHandoff:'🙋 Розмову передано оператору',endCall:'📞 Дзвінок оброблено',
+  endHandoffT:'Оператор отримав резюме розмови й зв\'яжеться з пацієнтом.',endNo:'Агент не записав і не передав оператору: див. відповідь вище.',
+  endFoot:'Розмову завершено. Можна поставити ще питання або почати нову.',endSheet:'Подивитися в таблиці записів',newChat:'↺ Нова розмова',
+  fNo:'№',fSvc:'Послуга',fDoc:'Лікар',fBr:'Філія',fWhen:'Коли',
+  svc:{therapist_consult:'Терапевт',cardiologist_consult:'Кардіолог',ecg:'ЕКГ',dermatologist_consult:'Дерматолог',gynecologist_consult:'Гінеколог',pediatrician_consult:'Педіатр',neurologist_consult:'Невролог',ultrasound_abdominal:'УЗД черевної порожнини',ultrasound_thyroid:'УЗД щитоподібної залози',blood_cbc:'Загальний аналіз крові',blood_biochem:'Біохімія крові',swab_test:'Мазок',checkup_basic:'Чекап'},
+  br:{center:'Центр',left_bank:'Лівий берег'},kbOnly:'Відповідь з бази знань, без звернення до МІС.',
   newConv:m=>`Нова розмова · ${m}`,thinking:'Агент думає…',processing:'…обробляю дзвінок',empty:'(порожньо)',none:'немає',err:'Помилка: ',
   cIn:'Повідомлення пацієнта йде агенту',cThink:'Агент читає повідомлення, промпт і базу знань і вирішує, що робити…',
   cExtract:'LLM витягує структуровані поля з «брудного» транскрипту…',
@@ -312,7 +326,13 @@ const UI={
   phCall:'Paste a call transcript…',callGo:'▶ Process call',phMsg:'Write as a patient (Ukrainian or English)…',sendB:'Send',
   sideH:'Under the hood',stTok:'Tokens in / out',stCost:'Cost of this dialogue',stBooks:'New bookings in MIS',stMis:'Booking system',
   misLive:x=>`🟢 Google Sheets · ${A(x.slots,'schedule')} · ${A(x.bookings,'bookings')}`,misMem:'⚪ in-memory demo copy',stHand:'Handoffs to human',
-  evEmpty:'Start a chat: every agent step shows up here: what it asked the booking system (MIS), what came back, and whether it handed off to an operator.',structured:'structured output',kbOnly:'Answered from the knowledge base, no MIS call.',
+  evEmpty:'Start a chat: every agent step shows up here: what it asked the booking system (MIS), what came back, and whether it handed off to an operator.',structured:'structured output',
+  endBooked:'✅ Booking created',endMoved:'🔁 Booking rescheduled',endCancelled:'✖️ Booking cancelled',endHandoff:'🙋 Handed off to an operator',endCall:'📞 Call processed',
+  endHandoffT:'The operator got a summary of the conversation and will contact the patient.',endNo:'The agent neither booked nor handed off: see the reply above.',
+  endFoot:'Conversation finished. You can ask more or start a new one.',endSheet:'See it in the bookings sheet',newChat:'↺ New chat',
+  fNo:'ID',fSvc:'Service',fDoc:'Doctor',fBr:'Branch',fWhen:'When',
+  svc:{therapist_consult:'Therapist',cardiologist_consult:'Cardiologist',ecg:'ECG',dermatologist_consult:'Dermatologist',gynecologist_consult:'Gynecologist',pediatrician_consult:'Pediatrician',neurologist_consult:'Neurologist',ultrasound_abdominal:'Abdominal ultrasound',ultrasound_thyroid:'Thyroid ultrasound',blood_cbc:'Complete blood count',blood_biochem:'Blood biochemistry',swab_test:'Swab test',checkup_basic:'Check-up'},
+  br:{center:'Center',left_bank:'Left Bank'},kbOnly:'Answered from the knowledge base, no MIS call.',
   newConv:m=>`New conversation · ${m}`,thinking:'Agent is thinking…',processing:'…processing call',empty:'(empty)',none:'none',err:'Error: ',
   cIn:'Patient message goes to the agent',cThink:'Agent reads the message, prompt and knowledge base and decides what to do…',
   cExtract:'LLM extracts structured fields from the messy transcript…',
@@ -376,8 +396,37 @@ function ev(e){
   }
   box.appendChild(d); box.scrollTop=1e9;
 }
+const DOCS={kovalenko:'Iryna Kovalenko',bondar:'Oleh Bondar',shevchuk:'Andrii Shevchuk',lytvyn:'Marta Lytvyn',moroz:'Nataliia Moroz',ivanova:'Olena Ivanova',petrenko:'Viktor Petrenko',hnatiuk:'Serhii Hnatiuk',tkach:'Yuliia Tkach',lab_center:'Lab',lab_left:'Lab'};
+let ENDED=false;
+// outcome of this turn -> a closing card, so the visitor sees the dialogue reached its result
+function outcome(events,call){
+  const t=events.filter(e=>e.role==='tool');
+  const ok=n=>t.filter(e=>e.name===n&&e.result&&e.result.ok);
+  const b=ok('book'), c=ok('cancel'), h=t.filter(e=>e.name==='handoff_to_human');
+  if(b.length) return {kind:c.length?'endMoved':'endBooked',book:b[b.length-1],cancel:c[0]};
+  if(c.length) return {kind:'endCancelled',cancel:c[0]};
+  if(h.length) return {kind:'endHandoff',warn:true};
+  if(call) return {kind:'endCall',warn:true,text:U('endNo')};
+  return null;
+}
+function endCard(o){
+  if(!o)return; ENDED=true;
+  const d=document.createElement('div'); d.className='endcard'+(o.warn?' wn':'');
+  let h=`<b class="t">${U(o.kind)}</b>`;
+  if(o.book){const r=o.book.result,a=o.book.args;
+    h+=`<div class="row"><div><span>${U('fNo')}</span> <b>${esc(r.booking_id)}</b></div><div><span>${U('fSvc')}</span> ${esc(U('svc')[a.service]||a.service)}</div>
+      <div><span>${U('fDoc')}</span> ${esc(DOCS[r.resource_id]||r.resource_id)}</div><div><span>${U('fBr')}</span> ${esc(U('br')[r.branch]||r.branch)}</div>
+      <div><span>${U('fWhen')}</span> <b>${esc(fmtDay(r.date))}, ${esc(r.time)}</b></div></div>`}
+  if(o.cancel)h+=`<div class="row"><div><span>${o.book?U('endCancelled').replace(/^\S+\s/,''):U('fNo')}</span> <s>${esc(o.cancel.result.booking_id)}</s></div></div>`;
+  if(o.kind==='endHandoff')h+=`<div>${U('endHandoffT')}</div>`;
+  if(o.text)h+=`<div>${esc(o.text)}</div>`;
+  const x=ctx(); h+=`<div class="end">${U('endFoot')}${(o.book||o.cancel)&&x.live&&x.bookings?` · ${A(x.bookings,U('endSheet'))}`:''}</div>`;
+  d.innerHTML=h; $('log').appendChild(d); $('log').scrollTop=1e9;
+}
+function fmtDay(iso){return kyivDate(iso).toLocaleDateString(L()==='uk'?'uk-UA':'en-GB',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'})}
 function note(t){const box=$('events');if(box.querySelector('.empty'))box.innerHTML='';const d=document.createElement('div');d.className='ev';d.innerHTML='📘 '+esc(t);box.appendChild(d);box.scrollTop=1e9}
 function reset(){
+  ENDED=false;
   S={messages:[],mis_log:[],handoffs:0,usage:null,now:null};
   $('log').innerHTML='';$('events').innerHTML=`<div class="empty">${U('evEmpty')}</div>`;
   $('tok').textContent='–';$('cost').textContent='–';$('books').textContent='–';$('hand').textContent='0';
@@ -489,6 +538,7 @@ function renderQuick(){
   if(W.step==='day'){qhint(t.day);days(l).forEach(d=>qbtn(d,()=>go('time',{day:d})));qbtn(t.back,()=>go('svc'),'back');return}
   if(W.step==='time'){qhint(t.time);TOD[l].forEach(([b,ph])=>qbtn(b,()=>{W.step='chat';send(t.compose(W.svc,W.day,ph))}));qbtn(t.back,()=>go('day'),'back');return}
   if(['ask','cancel','test'].includes(W.step)){const list=t[W.step+'q'];list.forEach(([msg,lab])=>qbtn(lab,()=>{W.step='chat';send(msg)}));qbtn(t.back,()=>go('intent'),'back');return}
+  if(W.step==='chat'&&ENDED){qbtn(t.newc||U('newChat'),()=>$('reset').onclick(),'new');qbtn(t.home,()=>{ENDED=false;go('intent')},'back');return}
   if(W.step==='chat'){
     const times=[...new Set((lastReply.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/g)||[]))].slice(0,4);
     times.forEach(tm=>qbtn('🕘 '+tm,()=>send(t.slot(tm))));
@@ -506,7 +556,7 @@ fetch('/api/inspect').then(r=>r.json()).then(j=>{
 let totals={calls:0,in:0,out:0,cost:0};
 async function send(text){
   if(!text.trim())return;
-  add('me',text); $('t').value=''; const wait=add('typing',U('thinking')); BUSY=true; const anim=flowIn(); $('chips').innerHTML='';
+  ENDED=false; add('me',text); $('t').value=''; const wait=add('typing',U('thinking')); BUSY=true; const anim=flowIn(); $('chips').innerHTML='';
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       text,model:$('model').value,scenario:'normal',messages:S.messages,mis_log:S.mis_log,now:S.now,code:$('code').value,lang:$('lang').value})});
@@ -518,7 +568,8 @@ async function send(text){
     for(const e of tools){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
     if(!tools.length)note(U('kbOnly'));
     await flowOut();
-    add('bot',j.reply||U('empty')); lastReply=j.reply||''; W.step='chat'; renderQuick();
+    add('bot',j.reply||U('empty')); lastReply=j.reply||''; W.step='chat';
+    endCard(outcome(j.events,false)); renderQuick(); $('log').scrollTop=1e9;
     const u=j.usage; totals.calls+=1;
     totals.in+=u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens; totals.out+=u.output_tokens; totals.cost+=j.cost_usd;
     $('tok').textContent=`${totals.in.toLocaleString()} / ${totals.out.toLocaleString()}`;
@@ -550,6 +601,7 @@ $('callgo').onclick=async()=>{
     for(const e of j.events.filter(e=>e.role==='tool')){ev(e);if(e.name==='handoff_to_human')S.handoffs++;$('hand').textContent=S.handoffs;await flowTool(e)}
     clearFlow(); lit(['n-agent'],'on'); lit(['e-out'],'on'); lit(['n-patient'],'okN'); cap(U('cCallOut')); await sleep(STEP); clearFlow(); cap(U('cCallDone'));
     add('bot',j.reply||U('empty'));
+    endCard(outcome(j.events,true));
     const u=j.usage; totals.in+=u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens; totals.out+=u.output_tokens; totals.cost+=j.cost_usd;
     $('tok').textContent=`${totals.in.toLocaleString()} / ${totals.out.toLocaleString()}`; $('cost').textContent='$'+totals.cost.toFixed(4);
     $('books').textContent=j.new_bookings.length?j.new_bookings.map(b=>`${b.booking_id} ${b.date} ${b.time} ${b.resource_id}`).join(', '):U('none');
