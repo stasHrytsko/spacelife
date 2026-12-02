@@ -10,7 +10,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{position:sticky;top:0;z-index:5;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-header h1{font-size:17px;margin:0 auto 0 0}
+header h1{font-size:17px;margin:0}
+nav.tabs{display:flex;gap:4px;margin-right:auto}nav.tabs a{font-size:13px;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:8px;border:1px solid transparent}nav.tabs a.on{color:var(--ink);background:var(--code);border-color:var(--line);font-weight:600}
 header label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 #intro{max-width:1200px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 #intro h2{margin:0;font-size:22px;line-height:1.3}
@@ -131,6 +132,7 @@ table.fx{border-collapse:collapse;font-size:12.5px;margin-top:6px;width:100%}tab
 <body>
 <header>
   <h1 data-i="h1"></h1>
+  <nav class="tabs"><a href="/" class="on" data-i="tabDemo"></a><a href="/calc" data-i="tabCalc"></a></nav>
   <label data-t="tModel"><span data-i="lModel"></span> <select id="model"></select></label>
   <label><span data-i="lLang"></span> <select id="lang"><option value="uk">Українська</option><option value="en">English</option></select></label>
   <input id="code" data-ph="phCode" size="10" hidden>
@@ -224,7 +226,7 @@ const $ = id => document.getElementById(id);
 // ---------- page language (uk / en): UI text + the patient's language for the buttons ----------
 const UI={
  uk:{
-  h1:'🩺 SpaceLife — агент запису',lModel:'Модель',lLang:'Мова',
+  h1:'🩺 SpaceLife — агент запису',tabDemo:'🤖 Демо агента',tabCalc:'🧮 Калькулятор',lModel:'Модель',lLang:'Мова',
   tModel:'Яка модель Claude відповідає пацієнту. Вартість діалогу видно праворуч.',phCode:'код доступу',reset:'↺ Нова розмова',
   mName:{'claude-haiku-5-5':'Haiku 5.5 · швидка','claude-opus-5-5':'Opus 5.5 · найсильніша'},
   heroP:'Оберіть дію в чаті або напишіть своїми словами. У «Під капотом» видно кожен виклик інструмента, а схема нижче підсвічує кроки агента наживо.',
@@ -299,7 +301,7 @@ const UI={
   cCallIn:'Транскрипт дзвінка отримано',cCallOut:'Агент пише нотатку в CRM і SMS пацієнту',cCallDone:'Готово. Оберіть інший дзвінок.',
   noKey:'Живий агент вимкнений: на сервері ще не налаштовано API-ключ.',noBackend:'Бекенд недоступний.'},
  en:{
-  h1:'🩺 SpaceLife booking agent',lModel:'Model',lLang:'Language',
+  h1:'🩺 SpaceLife booking agent',tabDemo:'🤖 Agent demo',tabCalc:'🧮 Calculator',lModel:'Model',lLang:'Language',
   tModel:'Which Claude model answers the patient. Cost per dialogue is shown on the right.',phCode:'access code',reset:'↺ New chat',
   mName:{'claude-haiku-5-5':'Haiku 5.5 · fast','claude-opus-5-5':'Opus 5.5 · strongest'},
   heroP:'Pick an action in the chat or type in your own words. Every tool call shows up under “Under the hood”, and the agent flow below lights up step by step.',

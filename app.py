@@ -118,6 +118,12 @@ def index():
     return send_file(ROOT / "web" / "index.html")
 
 
+@app.get("/calc")
+def calc_page():
+    """Cost per booking calculator: agent vs administrator (all numbers typed by the user, computed in the browser)."""
+    return send_file(ROOT / "web" / "calc.html")
+
+
 def _tokens(agent) -> dict | None:
     """Per-turn token breakdown; anything not from the agent's own calls (call extraction) goes to 'extract'."""
     try:

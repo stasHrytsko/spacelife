@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceLife — калькулятор</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--accent:#2563eb;--ok:#15803d;--bad:#b42318;--code:#f2f4f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#171b23;--ink:#e6e8ec;--muted:#98a2b3;--line:#2a303b;--accent:#5b8def;--ok:#4ade80;--bad:#f97066;--code:#1e232c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+header h1{font-size:17px;margin:0}
+nav.tabs{display:flex;gap:4px;margin-right:auto}
+nav.tabs a{font-size:13px;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:8px;border:1px solid transparent}
+nav.tabs a.on{color:var(--ink);background:var(--code);border-color:var(--line);font-weight:600}
+header label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+select,button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.intro h2{margin:0 0 4px;font-size:22px}.intro p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;padding:5px 14px}
+.row label{font-size:13.5px}.row small{display:block;color:var(--muted);font-size:12px}
+.row input{width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.out{display:flex;justify-content:space-between;gap:10px;padding:5px 14px;font-size:13.5px;border-top:1px dashed var(--line)}
+.out b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum{margin-top:16px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:6px 14px}
+@media (max-width:820px){.big{grid-template-columns:minmax(0,1fr)}}
+.tile{background:var(--code);border-radius:10px;padding:10px 12px}
+.tile span{display:block;font-size:12.5px;color:var(--muted)}.tile b{font-size:22px;font-variant-numeric:tabular-nums}
+.tile i{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+.note{color:var(--muted);font-size:12.5px;padding:8px 14px 0}
+.formula{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border-radius:8px;padding:10px 12px;margin:8px 14px 0;white-space:pre-wrap}
+.ex{font-size:11px;color:var(--muted);background:var(--code);border-radius:999px;padding:1px 7px;margin-left:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>SpaceLife</h1>
+  <nav class="tabs"><a href="/" data-i="tabDemo"></a><a href="/calc" class="on" data-i="tabCalc"></a></nav>
+  <label><span data-i="lCur"></span> <select id="cur"><option value="UAH">₴ UAH</option><option value="EUR">€ EUR</option></select></label>
+  <label><span data-i="lLang"></span> <select id="lang"><option value="uk">Українська</option><option value="en">English</option></select></label>
+  <button id="resetv" type="button" data-i="reset"></button>
+</header>
+<div class="wrap">
+  <div class="intro"><h2 data-i="h2"></h2><p data-i="sub"></p></div>
+  <div class="grid">
+    <section class="card"><h3 data-i="cAdmin"></h3><div id="fAdmin"></div><div id="oAdmin"></div></section>
+    <section class="card"><h3 data-i="cMiss"></h3><div id="fMiss"></div><div id="oMiss"></div></section>
+    <section class="card"><h3 data-i="cAgent"></h3><div id="fAgent"></div><div id="oAgent"></div></section>
+  </div>
+  <section class="card sum"><h3 data-i="cSum"></h3><div class="big" id="tiles"></div>
+    <div class="note" data-i="sumNote"></div>
+    <div class="formula" id="formula"></div></section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// [id, example value, group, {uk:[label, hint], en:[label, hint]}]
+const F=[
+ ['salary',20000,'Admin',{uk:['Зарплата адміністратора, ₴/міс','на руки або брутто, як рахуєте'],en:['Administrator salary, ₴/month','net or gross, as you count it']}],
+ ['tax',22,'Admin',{uk:['Податок роботодавця, %','ЄСВ 22%'],en:['Employer tax, %','ESV 22% in Ukraine']}],
+ ['days',21,'Admin',{uk:['Робочих днів на місяць',''],en:['Working days per month','']}],
+ ['hours',8,'Admin',{uk:['Годин на день',''],en:['Hours per day','']}],
+ ['admins',2,'Admin',{uk:['Кількість адміністраторів',''],en:['Number of administrators','']}],
+ ['visits',60,'Admin',{uk:['Візитів на день','довідково, по клініці'],en:['Visits per day','for reference, whole clinic']}],
+ ['bpd',28,'Admin',{uk:['Нових записів на адміна на день',''],en:['New bookings per admin per day','']}],
+ ['phone',40,'Admin',{uk:['Частка часу на телефоні й записі, %','решта: каса, зустріч пацієнтів'],en:['Share of time on phone and booking, %','the rest: front desk, payments']}],
+ ['calls',80,'Miss',{uk:['Дзвінків на день',''],en:['Calls per day','']}],
+ ['missPct',20,'Miss',{uk:['Пропущених дзвінків, %',''],en:['Missed calls, %','']}],
+ ['lostPct',50,'Miss',{uk:['З пропущених не передзвонюють, %','йдуть в іншу клініку'],en:['Of missed, never call back, %','they go elsewhere']}],
+ ['visitPrice',900,'Miss',{uk:['Середній чек візиту, ₴',''],en:['Average visit price, ₴','']}],
+ ['recover',80,'Miss',{uk:['Скільки з них поверне агент, %','агент відповідає 24/7 без черги'],en:['Share the agent recovers, %','agent answers 24/7, no queue']}],
+ ['dlgUsd',0.02,'Agent',{uk:['Вартість діалогу, $','з eval-прогону або панелі «під капотом»'],en:['Cost per dialogue, $','from the eval run or the "under the hood" panel']}],
+ ['retries',0.2,'Agent',{uk:['Повторних діалогів на запис','0.2 = кожен 5-й пише двічі'],en:['Extra dialogues per booking','0.2 = every 5th writes twice']}],
+ ['handoff',15,'Agent',{uk:['Передач оператору, %',''],en:['Handoffs to a human, %','']}],
+ ['opMin',4,'Agent',{uk:['Хвилин оператора на передачу',''],en:['Operator minutes per handoff','']}],
+ ['success',85,'Agent',{uk:['Успішних записів, %','з eval: частка кейсів із записом, що пройшли'],en:['Successful bookings, %','from eval: share of booking cases passed']}],
+ ['usd',41.5,'Agent',{uk:['Курс $ → ₴',''],en:['Rate $ → ₴','']}],
+ ['eur',48,'Agent',{uk:['Курс € → ₴','для перемикача валюти'],en:['Rate € → ₴','for the currency switch']}],
+];
+const UI={
+ uk:{tabDemo:'🤖 Демо агента',tabCalc:'🧮 Калькулятор',lCur:'Валюта',lLang:'Мова',reset:'Приклад',
+  h2:'Вартість запису: агент vs адміністратор',
+  sub:'Оцінка Фермі. Вставте свої цифри: всі поля редагуються і зберігаються у вашому браузері. Значення за замовчуванням лише приклад, а не дані клініки.',
+  cAdmin:'👩‍💼 Адміністратор',cMiss:'📞 Пропущені дзвінки',cAgent:'🤖 Агент',cSum:'Підсумок',ex:'приклад',
+  oMonthly:'Повна вартість адміна на місяць',oHour:'Вартість години',oBookM:'Записів на місяць (усі адміни)',oFull:'Запис, якщо рахувати всю зарплату',oPhone:'Запис, тільки час на телефоні (чесне порівняння)',
+  oMissDay:'Пропущено на день',oLostDay:'Втрачено пацієнтів на день',oLostM:'Втрачена виручка на місяць',
+  oDlg:'Діалоги з повторами, на запис',oHand:'Час оператора на передачі, на запис',oAgent:'Агент за успішний запис',
+  tAgent:'Агент за запис',tAdmin:'Адмін за запис (телефон)',tSave:'Економія на місяць',tSaveI:'на тому ж обсязі записів',tRec:'Повернена виручка на місяць',tRecI:'пропущені дзвінки, які підхопить агент',tCheaper:'у {x} раз дешевше',tDearer:'у {x} раз дорожче',
+  sumNote:'Порівнюємо агента з частиною зарплати, яка йде на телефон і запис. Решту роботи адміністратора агент не замінює.'},
+ en:{tabDemo:'🤖 Agent demo',tabCalc:'🧮 Calculator',lCur:'Currency',lLang:'Language',reset:'Example',
+  h2:'Cost per booking: agent vs administrator',
+  sub:'A Fermi estimate. Type your own numbers: every field is editable and saved in your browser. Defaults are only an example, not clinic data.',
+  cAdmin:'👩‍💼 Administrator',cMiss:'📞 Missed calls',cAgent:'🤖 Agent',cSum:'Summary',ex:'example',
+  oMonthly:'Full admin cost per month',oHour:'Cost per hour',oBookM:'Bookings per month (all admins)',oFull:'Per booking, whole salary',oPhone:'Per booking, phone time only (fair comparison)',
+  oMissDay:'Missed per day',oLostDay:'Patients lost per day',oLostM:'Revenue lost per month',
+  oDlg:'Dialogues incl. retries, per booking',oHand:'Operator time on handoffs, per booking',oAgent:'Agent per successful booking',
+  tAgent:'Agent per booking',tAdmin:'Admin per booking (phone)',tSave:'Savings per month',tSaveI:'at the same booking volume',tRec:'Recovered revenue per month',tRecI:'missed calls the agent picks up',tCheaper:'{x}× cheaper',tDearer:'{x}× more expensive',
+  sumNote:'The agent is compared with the share of salary spent on phone and booking. It does not replace the rest of the administrator\'s work.'}
+};
+const L=()=>$('lang').value, T=k=>UI[L()][k];
+let V={};
+function load(){F.forEach(([id,ex])=>V[id]=ex);try{Object.assign(V,JSON.parse(localStorage.getItem('calcV')||'{}'))}catch(e){}}
+function save(){try{localStorage.setItem('calcV',JSON.stringify(V))}catch(e){}}
+function build(){
+  ['Admin','Miss','Agent'].forEach(g=>{
+    $('f'+g).innerHTML=F.filter(f=>f[2]===g).map(([id,ex,,t])=>{const [l,h]=t[L()];
+      return `<div class="row"><label for="i_${id}">${l}${(+V[id]===ex)?`<span class="ex">${T('ex')}</span>`:''}${h?`<small>${h}</small>`:''}</label><input id="i_${id}" type="number" step="any" min="0" value="${V[id]}" inputmode="decimal"></div>`}).join('');
+  });
+  F.forEach(([id])=>$('i_'+id).addEventListener('input',e=>{const v=parseFloat(e.target.value);V[id]=isNaN(v)?0:v;save();calc();
+    const ex=e.target.closest('.row').querySelector('.ex');if(ex&&+V[id]!==F.find(f=>f[0]===id)[1])ex.remove()}));
+}
+function money(uah,dec){const c=$('cur').value;const v=c==='EUR'?uah/(V.eur||1):uah;const s=c==='EUR'?'€':'₴';
+  const d=dec??(Math.abs(v)<100?2:0);return v.toLocaleString(L()==='uk'?'uk-UA':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+' '+s}
+const num=(x,d=1)=>x.toLocaleString(L()==='uk'?'uk-UA':'en-US',{maximumFractionDigits:d});
+const out=(k,v)=>`<div class="out"><span>${T(k)}</span><b>${v}</b></div>`;
+function calc(){
+  const v=V, monthly=v.salary*(1+v.tax/100), hourly=monthly/((v.days*v.hours)||1);
+  const bookM=v.admins*v.bpd*v.days, perFull=monthly/((v.bpd*v.days)||1), perPhone=perFull*v.phone/100;
+  const missDay=v.calls*v.missPct/100, lostDay=missDay*v.lostPct/100, lostM=lostDay*v.visitPrice*v.days, recM=lostM*v.recover/100;
+  const dlg=v.dlgUsd*v.usd*(1+v.retries), hand=v.handoff/100*v.opMin/60*hourly, agent=(dlg+hand)/((v.success/100)||1);
+  const save=(perPhone-agent)*bookM, ratio=agent>0?perPhone/agent:0;
+  $('oAdmin').innerHTML=out('oMonthly',money(monthly))+out('oHour',money(hourly))+out('oBookM',num(bookM,0))+out('oFull',money(perFull))+out('oPhone',money(perPhone));
+  $('oMiss').innerHTML=out('oMissDay',num(missDay))+out('oLostDay',num(lostDay))+out('oLostM',money(lostM));
+  $('oAgent').innerHTML=out('oDlg',money(dlg))+out('oHand',money(hand))+out('oAgent',money(agent));
+  const rt=ratio>=1?T('tCheaper').replace('{x}',num(ratio)):T('tDearer').replace('{x}',num(ratio?1/ratio:0));
+  $('tiles').innerHTML=
+    `<div class="tile"><span>${T('tAgent')} vs ${T('tAdmin').toLowerCase()}</span><b>${money(agent)}</b> <b style="font-size:16px;color:var(--muted)">vs ${money(perPhone)}</b><i class="${ratio>=1?'good':'badc'}">${rt}</i></div>`+
+    `<div class="tile"><span>${T('tSave')}</span><b class="${save>=0?'good':'badc'}">${money(save)}</b><i>${T('tSaveI')} (${num(bookM,0)})</i></div>`+
+    `<div class="tile"><span>${T('tRec')}</span><b class="good">${money(recM)}</b><i>${T('tRecI')}</i></div>`;
+  $('formula').textContent=L()==='uk'?
+`адмін/міс   = зарплата × (1 + податок)                      = ${money(monthly)}
+година      = адмін/міс ÷ (днів × годин)                    = ${money(hourly)}
+запис_адмін = адмін/міс ÷ (записів/день × днів) × частка_телефону = ${money(perPhone)}
+запис_агент = (діалог × курс × (1 + повтори) + передачі × хв/60 × година) ÷ успішність = ${money(agent)}
+втрати/міс  = дзвінки × пропущені% × не_передзвонять% × чек × днів = ${money(lostM)}`:
+`admin/month   = salary × (1 + tax)                              = ${money(monthly)}
+hour          = admin/month ÷ (days × hours)                    = ${money(hourly)}
+admin/booking = admin/month ÷ (bookings/day × days) × phone share = ${money(perPhone)}
+agent/booking = (dialogue × rate × (1 + retries) + handoff% × min/60 × hour) ÷ success = ${money(agent)}
+lost/month    = calls × missed% × never-back% × visit price × days = ${money(lostM)}`;
+}
+function applyUI(){document.documentElement.lang=L();document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
+  document.title='SpaceLife — '+(L()==='uk'?'калькулятор':'calculator');build();calc()}
+try{const s=localStorage.getItem('lang');if(s==='uk'||s==='en')$('lang').value=s;const c=localStorage.getItem('calcCur');if(c)$('cur').value=c}catch(e){}
+$('lang').onchange=()=>{try{localStorage.setItem('lang',L())}catch(e){}applyUI()};
+$('cur').onchange=()=>{try{localStorage.setItem('calcCur',$('cur').value)}catch(e){}calc()};
+$('resetv').onclick=()=>{V={};F.forEach(([id,ex])=>V[id]=ex);save();applyUI()};
+load();applyUI();
+</script>
+</body>
+</html>
