@@ -49,8 +49,8 @@ form input{flex:1;min-width:0}
 .endcard a{color:var(--accent)}
 .chips button.new{background:var(--accent);color:#fff}
 #side{gap:0;height:min(68vh,620px)}
-@media (max-width:820px){#side{height:auto}#events{max-height:60vh}}
-#events{overflow-y:auto;flex:1;min-height:0;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:820px){#side{height:auto;max-height:80vh}}
+#events{flex:1 0 auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
 .ev{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
 .ev b{font-family:ui-monospace,Menlo,monospace}
 .ev pre{margin:6px 0 0;background:var(--code);border-radius:6px;padding:6px 8px;overflow-x:auto;font-size:12px;white-space:pre-wrap;word-break:break-all}
@@ -58,7 +58,11 @@ form input{flex:1;min-width:0}
 .handoff{border-color:var(--warn)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
 .stats span{color:var(--muted)}
-#tokd{border-bottom:1px solid var(--line);padding:6px 14px 10px;font-size:12.5px}
+#tokd{border-bottom:1px solid var(--line);padding:6px 14px 10px;font-size:12.5px;flex:0 0 auto}
+/* the whole side card scrolls as one (stats, token breakdown, event log); its title stays pinned */
+#side{overflow-y:auto}
+#side>h2{position:sticky;top:0;z-index:1;background:var(--card)}
+#side .stats{flex:0 0 auto}
 #tokd summary{cursor:pointer;color:var(--accent);font-weight:600;padding:2px 0}
 #tokd h4{margin:8px 0 4px;font-size:12.5px}
 .tk{display:grid;grid-template-columns:minmax(0,1fr) 64px 40px;gap:2px 8px;align-items:center}
@@ -414,7 +418,7 @@ function ev(e){
     d.className='ev';
     d.innerHTML=`<b>${esc(e.name)}</b> <span class="${ok?'ok':'bad'}">${ok?'ok':esc(e.result.error||'error')}</span><pre>${esc(JSON.stringify(e.args))}</pre><pre>${esc(JSON.stringify(res,null,1))}</pre>`;
   }
-  box.appendChild(d); box.scrollTop=1e9;
+  box.appendChild(d); $('side').scrollTop=1e9;
 }
 const DOCS={kovalenko:'Iryna Kovalenko',bondar:'Oleh Bondar',shevchuk:'Andrii Shevchuk',lytvyn:'Marta Lytvyn',moroz:'Nataliia Moroz',ivanova:'Olena Ivanova',petrenko:'Viktor Petrenko',hnatiuk:'Serhii Hnatiuk',tkach:'Yuliia Tkach',lab_center:'Lab',lab_left:'Lab'};
 let ENDED=false;
@@ -444,7 +448,7 @@ function endCard(o){
   d.innerHTML=h; $('log').appendChild(d); $('log').scrollTop=1e9;
 }
 function fmtDay(iso){return kyivDate(iso).toLocaleDateString(L()==='uk'?'uk-UA':'en-GB',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'})}
-function note(t){const box=$('events');if(box.querySelector('.empty'))box.innerHTML='';const d=document.createElement('div');d.className='ev';d.innerHTML='📘 '+esc(t);box.appendChild(d);box.scrollTop=1e9}
+function note(t){const box=$('events');if(box.querySelector('.empty'))box.innerHTML='';const d=document.createElement('div');d.className='ev';d.innerHTML='📘 '+esc(t);box.appendChild(d);$('side').scrollTop=1e9}
 function reset(){
   ENDED=false;
   S={messages:[],mis_log:[],handoffs:0,usage:null,now:null};
